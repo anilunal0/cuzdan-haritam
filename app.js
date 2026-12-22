@@ -510,7 +510,7 @@ function kasaBagla(sonra) {
   const bag = (u, y) => h('a', {href: u, target: '_blank', rel: 'noopener noreferrer'}, y);
   kasaAdim(0, 'Kasayı GitHub’a bağla', 'Bir kez yapılır. Sonra üç adımlı şifreni belirleyeceksin.', [
     h('ol', {class: 'yap'}, h('li', {}, bag('https://github.com/new?name=cuzdan-kasa&visibility=private', 'Yeni depo aç'), '. Adı cuzdan-kasa olsun, ', h('b', {}, 'Private'), ' seç.'),
-      h('li', {}, bag('https://github.com/settings/personal-access-tokens/new', 'Erişim anahtarı oluştur'), '. Only select repositories altında yalnız cuzdan-kasa’yı seç. Permissions altında ', h('b', {}, 'Contents'), ' iznini ', h('b', {}, 'Read and write'), ' yap.'),
+      h('li', {}, bag('https://github.com/settings/personal-access-tokens/new?name=cuzdan-kasa&expires_in=366&contents=write', 'Erişim anahtarı oluştur'), '. İzinler hazır gelir. Sen yalnızca ', h('b', {}, 'Only select repositories'), ' altından cuzdan-kasa’yı seç, sonra Generate token’a bas.'),
       h('li', {}, 'Çıkan anahtarı kopyalayıp aşağıya yapıştır.')),
     h('label', {class: 'al'}, 'Depo', de), h('label', {class: 'al'}, 'Erişim anahtarı', je), h('p', {class: 'mut kk'}, 'Anahtar bu telefonda şifrelenerek saklanır ve yalnızca GitHub’a bağlanırken kullanılır.')], 'Bağlan', async () => {
     const depo = de.value.trim(), jeton = je.value.trim(); if (!jeton) return 'Erişim anahtarını yapıştır.';
