@@ -11,7 +11,9 @@ window.Birikim = (c) => {
     usd: ['ABD doları', 'USD', '$', '#7fd69a', 'Döviz'], eur: ['Euro', 'EUR', '€', '#7db8ff', 'Döviz'], gbp: ['İngiliz sterlini', 'GBP', '£', '#b9a2ff', 'Döviz'], chf: ['İsviçre frangı', 'CHF', '₣', '#ff9d9d', 'Döviz'],
     tl: ['Türk lirası', 'TL', '₺', '#5fd0bd', 'Diğer'], diger: ['Diğer yatırım', 'adet', '+', '#d9b3ea', 'Diğer'],
   };
-  const FAV = ['gram', 'ceyrek', 'bilezik', 'usd'];
+  const FAV = ['gram', 'ceyrek', 'bilezik', 'usd'], FIYATLI = Object.keys(V).filter((k) => !['taki', 'tl', 'diger'].includes(k));
+  // Favori fiyatlar: seçim yapılmadıysa en çok kullanılanlar gösterilir; kullanıcı hepsini çıkarırsa şerit gizlenir.
+  const favF = () => { const l = ayarlar().favoriFiyat; return Array.isArray(l) ? l.filter((k) => FIYATLI.includes(k)) : FAV; };
   // Takının değeri ayarına göre gram fiyatıyla bulunur. Ağırlığı bilinmeyen takıda ayar yoktur, maliyetiyle gösterilir.
   const AYAR = {24: 'gram', 22: 'bilezik', 18: 'ayar18', 14: 'ayar14'}, TAKI = ['Bilezik', 'Kolye', 'Küpe', 'Yüzük', 'Takı seti'];
   const adli = (k) => k === 'diger' || k === 'taki';
@@ -89,7 +91,40 @@ window.Birikim = (c) => {
     return k.el;
   }
   const saatYazi = () => [h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `Canlı fiyat, ${saat()}` : Fiyat.durum().son ? `Son fiyat ${saat()}` : saat()];
+  const fyt = (n) => c.ham(n, n < 1000 ? 2 : 0), degis = (f) => f.deg == null ? '' : `${f.deg >= 0 ? '+' : '−'}%${c.ham(Math.abs(f.deg), 2)}`;
+  // Favori fiyat şeridi. Kutular yerinde güncellenir; kaydırma konumu korunur, değişen fiyat kısa süre renklenir.
+  let serit = {an: null, l: new Map()};
+  function seritCiz() {
+    const e = $('#favori'), l = favF().filter((k) => Fiyat.al(k)), an = l.join(); e.hidden = !l.length; if (!l.length) { serit = {an: null, l: new Map()}; return; }
+    if (an !== serit.an) {
+      serit = {an, l: new Map()};
+      e.replaceChildren(...l.map((k) => { const y = {de: h('em', {}), al: h('b', {}), sat: h('b', {}), son: null}; y.el = h('button', {type: 'button', class: 'fyk', onclick: () => fiyatAc(k)}, h('span', {class: 'fya'}, h('i', {st: {background: renk(k)}}), V[k][0], y.de), h('span', {}, h('small', {}, 'Alış'), y.al), h('span', {}, h('small', {}, 'Satış'), y.sat)); serit.l.set(k, y); return y.el; }),
+        h('button', {type: 'button', class: 'fyk fyd', 'aria-label': 'Favori fiyatları düzenle', onclick: () => favFiyatAc()}, ik(IK.yildiz), 'Düzenle'));
+    }
+    for (const [k, y] of serit.l) {
+      const f = Fiyat.al(k); y.el.firstChild.firstChild.style.background = renk(k); y.al.textContent = fyt(f.al); y.sat.textContent = fyt(f.sat); y.de.textContent = degis(f); y.de.className = f.deg == null ? '' : yon(f.deg);
+      y.el.setAttribute('aria-label', `${V[k][0]}, alış ${fyt(f.al)} TL, satış ${fyt(f.sat)} TL${f.deg == null ? '' : `, günlük değişim ${degis(f)}`}`);
+      if (y.son != null && y.son !== f.al && !AZ) { y.el.classList.remove('yuks', 'dus_'); void y.el.offsetWidth; y.el.classList.add(f.al > y.son ? 'yuks' : 'dus_'); } y.son = f.al;
+    }
+  }
+  function favDegis(k) {
+    const l = favF(), var_ = l.includes(k); if (!var_ && l.length >= 8) { tost('En fazla 8 favori fiyat seçilebilir.'); return false; }
+    kaydet('ayarlar', {...ayarlar(), favoriFiyat: var_ ? l.filter((x) => x !== k) : [...l, k]}); tost(`${V[k][0]} ${var_ ? 'favorilerden çıkarıldı' : 'favorilere eklendi'}.`); return true;
+  }
+  function fiyatAc(k) {
+    const f = Fiyat.al(k), v = favF().includes(k); if (!f) return;
+    pencere([h('h2', {}, V[k][0]), h('span', {}, `1 ${V[k][1]}, ${saatYazi()[1]}`)], [
+      h('dl', {class: 'bil'}, [['Alış', `${c.ham(f.al, 2)} TL`], ['Satış', `${c.ham(f.sat, 2)} TL`], f.deg != null && ['Günlük değişim', degis(f), yon(f.deg)]].filter(Boolean).map(([a, y, r]) => h('div', {}, h('dt', {}, a), h('dd', {class: r || ''}, y)))),
+      h('p', {class: 'mut kk'}, 'Alış, birikiminizi bozdururken; satış, yeni alım yaparken geçerli olan fiyattır.'),
+      h('div', {class: 'cift'}, h('button', {class: 'dug sa', type: 'button', onclick: () => { if (favDegis(k)) kapat(); }}, ik(IK.yildiz), v ? 'Çıkar' : 'Favoriye ekle'), h('button', {class: 'dug', type: 'button', onclick: () => ekleAc(null, null, {varlik: k})}, 'Birikim ekle'))]);
+  }
+  function favFiyatAc(geri) {
+    const kap = h('div', {class: 'hepsi'}), yz = h('p', {class: 'mut kk', role: 'status'});
+    const yaz = () => { const l = favF(); yz.textContent = `${l.length}/8 seçildi. Seçilen fiyatlar Birikim ekranının en üstünde gösterilir.`; kap.replaceChildren(...FIYATLI.map((k) => { const f = Fiyat.al(k); return h('button', {type: 'button', class: 'kr', 'aria-pressed': String(l.includes(k)), st: {'--k': renk(k)}, onclick: () => { if (favDegis(k)) yaz(); }}, simge(k), h('span', {}, V[k][0], f && h('small', {class: 'mut kk', st: {display: 'block'}}, `${fyt(f.al)} TL`)), l.includes(k) && h('em', {'aria-hidden': 'true'}, '★')); })); };
+    yaz(); pencere([h('h2', {}, 'Favori fiyatlar')], [yz, kap], null, typeof geri === 'function' ? geri : null);
+  }
   function ust() {
+    seritCiz();
     const p = portfoy(), bos = bosMu(p);
     $('#ayad').replaceChildren(h('span', {}, 'Toplam birikim'), h('small', {class: 'om', id: 'fsaat'}, saatYazi()));
     sayac(p.deger); $('#mb').hidden = true;
@@ -185,9 +220,10 @@ window.Birikim = (c) => {
   }
   function piyasaB() {
     const d = Fiyat.durum(), dis = (u, y) => h('a', {class: 'dug sa', href: u, target: '_blank', rel: 'noopener noreferrer'}, y);
-    const grup = (g) => h('section', {class: 'bol'}, h('h2', {}, g === 'Maden' ? 'Gümüş ve platin' : g), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Ürün', 'Alış', 'Satış', 'Gün'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, Object.keys(V).filter((k) => V[k][4] === g && k !== 'taki').map((k) => { const f = Fiyat.al(k); return f && h('tr', {}, h('th', {scope: 'row'}, V[k][0]), h('td', {}, c.ham(f.al, f.al < 1000 ? 2 : 0)), h('td', {}, c.ham(f.sat, f.sat < 1000 ? 2 : 0)), h('td', {class: f.deg == null ? '' : yon(f.deg)}, f.deg == null ? '–' : `${f.deg >= 0 ? '+' : '−'}%${c.ham(Math.abs(f.deg), 2)}`)); }))));
+    const grup = (g) => h('section', {class: 'bol'}, h('h2', {}, g === 'Maden' ? 'Gümüş ve platin' : g), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Ürün', 'Alış', 'Satış', 'Gün'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, Object.keys(V).filter((k) => V[k][4] === g && k !== 'taki').map((k) => { const f = Fiyat.al(k); const y = favF().includes(k); return f && h('tr', {}, h('th', {scope: 'row'}, h('button', {type: 'button', class: 'yld', 'aria-pressed': String(y), 'aria-label': `${V[k][0]}, ${y ? 'favorilerden çıkar' : 'favorilere ekle'}`, onclick: () => favDegis(k)}, ik(IK.yildiz), V[k][0])), h('td', {}, c.ham(f.al, f.al < 1000 ? 2 : 0)), h('td', {}, c.ham(f.sat, f.sat < 1000 ? 2 : 0)), h('td', {class: f.deg == null ? '' : yon(f.deg)}, f.deg == null ? '–' : `${f.deg >= 0 ? '+' : '−'}%${c.ham(Math.abs(f.deg), 2)}`)); }))));
     return [
       h('section', {class: 'kutu'}, h('b', {}, d.son ? `${canli() ? 'Canlı fiyat' : 'Son alınan fiyat'}: ${tarihYil(d.son.t.slice(0, 10))}, ${d.son.t.slice(11, 16)}` : 'Fiyat bilgisi yok'), h('span', {class: 'mut kk', role: 'status'}, d.hata ? 'Fiyat servisine ulaşılamadı. İnternet bağlantınızı kontrol edin.' : `Kaynak: ${d.son ? d.son.kaynak : '–'}. Sayfa açıkken dakikada bir sorgulanır.`), h('button', {class: 'dug', disabled: d.suruyor, onclick: () => { Fiyat.yenile(); ciz(); }}, ik(IK.yenile), d.suruyor ? 'Güncelleniyor' : 'Şimdi güncelle')),
+      d.son && h('p', {class: 'mut kk'}, 'Yıldıza dokunduğunuz fiyatlar Birikim ekranının en üstünde gösterilir.'),
       d.son && grup('Altın'), d.son && grup('Maden'), d.son && grup('Döviz'),
       h('section', {class: 'bol'}, h('h2', {}, 'Kuyumcu fiyatları'), h('p', {class: 'mut kk'}, 'Karşılaştırma için sağlayıcıların kendi ekranları. Fiyatlar kuyumcuya göre değişebilir; işlem öncesi teyit edin.'), h('div', {class: 'cift'}, dis('https://www.haremaltin.com/', 'Harem Altın'), dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'))),
     ];
@@ -282,5 +318,5 @@ window.Birikim = (c) => {
   const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 55000)) Fiyat.yenile(); };
   setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek);
 
-  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN};
+  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN};
 };
