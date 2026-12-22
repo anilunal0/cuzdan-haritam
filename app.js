@@ -18,7 +18,7 @@ const KAT = {
 };
 const IK = {sol: 'M15 5l-7 7 7 7', sag: 'M9 5l7 7-7 7', ayar: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z', kapa: 'M6 6l12 12M18 6L6 18', arti: 'M12 5v14M5 12h14',
   ozet: 'M9 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM17 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM7 20h.01', gun: 'M4 6h16v14H4V6zM4 11h16M8 3v4M16 3v4', firma: 'M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-5h4v5', aylar: 'M5 20V11M12 20V4M19 20v-6',
-  halka: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', yukle: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3', kalem: 'M4 20l1-5L16 4l4 4L9 19l-5 1z', tamam: 'M5 13l5 5L19 7'};
+  halka: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', yukle: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3', kalem: 'M4 20l1-5L16 4l4 4L9 19l-5 1z', tamam: 'M5 13l5 5L19 7', kilit: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 15v2'};
 const AYLAR = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
 const GUNLER = 'Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi'.split(' ');
 
@@ -358,7 +358,7 @@ function aylar(v) {
       : on ? h('section', {class: 'bol'}, h('h2', {}, `${AYLAR[+on.donem.slice(5) - 1]} ayına göre`), h('p', {}, v.toplam >= on.toplam ? `Toplamda ${tl(v.toplam - on.toplam)} TL daha fazla harcadın.` : `Toplamda ${tl(on.toplam - v.toplam)} TL daha az harcadın.`),
       h('div', {}, fark.map((x) => satir({kat: x.k, ad: ad(x.k), alt: `${tl(x.e)} idi, ${tl(x.y)} oldu`, t: x.f, yan: x.f > 0 ? 'arttı' : x.f < 0 ? 'azaldı' : 'aynı', git: () => katAc(x.k)}))))
       : h('section', {class: 'kutu'}, h('b', {}, 'Karşılaştırma için bir ay daha gerek'), h('p', {class: 'mut'}, 'Eski bir ekstreni ya da gelecek ayınkini yükle, hangi türün artıp azaldığını burada göreceksin.'), yukleDug('Ekstre yükle')),
-    h('section', {class: 'bol'}, h('h2', {}, 'Yüklediğim ekstreler'), ekstreler().length ? h('div', {class: 'bol'}, ekstreler().reverse().map((e) => h('div', {class: 'kutu'}, h('div', {st: {display: 'flex', 'justify-content': 'space-between', gap: '10px'}}, h('b', {}, ayAd(e.donem)), h('b', {}, tl(e.toplam, 2) + ' TL')),
+    h('section', {class: 'bol'}, h('h2', {}, 'Yüklediğim ekstreler'), h('button', {class: 'dug sa', onclick: () => kasaAc()}, ik(IK.kilit), Kasa.kurulu() ? 'PDF kasasını aç' : 'Şifreli PDF kasası kur'), ekstreler().length ? h('div', {class: 'bol'}, ekstreler().reverse().map((e) => h('div', {class: 'kutu'}, h('div', {st: {display: 'flex', 'justify-content': 'space-between', gap: '10px'}}, h('b', {}, ayAd(e.donem)), h('b', {}, tl(e.toplam, 2) + ' TL')),
       h('span', {class: 'mut kk'}, `${gunAd(e.baslangic)} ile ${gunAd(e.bitis)} arası, ${e.islemler.length} işlem${e.sonOdeme ? `. Son ödeme ${gunAd(e.sonOdeme)}` : ''}${e.asgari ? `, asgari ${tl(e.asgari, 2)} TL` : ''}`),
       h('button', {class: 'dug teh', st: {'justify-self': 'start', padding: '6px 0'}, onclick: () => { const id = 'ay-' + e.donem; kaydet(id, null); tost(`${ayAd(e.donem)} silindi`, () => kaydet(id, e)); }}, 'Bu ekstreyi sil')))) : h('p', {class: 'mut'}, 'Henüz ekstre yüklemedin.')),
   ];
@@ -366,9 +366,10 @@ function aylar(v) {
 
 // ---------- Açılır pencereler ----------
 const dlg = $('#dlg'); let kapSure = 0;
-function pencere(ust, govde, k) {
+function pencere(ust, govde, k, kasa) {
   clearTimeout(kapSure); dlg.classList.remove('kap'); $('#tost').classList.remove('ac');
   dlg.replaceChildren(h('div', {class: 'db' + (k ? ' renk' : ''), st: k ? {'--k': renk(k)} : {}}, h('button', {class: 'yu', 'aria-label': 'Kapat', onclick: kapat}, ik(IK.kapa)), ust), h('div', {class: 'dg'}, govde));
+  if (kasa) dlg.dataset.kasa = '1'; else delete dlg.dataset.kasa;
   if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
 }
 function kapat() { if (!dlg.open) return; if (AZ) { dlg.close(); return; } dlg.classList.add('kap'); kapSure = setTimeout(() => { dlg.classList.remove('kap'); dlg.close(); }, 210); }
@@ -418,17 +419,18 @@ function ekleAc(mod = 'ekstre') {
   const sec = h('div', {class: 'hap duz'}, [['ekstre', 'Ekstre yükle'], ['el', 'Elle yaz']].map(([m, a]) => h('button', {'aria-pressed': String(m === mod), onclick: () => ekleAc(m)}, a)));
   pencere([h('h2', {}, 'Harcama ekle')], [sec, mod === 'ekstre' ? yukleForm() : elForm()]);
 }
+const PDFLER = new WeakMap(); // okunan ekstre -> özgün PDF, yalnız bellekte
 function yukleForm() {
   const kap = h('div', {class: 'bol'});
   const giris = h('input', {type: 'file', accept: 'application/pdf,.pdf', multiple: true, 'aria-label': 'Ekstre PDF dosyası seç', onchange: () => oku([...giris.files])});
-  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’ini seç'), h('span', {class: 'mut kk'}, 'Birden fazla ay seçebilirsin'), giris), h('p', {class: 'mut kk'}, 'PDF telefonunda okunur, dosyanın kendisi saklanmaz. İşlemler yalnızca bu cihazdaki tarayıcıda tutulur. İş Bankası Maximum ekstresine göre hazırlandı, başka bankada satırlar eksik okunabilir.'));
+  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’ini seç'), h('span', {class: 'mut kk'}, 'Birden fazla ay seçebilirsin'), giris), h('p', {class: 'mut kk'}, 'PDF telefonunda okunur. İstersen şifrelenip GitHub’daki kasana konur. İşlemler yalnızca bu cihazdaki tarayıcıda tutulur. İş Bankası Maximum ekstresine göre hazırlandı, başka bankada satırlar eksik okunabilir.'));
   const oku = async (dosyalar) => {
     if (!dosyalar.length) return;
     const cu = h('i'), yz = h('b', {}, 'Okunuyor'); kap.replaceChildren(yz, h('div', {class: 'oku'}, cu));
     const son = [], hata = [];
     for (const [i, d] of dosyalar.entries()) {
       yz.textContent = dosyalar.length > 1 ? `${i + 1}. dosya okunuyor` : 'İşlemler ayıklanıyor';
-      try { son.push(await Ekstre.pdfOku(new Uint8Array(await d.arrayBuffer()), await pdfjs(), (p) => { cu.style.width = (i + p) / dosyalar.length * 100 + '%'; })); }
+      try { const ham = new Uint8Array(await d.arrayBuffer()), e = await Ekstre.pdfOku(ham.slice(), await pdfjs(), (p) => { cu.style.width = (i + p) / dosyalar.length * 100 + '%'; }); PDFLER.set(e, {ham, ad: d.name}); son.push(e); }
       catch (e) { hata.push(`${d.name}: ${e.name === 'PasswordException' ? 'dosya şifreli, şifresiz halini yükle' : e.message === 'islem-yok' ? 'içinde harcama satırı bulamadım, taranmış bir resim olabilir' : 'okunamadı'}`); }
     }
     onizle(kap, son, hata);
@@ -436,18 +438,20 @@ function yukleForm() {
   return kap;
 }
 function onizle(kap, son, hata) {
+  const kasaya = h('input', {type: 'checkbox', checked: Kasa.kurulu()}), pdfli = son.some((e) => PDFLER.has(e));
   const maas = h('input', {inputmode: 'numeric', id: 'yMaas', value: ayarlar().maas ? tl(ayarlar().maas) : '', placeholder: 'Örnek 50.000'});
   kap.replaceChildren(...hata.map((m) => h('p', {st: {color: 'var(--bad)'}, role: 'alert'}, m)), ...son.map((e) => {
     const g = grupla(e.islemler, (x) => x.kat), b = new Set(e.islemler.filter((x) => (kural().get(x.firma) || x.kat) === 'belirsiz').map((x) => x.firma)).size;
     return h('div', {class: 'kutu'}, h('b', {}, `${ayAd(e.donem)}, ${e.islemler.length} işlem`), h('span', {st: {'font-size': '28px', 'font-weight': 800}}, tl(e.toplam, 2) + ' TL'), h('div', {st: {display: 'flex', height: '14px', gap: '2px', 'border-radius': '7px', overflow: 'hidden'}}, g.filter((x) => x.t > 0).map((x) => h('i', {st: {background: renk(x.ad), flex: `${x.t} 0 0`}}))),
       h('span', {class: 'kk'}, e.tutuyor ? 'Ekstrendeki borçla kuruşu kuruşuna tutuyor.' : e.tutuyor === false ? `Dikkat: ekstredeki borç ${tl(e.borc, 2)} TL, bazı satırlar eksik okunmuş olabilir.` : 'Ekstre toplamını bulamadım, tutarları kontrol et.'),
       b > 0 && h('span', {class: 'mut kk'}, `${b} yeri tanıyamadım, kayıttan sonra soracağım.`), D.belgeler.has('ay-' + e.donem) && h('span', {class: 'mut kk'}, 'Bu ay zaten kayıtlı, yenisiyle değişecek.'));
-  }), son.length ? h('div', {class: 'bol'}, h('label', {class: 'al'}, 'O ayki gelirin, TL', maas), h('button', {class: 'dug', onclick: async (ev) => {
+  }), son.length ? h('div', {class: 'bol'}, h('label', {class: 'al'}, 'O ayki gelirin, TL', maas), pdfli && h('label', {class: 'tik'}, kasaya, h('span', {}, 'PDF’i şifreleyip kasaya koy', !Kasa.kurulu() && h('span', {class: 'mut kk', st: {display: 'block'}}, 'Kaydettikten sonra kasayı kuracağız'))), h('button', {class: 'dug', onclick: async (ev) => {
     ev.currentTarget.disabled = true; const m = para(maas.value) || 0;
     if (m && m !== ayarlar().maas) kaydet('ayarlar', {...ayarlar(), maas: m});
     let ok = true; for (const e of son) ok = await kaydet('ay-' + e.donem, {tip: 'ekstre', ...e, maas: m}) && ok;
     if (!ok) { ev.target.disabled = false; return; }
-    G.ay = son.map((e) => e.donem).sort().pop(); G.kat = null; G.gun = null; G.sekme = 'ozet'; kapat(); ciz(true); patlat(); scrollTo(0, 0);
+    G.ay = son.map((e) => e.donem).sort().pop(); G.kat = null; G.gun = null; G.sekme = 'ozet'; const pl = pdfli && kasaya.checked ? son.filter((e) => PDFLER.has(e)).map((e) => ({...PDFLER.get(e), donem: e.donem})) : [];
+    ciz(true); scrollTo(0, 0); if (pl.length) kasaGonder(pl); else { kapat(); patlat(); }
   }}, ik(IK.tamam), 'Kaydet')) : h('button', {class: 'dug', onclick: () => ekleAc('ekstre')}, 'Başka dosya seç'));
 }
 let pdfSoz = null;
@@ -469,11 +473,118 @@ function ayarAc() {
   pencere([h('h2', {}, 'Ayarlar')], [
     h('form', {class: 'bol', onsubmit: async (ev) => { ev.preventDefault(); const n = para(m.value) || 0; await kaydet('ayarlar', {...ayarlar(), maas: n}); if (e) await kaydet('ay-' + G.ay, {...D.belgeler.get('ay-' + G.ay), maas: n}); kapat(); }}, h('label', {class: 'al'}, e ? `${ayAd(G.ay)} ve sonrası için aylık gelirin, TL` : 'Aylık gelirin, TL', m), h('button', {class: 'dug'}, 'Kaydet')),
     kr.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Bana öğrettiklerin'), kr.map((k) => h('div', {class: 'zam', st: {'--k': renk(k.kat)}}, h('div', {}, h('span', {}, k.firma, h('span', {class: 'mut kk', st: {display: 'block'}}, ad(k.kat))), h('button', {class: 'yu', 'aria-label': `${k.firma} için kuralı sil`, onclick: () => { kaydet('ayarlar', {...ayarlar(), kurallar: kr.filter((x) => x.firma !== k.firma)}); ayarAc(); }}, ik(IK.kapa)))))),
+    h('section', {class: 'bol'}, h('h2', {}, 'Şifreli PDF kasası'), h('p', {class: 'mut kk'}, Kasa.kurulu() ? 'Ekstre PDF’lerin GitHub’da şifreli duruyor.' : 'Ekstre PDF’lerini şifreleyip GitHub’daki özel depona koyar.'), h('button', {class: 'dug sa', onclick: () => kasaAc()}, ik(IK.kilit), Kasa.kurulu() ? 'Kasayı aç' : 'Kasayı kur')),
     h('section', {class: 'bol'}, h('h2', {}, 'Yedek'), h('button', {class: 'dug sa', onclick: () => { const u = URL.createObjectURL(new Blob([window.Depo.ver()], {type: 'application/json'})), l = h('a', {href: u, download: `cuzdan-yedek-${bugun()}.json`}); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }}, 'Yedek dosyası indir'),
       h('label', {class: 'al'}, 'Yedekten geri yükle, şu anki kayıtların yerine geçer', h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', st: {padding: '10px 14px', height: 'auto'}, onchange: async (ev) => { try { window.Depo.al(await ev.target.files[0].text()); G.ay = null; kapat(); tost('Yedek geri yüklendi'); } catch { tost('Bu dosya bir cüzdan yedeği değil'); } }}))),
     h('p', {class: 'mut kk'}, "Kayıtların yalnızca bu telefondaki tarayıcıda durur, hiçbir yere gönderilmez. Safari'nin site verilerini silersen onlar da silinir, bu yüzden arada yedek al."),
   ]);
 }
+
+// ---------- Şifreli kasa ----------
+const ADIM = ['Parola', 'PIN', 'Anahtar kodu'];
+// Bir adımın ekranı. git() hata metni döndürürse adım geçilmez.
+function kasaAdim(no, bas, alt, icerik, dugme, git, geri) {
+  const uy = h('p', {role: 'alert', st: {color: 'var(--bad)'}, hidden: true}), d = h('button', {class: 'dug'}, dugme);
+  pencere([h('h2', {}, bas), h('span', {}, alt)], [
+    no > 0 && h('ol', {class: 'adim', 'aria-label': `3 adımın ${no}. adımı`}, ADIM.map((a, i) => h('li', {class: i + 1 < no ? 'bit' : i + 1 === no ? 'su' : ''}, h('i', {}, i + 1 < no ? ik(IK.tamam) : String(i + 1)), a))),
+    h('form', {class: 'bol', st: {gap: '16px'}, novalidate: true, onsubmit: async (e) => {
+      e.preventDefault(); if (d.disabled) return; d.disabled = true; d.textContent = 'Bekle…'; uy.hidden = true; let m;
+      try { m = await git(); } catch (x) { m = x.kod ? x.message : 'Bir şey ters gitti, yeniden dene.'; }
+      if (d.isConnected) { d.disabled = false; d.textContent = dugme; }
+      if (m) { uy.hidden = false; uy.textContent = m; }
+    }}, icerik, uy, d, geri && h('button', {class: 'dug sa', type: 'button', onclick: geri}, 'Geri')),
+  ], 'kuyum', true);
+  const ilk = dlg.querySelector('form input:not([type=checkbox])'); if (ilk) ilk.focus();
+}
+const gizli = (id, yer, o) => h('input', {id, type: 'password', placeholder: yer, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', ...o});
+const pinKutu = (id, yer, ac) => gizli(id, yer, {inputmode: 'numeric', maxlength: 6, autocomplete: ac, class: 'byk'});
+const zayifPin = (p) => /^(\d)\1+$/.test(p) || '01234567890'.includes(p) || '09876543210'.includes(p) || /^(\d\d)\1\1$|^(\d{3})\2$/.test(p);
+
+function kasaAc(sonra) {
+  const git = sonra || kasaListe;
+  if (!Kasa.kurulu()) kasaBagla(git); else if (Kasa.acik()) git(); else kasaKilit(git);
+}
+function kasaBagla(sonra) {
+  const kul = /^([\w-]+)\.github\.io$/.exec(location.hostname);
+  const de = h('input', {id: 'kDepo', value: (kul ? kul[1] + '/' : '') + 'cuzdan-kasa', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false'}), je = gizli('kJeton', 'github_pat_…', {autocomplete: 'off'});
+  const bag = (u, y) => h('a', {href: u, target: '_blank', rel: 'noopener noreferrer'}, y);
+  kasaAdim(0, 'Kasayı GitHub’a bağla', 'Bir kez yapılır. Sonra üç adımlı şifreni belirleyeceksin.', [
+    h('ol', {class: 'yap'}, h('li', {}, bag('https://github.com/new?name=cuzdan-kasa&visibility=private', 'Yeni depo aç'), '. Adı cuzdan-kasa olsun, ', h('b', {}, 'Private'), ' seç.'),
+      h('li', {}, bag('https://github.com/settings/personal-access-tokens/new', 'Erişim anahtarı oluştur'), '. Only select repositories altında yalnız cuzdan-kasa’yı seç. Permissions altında ', h('b', {}, 'Contents'), ' iznini ', h('b', {}, 'Read and write'), ' yap.'),
+      h('li', {}, 'Çıkan anahtarı kopyalayıp aşağıya yapıştır.')),
+    h('label', {class: 'al'}, 'Depo', de), h('label', {class: 'al'}, 'Erişim anahtarı', je), h('p', {class: 'mut kk'}, 'Anahtar bu telefonda şifrelenerek saklanır ve yalnızca GitHub’a bağlanırken kullanılır.')], 'Bağlan', async () => {
+    const depo = de.value.trim(), jeton = je.value.trim(); if (!jeton) return 'Erişim anahtarını yapıştır.';
+    const {kasa} = await Kasa.depoDenetle(depo, jeton);
+    if (kasa) kasaKilit(sonra, {depo, jeton, kasa}); else kasaKur(sonra, depo, jeton);
+  });
+}
+function kasaKur(sonra, depo, jeton) {
+  const u = {kod: Kasa.kodUret()};
+  const a1 = () => { const p1 = gizli('kP1', 'En az 10 karakter', {autocomplete: 'new-password'}), p2 = gizli('kP2', 'Aynısını yaz', {autocomplete: 'new-password'});
+    kasaAdim(1, 'Parolanı belirle', 'Başka hiçbir yerde kullanmadığın bir cümle iyi olur.', [h('label', {class: 'al'}, 'Parola', p1), h('label', {class: 'al'}, 'Parola, yeniden', p2)], 'Devam', () => {
+      if (p1.value.length < 10) return 'Parola en az 10 karakter olsun.'; if (new Set(p1.value).size < 5) return 'Bu parola çok kolay tahmin edilir.'; if (p1.value !== p2.value) return 'İki parola aynı değil.'; u.parola = p1.value; a2(); }); };
+  const a2 = () => { const p1 = pinKutu('kN1', '••••••', 'off'), p2 = pinKutu('kN2', '••••••', 'off');
+    kasaAdim(2, 'PIN belirle', '6 rakam. Telefonunun kilidiyle aynı olmasın.', [h('label', {class: 'al'}, 'PIN', p1), h('label', {class: 'al'}, 'PIN, yeniden', p2)], 'Devam', () => {
+      if (!/^\d{6}$/.test(p1.value)) return 'PIN 6 rakam olmalı.'; if (zayifPin(p1.value)) return 'Bu PIN çok kolay, başka bir tane seç.'; if (p1.value !== p2.value) return 'İki PIN aynı değil.'; u.pin = p1.value; a3(); }, a1); };
+  const a3 = () => { const s4 = h('input', {id: 'kS4', autocapitalize: 'characters', autocorrect: 'off', autocomplete: 'off', maxlength: 4, placeholder: 'Son 4 karakter'}), ha = h('input', {type: 'checkbox', checked: true});
+    kasaAdim(3, 'Anahtar kodunu sakla', 'Telefonun değişirse kasayı bununla açarsın.', [h('output', {class: 'kod'}, u.kod),
+      h('button', {class: 'dug sa', type: 'button', onclick: () => navigator.clipboard.writeText(u.kod).then(() => tost('Kopyalandı'), () => tost('Kopyalanamadı, elle yaz'))}, 'Kodu kopyala'),
+      h('p', {class: 'kutu'}, h('b', {}, 'Parola, PIN ya da bu kod kaybolursa PDF’ler bir daha açılamaz.'), ' Sıfırlama yok, ben de açamam. Kodu Parolalar uygulamasına ya da bir kâğıda yaz.'),
+      h('label', {class: 'al'}, 'Kaydettiysen son 4 karakterini yaz', s4), h('label', {class: 'tik'}, ha, h('span', {}, 'Kodu bu telefonda hatırla'))], 'Kasayı oluştur', async () => {
+      if (Kasa.kodDuz(s4.value) !== Kasa.kodDuz(u.kod).slice(-4)) return 'Son 4 karakter tutmuyor. Kodu gerçekten kaydettiğinden emin ol.';
+      await Kasa.kur(depo, jeton, u, ha.checked); patlat(); ciz(); sonra(); }, a2); };
+  a1();
+}
+function kasaKilit(sonra, yeni) {
+  const u = {}, kk = yeni ? '' : Kasa.kayitliKod();
+  const a1 = () => { const p = gizli('kP', 'Parolan', {autocomplete: 'current-password'});
+    kasaAdim(1, 'Kasa kilitli', yeni ? 'Bu depoda bir kasan var. Üç adımda aç.' : 'Üç adımda aç.', h('label', {class: 'al'}, 'Parola', p), 'Devam', () => { if (!p.value) return 'Parolanı yaz.'; u.parola = p.value; a2(); }); };
+  const a2 = () => { const p = pinKutu('kN', '••••••', 'off');
+    kasaAdim(2, 'PIN', '6 rakamlı PIN’ini yaz.', h('label', {class: 'al'}, 'PIN', p), 'Devam', () => { if (!/^\d{6}$/.test(p.value)) return 'PIN 6 rakam olmalı.'; u.pin = p.value; a3(); }, a1); };
+  const a3 = () => { const k = h('input', {id: 'kK', value: kk, autocapitalize: 'characters', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false', placeholder: 'XXXX-XXXX-…'}), ha = h('input', {type: 'checkbox', checked: yeni ? true : !!kk});
+    kasaAdim(3, 'Anahtar kodu', kk ? 'Bu telefonda kayıtlı, onaylaman yeterli.' : 'Kurarken sakladığın 24 karakterlik kod.', [h('label', {class: 'al'}, 'Kod', k), h('label', {class: 'tik'}, ha, h('span', {}, 'Kodu bu telefonda hatırla'))], 'Kilidi aç', async () => {
+      if (Kasa.kodDuz(k.value).length !== 24) return 'Kod 24 karakter olmalı.'; u.kod = k.value; await Kasa.kilitAc(u, ha.checked, yeni); ciz(); sonra(); }, a1); };
+  a1();
+}
+const boyut = (n) => n > 1048576 ? tl(n / 1048576, 1) + ' MB' : tl(Math.max(1, n / 1024)) + ' KB';
+function kasaHata(e, yeniden) {
+  const j = e.kod === 'jeton' || e.kod === 'izin', a = gizli('kYeni', 'github_pat_…', {autocomplete: 'off'}), uy = h('p', {role: 'alert', st: {color: 'var(--bad)'}});
+  if (e.kod === 'kilitli') { kasaAc(yeniden); return; }
+  pencere([h('h2', {}, 'Kasaya ulaşamadım'), h('span', {}, e.kod ? e.message : 'Beklenmeyen bir hata oldu.')], [j && [h('label', {class: 'al'}, 'Yeni erişim anahtarı', a), uy, h('button', {class: 'dug', onclick: async () => { try { await Kasa.jetonYenile(a.value.trim()); yeniden(); } catch (x) { uy.textContent = x.message; } }}, 'Anahtarı değiştir')], h('button', {class: 'dug sa', onclick: yeniden}, 'Yeniden dene')], 'kuyum', true);
+}
+function kasaGonder(pl) {
+  kasaAc(async () => {
+    const yz = h('b', {}, 'Şifreleniyor'), cu = h('i'); pencere([h('h2', {}, 'Kasaya konuyor'), h('span', {}, 'Bu ekranı kapatma.')], [yz, h('div', {class: 'oku'}, cu)], 'kuyum', true);
+    try {
+      let n = 0; for (const [i, p] of pl.entries()) { yz.textContent = `${ayAd(p.donem)} şifrelenip gönderiliyor`; cu.style.width = (i + 0.5) / pl.length * 100 + '%'; if (await Kasa.ekle(p.ham, {donem: p.donem, ad: p.ad})) n++; }
+      cu.style.width = '100%'; kapat(); patlat(); tost(n ? `${n} PDF şifrelenip kasaya kondu` : 'Bu PDF zaten kasadaydı');
+    } catch (e) { kasaHata(e, () => kasaGonder(pl)); }
+  });
+}
+async function kasaListe() {
+  pencere([h('h2', {}, 'PDF kasan'), h('span', {}, 'Açılıyor')], h('p', {class: 'mut'}, 'Liste getiriliyor…'), 'kuyum', true);
+  let l; try { l = await Kasa.liste(); } catch (e) { kasaHata(e, kasaListe); return; }
+  l.sort((a, b) => a.donem < b.donem ? 1 : -1);
+  const dosya = h('input', {type: 'file', accept: 'application/pdf,.pdf', 'aria-label': 'PDF seç', onchange: async () => { const f = dosya.files[0]; if (!f) return; const ham = new Uint8Array(await f.arrayBuffer()); let d = bugun().slice(0, 7); try { d = (await Ekstre.pdfOku(ham.slice(), await pdfjs())).donem; } catch { /* ekstre değilse bu ay altında dursun */ } kasaGonder([{ham, ad: f.name, donem: d}]); }});
+  pencere([h('h2', {}, 'PDF kasan'), h('span', {}, l.length ? `${l.length} PDF şifreli duruyor` : 'Kasan boş')], [
+    h('div', {class: 'bol'}, l.map((x) => h('button', {class: 'sat', onclick: () => kasaDosya(x)}, h('span', {class: 'fis', st: {'--k': renk('kuyum')}}, ik(IK.kilit)), h('span', {}, h('b', {}, ayAd(x.donem)), h('span', {class: 'mut kk', st: {'overflow-wrap': 'anywhere'}}, x.ad)), h('span', {class: 'sag mut kk'}, boyut(x.boy))))),
+    h('div', {class: 'yuk', st: {padding: '16px'}}, h('b', {}, 'Kasaya PDF ekle'), dosya),
+    h('button', {class: 'dug', onclick: () => { Kasa.kilitle(); kapat(); tost('Kasa kilitlendi'); }}, ik(IK.kilit), 'Kilitle'),
+    h('p', {class: 'mut kk'}, `Depo: ${Kasa.depo()}. 5 dakika dokunmazsan kendiliğinden kilitlenir.`)], 'kuyum', true);
+}
+async function kasaDosya(x) {
+  pencere([h('h2', {}, ayAd(x.donem)), h('span', {}, x.ad)], h('p', {class: 'mut'}, 'Şifresi çözülüyor…'), 'kuyum', true);
+  let ham; try { ham = await Kasa.getir(x.id); } catch (e) { kasaHata(e, () => kasaDosya(x)); return; }
+  const f = new File([ham], x.ad || 'ekstre.pdf', {type: 'application/pdf'}), pay = navigator.canShare && navigator.canShare({files: [f]});
+  const silD = h('button', {class: 'dug teh', onclick: async () => {
+    if (!silD.dataset.emin) { silD.dataset.emin = '1'; silD.textContent = 'Emin misin? Silmek için yeniden dokun'; return; }
+    silD.disabled = true; try { await Kasa.sil(x.id); kasaListe(); } catch (e) { kasaHata(e, kasaListe); } }}, 'Kasadan sil');
+  pencere([h('h2', {}, ayAd(x.donem)), h('span', {}, x.ad)], [
+    h('button', {class: 'dug', onclick: async () => { const kap = h('div', {class: 'bol'}, h('b', {}, 'Okunuyor')); pencere([h('h2', {}, 'Harcamalara ekle')], kap); try { const e = await Ekstre.pdfOku(ham.slice(), await pdfjs()); onizle(kap, [e], []); } catch { kap.replaceChildren(h('p', {}, 'Bu PDF’in içinde harcama satırı bulamadım.')); } }}, 'Harcamalarıma ekle'),
+    h('button', {class: 'dug sa', onclick: () => { if (pay) { navigator.share({files: [f]}).catch(() => {}); return; } const u = URL.createObjectURL(f), a = h('a', {href: u, download: f.name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }}, pay ? 'PDF’i aç ya da paylaş' : 'PDF’i indir'),
+    silD, h('button', {class: 'dug sa', onclick: kasaListe}, 'Listeye dön')], 'kuyum', true);
+}
+addEventListener('kasa-kilit', () => { if (dlg.open && dlg.dataset.kasa) { kapat(); tost('Kasa kendiliğinden kilitlendi'); } });
 
 // ---------- Çizim ----------
 function sekme(k) { G.sekme = k; G.kat = null; ciz(true); const y = $('#panel').offsetTop - 70; if (scrollY > y) scrollTo(0, y); else if (k !== 'ozet' && innerWidth < 900) scrollTo({top: $('#panel').offsetTop - 20, behavior: AZ ? 'auto' : 'smooth'}); else if (k === 'ozet') scrollTo({top: 0, behavior: AZ ? 'auto' : 'smooth'}); }
