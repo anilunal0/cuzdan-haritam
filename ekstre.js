@@ -1,70 +1,9 @@
-// Ekstre okuyucu: pdf.js'in verdiği metin parçalarından işlemleri çıkarır, firmayı ve kategoriyi bulur.
+// Ekstre okuyucu: pdf.js'in verdiği metin parçalarından işlemleri çıkarır, işyeri ile kategoriyi eşler.
 (function (kok) {
-  // [desen, firma adı, kategori] : bilinen firmalar. Büyük harfe çevrilmiş açıklamada aranır.
-  const BILINEN = [
-    ['DEICHMANN', 'Deichmann', 'alisveris'],
-    ['TRENDYOL', 'Trendyol', 'alisveris'],
-    ['HEPSIBURADA', 'Hepsiburada', 'alisveris'],
-    ['AMAZON', 'Amazon', 'alisveris'],
-    ['(^|\\W)N11(\\W|$)', 'n11', 'alisveris'],
-    ['GETIR|GETİR', 'Getir', 'market'],
-    ['YEMEKSEPETI|YEMEK SEPETI', 'Yemeksepeti', 'yeme'],
-    ['MIGROS|MİGROS', 'Migros', 'market'],
-    ['CARREFOUR', 'CarrefourSA', 'market'],
-    ['APPLE.COM', 'Apple', 'fatura'],
-    ['NETFLIX', 'Netflix', 'fatura'],
-    ['YOUTUBE', 'YouTube', 'fatura'],
-    ['SPOTİFY|SPOTIFY', 'Spotify', 'fatura'],
-    ['BIM A', 'BİM', 'market'],
-    ['MAVI JEANS', 'Mavi Jeans', 'alisveris'],
-    ['TT MOBIL', 'Türk Telekom Mobil', 'fatura'],
-    ['TURKCELL', 'Turkcell', 'fatura'],
-    ['VODAFONE', 'Vodafone', 'fatura'],
-    ['TURKNET', 'TurkNet', 'fatura'],
-    ['DOMİNOS|DOMINOS', "Domino's", 'yeme'],
-    ['BUBILET', 'Bubilet', 'eglence'],
-    ['A101', 'A101', 'market'],
-    ['SİMİTÇİ', 'Simitçi Dünyası', 'yeme'],
-    ['LCWAIKIKI|LC WAIKIKI', 'LC Waikiki', 'alisveris'],
-    ['IKEA.*RESTORAN', 'IKEA Restoran', 'yeme'],
-    ['IKEA', 'IKEA', 'ev'],
-    ['^SOK |ŞOK ', 'ŞOK', 'market'],
-    ['YILLIK ÜCRET', 'Kart yıllık ücreti', 'fatura'],
-  ];
-  // Tanınmayan firmalar için adın içindeki ipuçları.
-  const IPUCU = [
-    [/PETROL|AKARYAKIT|OPET|SHELL|TOTAL|AYTEMIZ|AYTEMİZ|LUKOIL/, 'yakit'],
-    [/MARKET|GROSS|GIDA|MANAV|KASAP|BAKKAL|FIRIN|KURUYEM/, 'market'],
-    [/ECZANE|HASTANE|KLINIK|KLİNİK|OPTIK|OPTİK|MEDIKAL|MEDİKAL/, 'saglik'],
-    [/KUYUM|ALTIN|SARRAF/, 'kuyum'],
-    [/CAFE|KAFE|COFFEE|KAHVE|DÖNER|DONER|KEBAP|PIZZA|BURGER|RESTORAN|RESTAURANT|LOKANTA|PASTANE|TATLI|SİMİT|SIMIT|ASPAVA|KANTİN|KANTIN|BÖREK|PİDE|ÇORBA|UNLU/, 'yeme'],
-    [/GIYIM|GİYİM|AYAKKABI|TEKSTIL|TEKSTİL|JEANS|AKSESUAR|KOTON|DEFACTO|ZARA|FLO /, 'alisveris'],
-    [/BELEDIYE|BELEDİYE|OTOPARK|EGO|METRO|TAKSI|TAKSİ|TCDD|HGS|OGS|TURIZM|TURİZM|HAVAYOL/, 'ulasim'],
-    [/FATURA|FAT\.|ELEKTRIK|ELEKTRİK|DOGALGAZ|DOĞALGAZ|SIGORTA|SİGORTA|FAİZ|ÜCRETİ|KKDF|BSMV/, 'fatura'],
-    [/SINEMA|SİNEMA|BILET|BİLET|TIYATRO|TİYATRO|STEAM|PLAYSTATION|OYUN/, 'eglence'],
-    [/YAPI|MOBILYA|MOBİLYA|NALBUR|ÇİÇEK|CICEK|HALI|KIRTASIYE|KIRTASİYE|KOÇTAŞ|KOCTAS/, 'ev'],
-  ];
+  const Sinif = typeof module === 'object' && module.exports ? require('./siniflandir.js') : kok.Sinif;
   const sayi = (s) => Number(s.replace(/\./g, '').replace(',', '.'));
   const yuv = (n) => Math.round(n * 100) / 100;
   const iso = (s) => { const [g, a, y] = s.split(/[./]/); return `${y}-${a}-${g}`; };
-  // Bankalar İ yerine I yazıyor: harfi yanındaki ünlüye bakarak seç (YENI: yeni, YILMAZ: yılmaz).
-  const iSec = (s) => /İ/.test(s) ? s : s.replace(/\p{L}+/gu, (w) => w.split('').map((c, i, a) => {
-    if (c !== 'I') return c;
-    const once = a.slice(0, i).reverse().find((x) => /[AEIOUÖÜİı]/.test(x) && x !== 'I'), sonra = a.slice(i + 1).find((x) => /[AEOUÖÜ]/.test(x));
-    return /[AOU]/.test(once || sonra || 'E') ? 'I' : 'İ';
-  }).join(''));
-  const baslik = (s) => s.toLocaleLowerCase('tr-TR').replace(/(^|[\s./&-])(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('tr-TR'));
-
-  function firmaBul(aciklama) {
-    const A = aciklama.toLocaleUpperCase('tr-TR').replace(/İSTANBUL|ISTANBUL/g, 'ISTANBUL');
-    const ham = aciklama.toUpperCase();
-    for (const [d, ad, k] of BILINEN) { const r = new RegExp(d); if (r.test(aciklama) || r.test(A) || r.test(ham)) return [ad, k]; }
-    let ad = aciklama.replace(/^(İADE\/|IADE\/|S\/|IYZICO\/|PAYTR\/|PAYCELL\/|PARAM\/|SIPAY\/)+/i, '').replace(/\d{7,}/g, '')
-      .replace(/\s+(TR|TU|IE|GB|NL|US|DE)$/, '').replace(/\s*(ANKARA|ISTANBUL|İSTANBUL|IZMIR|İZMİR|ESKISEHIR|BURSA|ANTALYA|KONYA)$/i, '').replace(/\s+/g, ' ').trim();
-    const ip = IPUCU.find(([r]) => r.test(A) || r.test(ham));
-    return [baslik(iSec(ad) || 'Bilinmeyen'), ip ? ip[1] : 'belirsiz'];
-  }
-
   // sayfalar: her sayfa için [{x, sag, y, m}] metin parçaları
   function coz(sayfalar) {
     const satirlar = [];
@@ -96,7 +35,7 @@
       const tutar = sayi(t.m.trim());
       if (tutar < 0 && /AKTARIM|ÖDEME|ODEME/.test(metin)) { odenen += tutar; continue; }
       const k = s.m.match(/(\d+)\/(\d+) taksid?i \(([\d.,]+)\)/i);
-      const [firma, kat] = firmaBul(metin);
+      const [firma, kat] = Sinif.bul(metin);
       const no = k ? +k[1] : null, say = k ? +k[2] : null;
       islemler.push({tarih: iso(m[1]), firma, kat, tutar, no, say,
         tur: tutar < 0 ? 'iade' : /YILLIK ÜCRET|FAİZ|KKDF|BSMV|GECİKME/.test(metin) ? 'ucret' : no > 1 ? 'eski' : 'alis',
@@ -123,6 +62,6 @@
     }
     return coz(sayfalar);
   }
-  const api = {coz, pdfOku, firmaBul};
+  const api = {coz, pdfOku};
   if (typeof module === 'object' && module.exports) module.exports = api; else kok.Ekstre = api;
 })(this);

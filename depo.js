@@ -13,5 +13,10 @@
   }};
   const kol = {onSnapshot: (f) => { cb = f; haber(); }, doc: (id) => ({set: async (d) => degis(() => M.set(id, d)), delete: async () => degis(() => M.delete(id))})};
   window.claude = {use: async (n) => n === 'user' ? {id: async () => 'ben'} : {collection: () => kol}};
+  // PDF'ler boyutları nedeniyle IndexedDB'de durur.
+  const vt = () => new Promise((ok, no) => { const r = indexedDB.open('cuzdan-pdf', 1); r.onupgradeneeded = () => r.result.createObjectStore('pdf'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const is = async (tur, f) => { const d = await vt(); try { return await new Promise((ok, no) => { const t = d.transaction('pdf', tur), r = f(t.objectStore('pdf')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
+  window.Pdf = {koy: (donem, ad, ham) => is('readwrite', (o) => o.put({ad, ham}, donem)), al: async (donem) => { const p = await is('readonly', (o) => o.get(donem)); if (!p) throw new Error('yok'); return p; }, sil: (donem) => is('readwrite', (o) => o.delete(donem)), hepsi: () => is('readonly', (o) => o.getAllKeys())};
+  try { localStorage.removeItem('cuzdan-kasa'); } catch { /* eski kasa ayarı yoksa sorun değil */ }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();

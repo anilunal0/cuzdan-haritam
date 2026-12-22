@@ -1,1 +1,1 @@
-{"name": "Cüzdan Haritam", "short_name": "Cüzdan", "start_url": "./", "display": "standalone", "background_color": "#141b45", "theme_color": "#141b45", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Cüzdan | Harcama Takibi", "short_name": "Cüzdan", "start_url": "./", "display": "standalone", "background_color": "#141b45", "theme_color": "#141b45", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
