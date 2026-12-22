@@ -3,19 +3,19 @@
 window.Tema = (() => {
   'use strict';
   const K = 'cuzdan-tema', kok = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
-  // mod: oto | acik | koyu, duzen: cok (kategori renkleri) | uyum (ana rengin tonları) | gri | yilbasi, efekt: yok | kar | yagmur
+  // hero/act: Harcama, hero2/act2: Birikim bölümünün rengi. mod: oto | acik | koyu, duzen: cok (kategori renkleri) | uyum (ana rengin tonları) | gri | yilbasi, efekt: yok | kar | yagmur
   const HAZIR = [
-    {id: 'renkli', ad: 'Renkli', grup: 'Temel', mod: 'oto', hero: '#141b45', hero2: '#0f3f3b', act: '#ff8552', duzen: 'cok'},
-    {id: 'siyah', ad: 'Siyah ve gri', grup: 'Temel', mod: 'koyu', hero: '#1d1d20', act: '#e8e8ec', duzen: 'gri'},
-    {id: 'beyaz', ad: 'Beyaz, gri, siyah', grup: 'Temel', mod: 'acik', hero: '#e7e7ea', act: '#1b1b1e', duzen: 'gri'},
-    {id: 'okyanus', ad: 'Okyanus', grup: 'Renkler', mod: 'oto', hero: '#0b3760', act: '#58c4ff', duzen: 'uyum'},
-    {id: 'orman', ad: 'Orman', grup: 'Renkler', mod: 'oto', hero: '#17422d', act: '#a2d86b', duzen: 'uyum'},
-    {id: 'lavanta', ad: 'Lavanta', grup: 'Renkler', mod: 'oto', hero: '#38265f', act: '#c8a8ff', duzen: 'uyum'},
-    {id: 'gul', ad: 'Gül', grup: 'Renkler', mod: 'oto', hero: '#611d3d', act: '#ffa3c0', duzen: 'uyum'},
-    {id: 'gunbatimi', ad: 'Gün batımı', grup: 'Renkler', mod: 'oto', hero: '#642612', act: '#ffb057', duzen: 'uyum'},
-    {id: 'kahve', ad: 'Kahve', grup: 'Renkler', mod: 'oto', hero: '#3f2c22', act: '#e6b987', duzen: 'uyum'},
-    {id: 'yilbasi', ad: 'Yılbaşı', grup: 'Özel', mod: 'oto', hero: '#7a1322', hero2: '#10412f', act: '#ffd15e', duzen: 'yilbasi', efekt: 'kar'},
-    {id: 'yagmur', ad: 'Yağmur', grup: 'Özel', mod: 'oto', hero: '#213c50', hero2: '#1d4448', act: '#86d3f2', duzen: 'uyum', efekt: 'yagmur'},
+    {id: 'renkli', ad: 'Renkli', grup: 'Temel', mod: 'oto', hero: '#141b45', hero2: '#0f3f3b', act: '#ff8552', act2: '#ffc93c', duzen: 'cok'},
+    {id: 'siyah', ad: 'Siyah ve gri', grup: 'Temel', mod: 'koyu', hero: '#1d1d20', hero2: '#46464d', act: '#e8e8ec', act2: '#c9c9d1', duzen: 'gri'},
+    {id: 'beyaz', ad: 'Beyaz, gri, siyah', grup: 'Temel', mod: 'acik', hero: '#e7e7ea', hero2: '#b6b6bf', act: '#1b1b1e', act2: '#3d3d44', duzen: 'gri'},
+    {id: 'okyanus', ad: 'Okyanus', grup: 'Renkler', mod: 'oto', hero: '#0b3760', hero2: '#07524f', act: '#58c4ff', act2: '#6be3c4', duzen: 'uyum'},
+    {id: 'orman', ad: 'Orman', grup: 'Renkler', mod: 'oto', hero: '#17422d', hero2: '#474a14', act: '#a2d86b', act2: '#ecd860', duzen: 'uyum'},
+    {id: 'lavanta', ad: 'Lavanta', grup: 'Renkler', mod: 'oto', hero: '#38265f', hero2: '#612359', act: '#c8a8ff', act2: '#ffa9e2', duzen: 'uyum'},
+    {id: 'gul', ad: 'Gül', grup: 'Renkler', mod: 'oto', hero: '#611d3d', hero2: '#7a3324', act: '#ffa3c0', act2: '#ffb795', duzen: 'uyum'},
+    {id: 'gunbatimi', ad: 'Gün batımı', grup: 'Renkler', mod: 'oto', hero: '#642612', hero2: '#571b4a', act: '#ffb057', act2: '#ff9fc6', duzen: 'uyum'},
+    {id: 'kahve', ad: 'Kahve', grup: 'Renkler', mod: 'oto', hero: '#3f2c22', hero2: '#2c4130', act: '#e6b987', act2: '#bcd39b', duzen: 'uyum'},
+    {id: 'yilbasi', ad: 'Yılbaşı', grup: 'Özel', mod: 'oto', hero: '#7a1322', hero2: '#10412f', act: '#ffd15e', act2: '#ff8f84', duzen: 'yilbasi', efekt: 'kar'},
+    {id: 'yagmur', ad: 'Yağmur', grup: 'Özel', mod: 'oto', hero: '#213c50', hero2: '#3b3868', act: '#86d3f2', act2: '#bdb6ff', duzen: 'uyum', efekt: 'yagmur'},
   ];
 
   // ---------- Renk yardımcıları ----------
@@ -35,38 +35,52 @@ window.Tema = (() => {
   const kont = (a, b) => { const x = par(a), y = par(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const oku = (z, koyu) => kont(z, '#ffffff') >= kont(z, koyu) ? '#ffffff' : koyu;
   // Metin zemine göre en az 4,5 kontrasta ulaşana dek koyulaşır ya da açılır.
-  const yeter = (m, z, hedef = 4.5) => { const y = par(z) > 0.35 ? '#000000' : '#ffffff'; let r = m; for (let i = 0; i < 12 && kont(r, z) < hedef; i++) r = kar(r, y, 0.12); return r; };
+  const yeter = (m, z, hedef = 4.5) => { const y = kont('#000000', z) > kont('#ffffff', z) ? '#000000' : '#ffffff'; let r = m; for (let i = 0; i < 12 && kont(r, z) < hedef; i++) r = kar(r, y, 0.12); return r; };
 
   // ---------- Türetme ----------
   const PAR = [80, 66, 87, 59, 75, 92, 63, 84, 70, 57, 89, 73, 61, 78, 68, 86, 64]; // komşu kategoriler ayrışsın
   const NOEL = ['#ffd15e', '#ff8a80', '#8fd6a0', '#f4f1e6', '#7cc3a6', '#ffb35c', '#ffc4bd', '#cfe8b5', '#e7c27d', '#9adbd2', '#f7a08f', '#dfe9e4', '#b9dc8c', '#ffe3a3', '#f2b8c0', '#a9d0bf', '#e9d9c0'];
+  // Birikim rengi verilmemişse ana renge yakın ama belirgin biçimde farklı bir renk seçilir.
+  function ikinciRenk(t) { const [a, b, l] = hsl(t.hero); if (t.duzen === 'gri' || b < 12) return den(a, b, l > 45 ? l - 20 : l + 15); const y = (a + 42) % 360; return den(y > 46 && y < 82 ? a - 42 : y, b * 0.95, l); }
+  const birikimi = (t) => { const x = t.hero2 || ikinciRenk(t); return {...t, hero: x, hero2: x, act: t.act2 || t.act, ikinci: true}; };
   function coz(t) {
     const [hh, hs, hl] = hsl(t.hero), gri = t.duzen === 'gri', ns = gri ? 0 : Math.min(hs, 26), acikHero = par(t.hero) > 0.4;
-    const koyu = t.id === 'renkli' ? '#141b45' : gri ? '#17171a' : den(hh, Math.min(hs, 55), 13), hero2 = t.hero2 || (gri ? den(0, 0, acikHero ? hl - 7 : hl + 6) : den(hh + (hh > 20 && hh < 75 ? -14 : 14), hs * 0.9, hl * 0.86));
+    const koyu = t.id === 'renkli' && !t.ikinci ? '#141b45' : gri ? '#17171a' : den(hh, Math.min(hs, 55), 13), hero2 = t.hero2 || ikinciRenk(t);
     const on = oku(t.hero, koyu), karan = t.mod === 'koyu' || (t.mod === 'oto' && mq.matches), bg = karan ? den(hh, ns, 7.5) : '#ffffff', soft = karan ? den(hh, ns, 14) : den(hh, ns * 1.2, 96), vurgu = t.duzen === 'cok' ? '#ffc93c' : gri ? (karan ? '#d2d2d7' : '#d6d6db') : kar(t.act, '#ffffff', 0.28);
     const nav = gri ? (karan ? '#2a2a2e' : '#17171a') : karan ? den(hh, Math.min(hs, 48), 19) : den(hh, Math.min(hs, 60), 15);
-    const kz_ = kar(hero2, oku(hero2, koyu), 0.15), acik2 = par(hero2) > 0.35;
+    const acik2 = oku(hero2, koyu) !== '#ffffff', kz_ = kar(hero2, oku(hero2, koyu), acik2 ? 0.09 : 0.15);
     const v = {'--kar': yeter(acik2 ? '#0b6e3d' : '#7fe3a6', kz_), '--zarar': yeter(acik2 ? '#a3211a' : '#ffb0a6', kz_), '--kzm': yeter(kar(oku(hero2, koyu), kz_, 0.2), kz_), '--on2': oku(hero2, koyu), '--hero': t.hero, '--hero2': hero2, '--on': on, '--onmut': yeter(kar(on, t.hero, 0.24), t.hero), '--onmut2': yeter(kar(oku(hero2, koyu), hero2, 0.24), hero2), '--cam': on === '#ffffff' ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.09)', '--act': t.act, '--actk': oku(t.act, koyu), '--navy': koyu, '--nav': nav, '--navm': kar('#ffffff', nav, 0.3), '--vurgu': vurgu, '--vurk': oku(vurgu, koyu)};
-    if (t.id !== 'renkli') Object.assign(v, {'--bg': bg, '--soft': soft, '--ink': karan ? den(hh, ns, 95) : koyu, '--mut': yeter(den(hh, ns * 0.6, karan ? 70 : 42), soft), '--line': karan ? den(hh, ns, 22) : den(hh, ns, 89)});
+    if (t.id !== 'renkli' || t.ikinci) Object.assign(v, {'--bg': bg, '--soft': soft, '--ink': karan ? den(hh, ns, 95) : koyu, '--mut': yeter(den(hh, ns * 0.6, karan ? 70 : 42), soft), '--line': karan ? den(hh, ns, 22) : den(hh, ns, 89)});
     const dus = acikHero ? 13 : 0, isi = Math.max(38, Math.min(78, hs + 8));
     const ton = (i) => { const p = PAR[i % PAR.length] - dus; return t.duzen === 'yilbasi' ? NOEL[i % NOEL.length] : yeter(gri ? den(240, 3, p) : den(hh + [0, 16, -14, 26, -24, 8][i % 6], isi, p), koyu, 5); };
     return {...t, v, koyu, karan, on, kat: (i, ozgun) => t.duzen === 'cok' ? ozgun : ton(i), varlik: (i, ozgun) => gri ? ton(i + 3) : ozgun, grafik: t.duzen === 'cok' ? '#3ccab8' : t.duzen === 'yilbasi' ? '#6fbf94' : gri ? '#8e8e95' : den(hh, isi, 62)};
   }
 
   // ---------- Uygulama ----------
-  let secim = {id: 'renkli', hareket: true}, simdi = null, konan = [];
-  try { secim = {...secim, ...JSON.parse(localStorage.getItem(K))}; } catch { /* ilk açılış */ }
-  const bul = (id, ozel) => HAZIR.find((t) => t.id === id) || (ozel && ozel.id === id ? ozel : null) || HAZIR[0];
+  // Kullanıcı tema seçmediyse ("oto") görünüm tarihe göre belirlenir: 15 Aralık - 6 Ocak arası Yılbaşı, diğer günler Renkli.
+  const mevsim = () => { const d = new Date(), g = (d.getMonth() + 1) * 100 + d.getDate(); return g >= 1215 || g <= 106 ? 'yilbasi' : 'renkli'; };
+  let secim = {id: 'oto', hareket: true}, cift = null, bolum = 'harcama', simdi = null, konan = [];
+  const oku_ = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  try { secim = {...secim, ...JSON.parse(oku_(K))}; } catch { /* ilk açılış */ }
+  bolum = (['harcama', 'birikim'].includes(oku_('acilis')) ? oku_('acilis') : oku_('mod')) === 'birikim' ? 'birikim' : 'harcama';
+  const bul = (id, ozel) => HAZIR.find((t) => t.id === (id === 'oto' ? mevsim() : id)) || (ozel && ozel.id === id ? ozel : null) || HAZIR[0];
+  function boya() {
+    simdi = cift[bolum]; const yeni = Object.keys(simdi.v); konan.forEach((x) => { if (!(x in simdi.v)) kok.style.removeProperty(x); }); konan = yeni; konan.forEach((x) => kok.style.setProperty(x, simdi.v[x]));
+    const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = simdi.hero;
+  }
   function uygula(s, sakla = true) {
-    secim = {id: s.id, hareket: s.hareket !== false, ...(s.ozel ? {ozel: s.ozel} : {})}; simdi = coz(bul(secim.id, secim.ozel));
-    konan.forEach((x) => kok.style.removeProperty(x)); konan = Object.keys(simdi.v); konan.forEach((x) => kok.style.setProperty(x, simdi.v[x]));
+    secim = {id: s.id, hareket: s.hareket !== false, ...(s.ozel ? {ozel: s.ozel} : {})}; const t = bul(secim.id, secim.ozel); cift = {harcama: coz(t), birikim: coz(birikimi(t))}; boya();
     if (simdi.id === 'renkli') kok.removeAttribute('data-theme'); else kok.dataset.theme = simdi.karan ? 'dark' : 'light';
     kok.dataset.efekt = simdi.efekt || 'yok'; kok.dataset.hareket = secim.hareket ? '1' : '0';
-    const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = simdi.hero;
     if (sakla) { try { localStorage.setItem(K, JSON.stringify(secim)); } catch { /* yalnız bu oturumda */ } }
     dispatchEvent(new Event('tema'));
   }
+  // Bölüm değişince renkler de değişir; hangi bölümde olunduğu bir bakışta anlaşılır.
+  function bolumSec(b) { if (b !== bolum) { bolum = b; boya(); } }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && secim.id === 'oto' && simdi.id !== mevsim()) uygula(secim, false); });
   mq.addEventListener('change', () => { if (simdi.mod === 'oto') uygula(secim, false); });
   uygula(secim, false);
-  return {HAZIR, coz, uygula, secim: () => secim, get s() { return simdi; }};
+  // Yazı tipi sayfanın açılmasını bekletmesin diye sonradan eklenir.
+  const yt = document.createElement('link'); yt.rel = 'stylesheet'; yt.href = 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&display=swap'; document.head.append(yt);
+  return {HAZIR, coz, birikimi, bolumSec, mevsim, uygula, secim: () => secim, get s() { return simdi; }};
 })();
