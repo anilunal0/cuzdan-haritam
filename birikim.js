@@ -62,17 +62,43 @@ window.Birikim = (c) => {
   let anahtar = '', degerler = '';
   const saat = () => { const d = Fiyat.durum(); if (d.suruyor && !d.son) return 'Fiyatlar alınıyor'; if (!d.son) return 'Fiyat alınamadı'; const [g, z] = d.son.t.split(' '); return `${g === bugun() ? '' : gunAd(g) + ' '}${z.slice(0, 5)}`; };
   const canli = () => { const d = Fiyat.durum(); return !!d.son && !d.hata && Date.now() - d.son.alindi < 5 * 60000; };
+  // Toplam kâr/zarar kartı: halka, sayaç ve maliyet çubuğu. Fiyat değişince yerinde güncellenir.
+  let kart = null;
+  function kzKart(p) {
+    const C = 2 * Math.PI * 25, ilk = !kart;
+    if (ilk) {
+      const halka = s('circle', {cx: 31, cy: 31, r: 25, class: 'kh', 'stroke-dasharray': `0 ${C}`}), oran = h('b', {}), bas = h('span', {class: 'kt'}), tutar = h('b', {class: 'kn'}), m = h('i', {class: 'km'}), f = h('i', {class: 'kf'}), sol = h('span', {}), sag = h('span', {}), ger = h('span', {class: 'kg'});
+      kart = {halka, oran, bas, tutar, m, f, sol, sag, ger, su: 0, hedef: null, el: h('div', {class: 'kzk', role: 'group'}, h('div', {class: 'kr_', 'aria-hidden': 'true'}, s('svg', {viewBox: '0 0 62 62'}, s('circle', {cx: 31, cy: 31, r: 25, class: 'kz0'}), halka), oran), h('div', {class: 'ko'}, bas, tutar), h('div', {class: 'kc'}, m, f), h('div', {class: 'ka'}, sol, sag), ger)};
+    }
+    const k = kart, z = p.kz, art = Math.round(z) >= 0, enb = Math.max(p.maliyet, p.deger, 1), az = Math.min(p.maliyet, p.deger), im = (n) => `${Math.round(n) >= 0 ? '+' : '−'}${tl(Math.abs(n))}`, hedef = Math.round(z);
+    k.el.setAttribute('aria-label', `Toplam ${art ? 'kâr' : 'zarar'} ${tl(Math.abs(z))} TL, ${yuz(Math.abs(p.oran))}. Maliyet ${tl(p.maliyet)} TL, bugünkü değer ${tl(p.deger)} TL.`);
+    k.el.classList.toggle('eksi', !art); k.bas.textContent = art ? 'Toplam kâr' : 'Toplam zarar'; k.oran.textContent = yuz(Math.abs(p.oran));
+    k.sol.replaceChildren('Maliyet ', h('b', {}, tl(p.maliyet))); k.sag.replaceChildren('Bugün ', h('b', {}, tl(p.deger)));
+    k.ger.hidden = !p.ger; if (p.ger) k.ger.replaceChildren('Satışlardan gerçekleşen ', h('b', {}, `${im(p.ger)} TL`));
+    const yerles = () => { k.halka.setAttribute('stroke-dasharray', `${Math.max(0.02, Math.min(1, Math.abs(p.oran))) * C} ${C}`); k.m.style.width = az / enb * 100 + '%'; k.f.style.width = (enb - az) / enb * 100 + '%'; };
+    const yaz = (n) => { k.su = n; k.tutar.replaceChildren(im(n), h('small', {}, ' TL')); };
+    if (AZ) { yaz(z); yerles(); k.hedef = hedef; return k.el; }
+    if (ilk) { yaz(0); requestAnimationFrame(() => requestAnimationFrame(yerles)); setTimeout(yerles, 120); } else yerles();
+    if (k.hedef !== hedef) {
+      const bas = k.su, t0 = performance.now() + (ilk ? 260 : 0), sure = ilk ? 1100 : 700; k.hedef = hedef;
+      if (!ilk) { k.el.classList.remove('par'); void k.el.offsetWidth; k.el.classList.add('par'); }
+      const don = (t) => { if (kart !== k || k.hedef !== hedef) return; const q = Math.max(0, Math.min(1, (t - t0) / sure)); yaz(bas + (z - bas) * (1 - (1 - q) ** 4)); if (q < 1) requestAnimationFrame(don); };
+      requestAnimationFrame(don); setTimeout(() => { if (kart === k && k.hedef === hedef) yaz(z); }, sure + 500);
+    }
+    return k.el;
+  }
   function ust() {
     const p = portfoy(), bos = bosMu(p);
     $('#ayad').replaceChildren(h('span', {}, 'Toplam birikim'), h('small', {class: 'om', id: 'fsaat'}, h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `Canlı fiyat, ${saat()}` : Fiyat.durum().son ? `Son fiyat ${saat()}` : saat()));
     sayac(p.deger); $('#mb').hidden = true;
-    $('#om').replaceChildren(...(bos ? ['Altın, döviz ve diğer birikimlerinizi ekleyin'] : p.oran == null ? [`Maliyet ${tl(p.maliyet)} TL`] : [h('b', {class: 'pil ' + yon(p.kz)}, `${p.kz >= 0 ? 'Kâr' : 'Zarar'} ${fark(p.kz, p.oran).slice(1)}`)]));
+    if (bos || p.oran == null) { kart = null; $('#om').replaceChildren(bos ? 'Altın, döviz ve diğer birikimlerinizi ekleyin' : `Maliyet ${tl(p.maliyet)} TL${p.ger ? `. Satışlardan gerçekleşen ${fark(p.ger)}` : ''}`); }
+    else { const e = kzKart(p); if (e.parentNode !== $('#om') || $('#om').childNodes.length > 1) $('#om').replaceChildren(e); }
     const an = [p.acik.map((v) => v.an + Math.round(v.deger / Math.max(1, p.deger) * 200)).join(), Math.round(p.bt), $('#sahne').clientWidth, $('#sahne').clientHeight].join('|');
     const dg = p.acik.map((v) => Math.round(v.deger)).join(), yeni = an !== anahtar || !$('#sahne .kul');
     // Yalnız fiyat değiştiyse külçeler düşme hareketi olmadan yenilenir.
     if (yeni || dg !== degerler) { anahtar = an; degerler = dg; const k = kulce(p); k.classList.toggle('sabit', !yeni); $('#sahne').replaceChildren(k); }
   }
-  const sifirla = () => { anahtar = ''; };
+  const sifirla = () => { anahtar = ''; kart = null; };
   // Külçe yığını: değeri büyük olan varlığın külçesi daha yüksektir.
   function kulce(p) {
     const W = $('#sahne').clientWidth, H = $('#sahne').clientHeight, X = Math.min(W - 40, 420), x0 = (W - X) / 2, egim = 16, ust_ = 13;
@@ -115,7 +141,7 @@ window.Birikim = (c) => {
     return h('section', {class: 'bol'}, h('h2', {}, 'Kâr / zarar listesi'), h('div', {class: 'hap duz'}, [['tarih', 'Tarihe göre'], ['kar', 'Kâra göre']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(kzSira === k), onclick: () => { kzSira = k; ciz(); }}, a))),
       h('div', {class: 'kzl'}, l.map(({x, v, g, z}) => h('button', {type: 'button', class: 'kzs', onclick: () => ekleAc(null, x)}, h('span', {class: 'kzb'}, simge(x.varlik), h('span', {}, h('b', {}, ad(x.varlik, x.ad, x.ayar)), h('span', {class: 'mut kk'}, `${mik(x.miktar)} ${bir(x.varlik, x.ayar)}, ${tarihYil(x.tarih)}`)), z == null ? h('span', {class: 'mut kk'}, 'Fiyat yok') : h('b', {class: 'pil ' + yon(z)}, `${z >= 0 ? '+' : '−'}${yuz(Math.abs(z / x.tutar))}`)),
         h('span', {class: 'kzu'}, h('span', {}, h('small', {}, 'Maliyet'), tl(x.tutar), h('small', {}, `${tl(x.tutar / x.miktar, 2)} / ${bir(x.varlik, x.ayar)}`)), h('span', {}, h('small', {}, 'Bugün'), g == null ? '–' : tl(g), h('small', {}, v.f ? `${tl(v.f, 2)} / ${bir(x.varlik, x.ayar)}` : '')), h('span', {}, h('small', {}, z == null ? 'Fark' : z >= 0 ? 'Kâr' : 'Zarar'), h('b', {class: z == null ? '' : yon(z)}, z == null ? '–' : `${z >= 0 ? '+' : '−'}${tl(Math.abs(z))}`)))))),
-      o.length > 1 && h('div', {class: 'kutu kzt'}, h('span', {}, 'Toplam'), h('span', {}, `${tl(tm)} → ${tl(tg)} TL`), h('b', {class: yon(tg - tm)}, fark(tg - tm, (tg - tm) / tm))),
+      o.length > 1 && l.some((y) => y.satis) && h('div', {class: 'kutu kzt'}, h('span', {}, 'Alımların toplamı'), h('span', {}, `${tl(tm)} → ${tl(tg)} TL`), h('b', {class: yon(tg - tm)}, fark(tg - tm, (tg - tm) / tm))),
       l.some((y) => y.satis) && h('p', {class: 'mut kk'}, 'Bu listede alımlar, sonradan yapılan satışlar düşülmeden karşılaştırılır.'));
   }
   function portfoyB() {
@@ -124,8 +150,7 @@ window.Birikim = (c) => {
       p.bek.length > 0 && h('button', {class: 'ban', onclick: () => p.bek.length === 1 ? ekleAc(p.bek[0]) : bekleyenAc()}, h('span', {class: 'sor'}, String(p.bek.length)), h('span', {}, h('b', {}, 'Kartla yapılan altın alımı'), `${tl(p.bt)} TL. Tür ve miktar girin.`), ik(IK.sag)),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
       kzListe(p),
-      h('section', {class: 'bol'}, h('h2', {}, 'Genel durum'), h('dl', {class: 'bil kutu'}, [['Toplam varlık', tl(p.deger, 2) + ' TL'], ['Toplam maliyet', tl(p.maliyet, 2) + ' TL'], p.oran != null && ['Güncel kâr / zarar', fark(p.kz, p.oran), yon(p.kz)], p.ger !== 0 && ['Satışlardan gerçekleşen', fark(p.ger), yon(p.ger)]].filter(Boolean).map(([a, y, k]) => h('div', {}, h('dt', {}, a), h('dd', {class: k || ''}, y)))),
-        h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.')),
+      p.oran != null && h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.'),
       hedefKart(p),
     ];
   }

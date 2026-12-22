@@ -63,7 +63,7 @@
       }
     }
   }
-  const olur = () => tur !== 'yok' && gor && !document.hidden && !AZ.matches && document.documentElement.dataset.hareket !== '0';
+  const olur = () => tur !== 'yok' && gor && !document.hidden && !AZ.matches && document.documentElement.dataset.hareket !== '0' && !document.documentElement.classList.contains('kilit');
   function dongu(t) { no = 0; if (!olur()) return; if (t - son > 30) { ciz(Math.min(0.06, (t - son) / 1000)); son = t; } no = requestAnimationFrame(dongu); }
   function basla() { if (!no && olur()) { son = performance.now(); no = requestAnimationFrame(dongu); } }
   new IntersectionObserver((e) => { gor = e[0].isIntersecting; basla(); }).observe(hero); document.addEventListener('visibilitychange', basla); AZ.addEventListener('change', basla);
@@ -71,8 +71,8 @@
   addEventListener('tema', bak); new ResizeObserver(bak).observe(hero);
   // Yağmur temasında dokunulan yerde su halkası
   document.addEventListener('pointerdown', (e) => {
-    if (tur !== 'yagmur' || !olur() || !e.target.closest('button, .b, .kl')) return;
+    if (tur !== 'yagmur' || AZ.matches || document.documentElement.dataset.hareket === '0' || !e.target.closest('button, .b, .kl')) return;
     const x = document.createElement('i'); x.className = 'halk'; x.style.left = e.clientX + 'px'; x.style.top = e.clientY + 'px'; (document.querySelector('dialog[open]') || document.body).append(x); setTimeout(() => x.remove(), 700);
   }, {passive: true});
-  bak();
+  addEventListener('kilit', basla); bak();
 })();

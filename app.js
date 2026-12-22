@@ -424,9 +424,9 @@ function aylar(v) {
 // ---------- Silme ----------
 function sor(baslik, metin, evet) {
   return new Promise((ok) => {
-    const d = $('#onay'), bit = (r) => { d.onclose = null; d.close(); ok(r); };
+    const d = $('#onay'), bit = (r) => { d.onclose = null; d.close(); kilit(); ok(r); };
     d.replaceChildren(h('div', {class: 'ony'}, h('span', {class: 'uyi'}, ik(IK.cop)), h('h2', {id: 'onayB'}, baslik), h('p', {class: 'mut'}, metin), h('div', {class: 'cift'}, h('button', {class: 'dug sa', autofocus: true, onclick: () => bit(false)}, 'Vazgeç'), h('button', {class: 'dug kir', onclick: () => bit(true)}, evet))));
-    d.onclose = () => { if (!d.open) ok(false); }; d.showModal(); // art arda iki soruda ilkinin gecikmeli kapanış olayı ikincisini yanıtlamasın
+    d.onclose = () => { if (!d.open) ok(false); }; d.showModal(); kilit(); // art arda iki soruda ilkinin gecikmeli kapanış olayı ikincisini yanıtlamasın
   });
 }
 // Verilen kayıtları siler, "Geri al" ile hepsini PDF dahil geri getirir.
@@ -473,13 +473,13 @@ function pencere(ust, govde, k, geri) {
   x.addEventListener('pointerup', (e) => { e.preventDefault(); kapat(); });
   const bas = h('div', {class: 'db' + (k ? ' renk' : '') + (geri ? ' ger' : ''), st: k ? {'--k': renk(k)} : {}}, h('i', {class: 'tut_', 'aria-hidden': 'true'}), geri && h('button', {class: 'yu gr', type: 'button', 'aria-label': 'Geri', onclick: geri}, ik(IK.sol)), x, ust);
   surukle(bas); dlg.replaceChildren(bas, h('div', {class: 'dg'}, govde));
-  if (!dlg.open) dlg.showModal(); klavye();
+  if (!dlg.open) dlg.showModal(); kilit(); klavye();
 }
 function kapat() {
   if (!dlg.open || dlg.classList.contains('kap')) return;
   if (dlg.contains(document.activeElement)) document.activeElement.blur();
   // Azaltılmış harekette de kısa bekle: dokunuşun ardından gelen tık alttaki düğmeye düşmesin.
-  dlg.classList.add('kap'); clearTimeout(kapSure); kapSure = setTimeout(() => { dlg.classList.remove('kap'); dlg.style.transform = ''; if (dlg.open) dlg.close(); }, AZ ? 60 : 210);
+  dlg.classList.add('kap'); clearTimeout(kapSure); kapSure = setTimeout(() => { dlg.classList.remove('kap'); dlg.style.transform = ''; if (dlg.open) dlg.close(); }, AZ ? 60 : 210); kilit();
 }
 let tSure = 0;
 function tost(m, geri) {
@@ -503,7 +503,21 @@ function klavye() {
 if (vv) { vv.addEventListener('resize', klavye); vv.addEventListener('scroll', klavye); }
 dlg.addEventListener('cancel', (e) => { e.preventDefault(); kapat(); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) kapat(); });
-dlg.addEventListener('close', () => document.body.append(TOST));
+dlg.addEventListener('close', () => { document.body.append(TOST); kilit(); });
+// Pencere açıkken arka plan kilitlenir: sayfa bulunduğu yerde sabitlenir, kaymaz ve dokunuşlara yanıt vermez.
+// iPhone "overflow: hidden" ile yetinmediği için gövde konumuyla birlikte sabitlenir.
+let kilitY = null;
+function kilit() {
+  const ac = (dlg.open && !dlg.classList.contains('kap')) || $('#onay').open, b = document.body.style, k = document.documentElement; if (ac === (kilitY != null)) return;
+  if (ac) {
+    kilitY = scrollY; const pay = innerWidth - k.clientWidth;
+    if (innerWidth < 900) Object.assign(b, {position: 'fixed', top: -kilitY + 'px', left: '0', width: '100%'}); else { k.style.overflow = 'hidden'; b.paddingRight = pay ? pay + 'px' : ''; }
+  } else { Object.assign(b, {position: '', top: '', left: '', width: '', paddingRight: ''}); k.style.overflow = ''; const y = kilitY; kilitY = null; scrollTo({top: y, behavior: 'instant'}); }
+  k.classList.toggle('kilit', ac); $('#uyg').inert = ac; $('#nav').inert = ac; dispatchEvent(new Event('kilit'));
+}
+$('#onay').addEventListener('close', kilit);
+// Pencerenin dışındaki karartılmış alanda parmak kaydırma sayfayı oynatmasın.
+document.addEventListener('touchmove', (e) => { if (kilitY != null && (e.target === dlg || e.target === $('#onay') || !e.target.closest('dialog')) && e.cancelable) e.preventDefault(); }, {passive: false});
 // Büyük favoriler + "tümü" düğmesi. l: [{k, ad, renk, ikon, grup}]
 const acikListe = new Set(); // "tümü" listesi açık bırakılan seçiciler
 function secici(l, fav, secili, sec, yazi, duzenle) {
@@ -648,7 +662,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '3.0';
+const SURUM = '3.1';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
