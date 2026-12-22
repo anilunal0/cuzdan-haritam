@@ -77,7 +77,12 @@ const bellekli = (f, ek) => { let an = null, m = null; return (a) => { const y =
 const ayarlar = () => D.belgeler.get('ayarlar') || {};
 const kural = bellekli(() => new Map((ayarlar().kurallar || []).map((k) => [k.firma, k.kat])));
 const kesimGunu = () => { const e = ekstreler(); return e.length ? +e[e.length - 1].bitis.slice(8) : ayarlar().kesim || 31; };
-const ekstreler = bellekli(() => [...D.belgeler.values()].filter((b) => b.tip === 'ekstre').sort((a, b) => a.donem < b.donem ? -1 : 1));
+// Banka alanı olmayan eski kayıtlar İş Bankası ekstresidir ve "ay-DÖNEM" adıyla durur; diğer bankalar "ay-DÖNEM-banka" adını alır.
+const ekstreler = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'ekstre').map(([id, b]) => ({...b, belge: id, pdf: id.slice(3), banka: b.banka || 'isbank'})).sort((a, b) => a.donem !== b.donem ? (a.donem < b.donem ? -1 : 1) : a.belge < b.belge ? -1 : 1));
+const donemEkstre = (d) => ekstreler().filter((e) => e.donem === d);
+const BKOD = Object.keys(Ekstre.BANKA), bankaAd = (e) => (Ekstre.BANKA[e.banka] || Ekstre.BANKA.diger)[0] + (ekstreler().some((x) => x.banka === e.banka && x.kart && e.kart && x.kart !== e.kart) ? ` ••${e.kart}` : '');
+const bankaSimge = (b) => h('span', {class: 'fis vs', st: {'--k': Tema.s.varlik(BKOD.indexOf(b) * 3 + 1, (Ekstre.BANKA[b] || Ekstre.BANKA.diger)[2])}, 'aria-hidden': 'true'}, h('b', {}, (Ekstre.BANKA[b] || Ekstre.BANKA.diger)[1]));
+const borcu = (e) => e.borc != null ? e.borc : e.toplam;
 const eller = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'el').map(([id, b]) => ({...b, belge: id})));
 const krediler = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'kredi').map(([id, b]) => ({...b, belge: id})).sort((a, b) => a.bit < b.bit ? -1 : 1));
 // Kredinin ilk taksitten son taksite kadar tüm ödeme günleri. Ayın 31'i olmayan aylarda son gün alınır.
@@ -116,18 +121,18 @@ const tahminBellek = new Map();
 const tahmin = (x) => { const h = x.ham || x.firma; if (!tahminBellek.has(h)) tahminBellek.set(h, Sinif.bul(h)[1]); const t = tahminBellek.get(h); return t !== 'belirsiz' ? t : Sinif.benzer(x.firma, ayarlar().kurallar || []) || x.kat; };
 const adlariTara = bellekli(() => { ekstreler().forEach((b) => b.islemler.forEach((x) => tekAd(x.firma))); return true; });
 const ayVeri = bellekli((d) => {
-  const e = D.belgeler.get('ay-' + d), k = kural();
+  const es = donemEkstre(d), e = es[0] || null, k = kural(), cok = es.length > 1;
   const son = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5), 0)).getUTCDate();
-  const bitis = e ? e.bitis : d + '-' + String(son).padStart(2, '0'), bas = e ? e.baslangic : d + '-01';
+  const bitis = e ? es.map((x) => x.bitis).sort().pop() : d + '-' + String(son).padStart(2, '0'), bas = e ? es.map((x) => x.baslangic).sort()[0] : d + '-01';
   adlariTara();
-  const r = [...(e ? e.islemler.map((x) => ({...x, firma: tekAd(x.firma), kat: tahmin(x)})) : []), ...eller().filter((x) => donemOf(x.tarih) === d).map((x) => ({...x, id: x.belge, tur: 'alis', el: true})),
+  const r = [...es.flatMap((q) => q.islemler.map((x) => ({...x, id: q.pdf + x.id, firma: tekAd(x.firma), kat: tahmin(x), ...(cok ? {bnk: bankaAd(q)} : {})}))), ...eller().filter((x) => donemOf(x.tarih) === d).map((x) => ({...x, id: x.belge, tur: 'alis', el: true})),
     ...krediler().flatMap((x) => { const p = plan(x); return p.map((t, i) => ({id: x.belge + i, belge: x.belge, firma: x.ad, kat: 'kredi', tutar: x.tutar, tarih: t, tur: 'kredi', kno: i + 1, ksay: p.length})).filter((y) => donemOf(y.tarih) === d); }),
     ...B.kartHarcama().filter((x) => kartDonem(x.tarih) === d)]
     .map((x) => ({...x, kat: k.get(x.firma) || x.kat}));
-  return {donem: d, bas, bitis, gunSon: r.reduce((a, x) => x.tarih > a && x.tarih.slice(0, 7) <= d ? x.tarih : a, bitis), e, r, toplam: top_(r), maas: (e && e.maas) || ayarlar().maas || 0};
+  return {donem: d, bas, bitis, gunSon: r.reduce((a, x) => x.tarih > a && x.tarih.slice(0, 7) <= d ? x.tarih : a, bitis), e, es, r, toplam: top_(r), maas: es.reduce((a, x) => x.maas || a, 0) || ayarlar().maas || 0};
 });
 // Tüm ekstre satırları, güncel kategorileriyle.
-const kartSatirlari = bellekli(() => { adlariTara(); const k = kural(); return ekstreler().flatMap((e) => e.islemler.map((x) => { const f = tekAd(x.firma); return {...x, firma: f, kat: k.get(f) || tahmin(x), donem: e.donem, anahtar: e.donem + x.id}; })); });
+const kartSatirlari = bellekli(() => { adlariTara(); const k = kural(); return ekstreler().flatMap((e) => e.islemler.map((x) => { const f = tekAd(x.firma); return {...x, firma: f, kat: k.get(f) || tahmin(x), donem: e.donem, anahtar: e.pdf + x.id}; })); });
 const grupla = (r, al) => {
   const m = new Map();
   r.forEach((x) => { const a = al(x); if (!m.has(a)) m.set(a, []); m.get(a).push(x); });
@@ -283,7 +288,7 @@ function ustCiz(v) {
   H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat);
   if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
   const r = G.kat ? v.r.filter((x) => x.kat === G.kat) : v.r, t = G.kat ? top_(r) : v.toplam;
-  $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `Ekstre ${gunK(v.bas)} – ${gunK(v.bitis)}` : 'Ekstre yüklenmedi'));
+  $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `${v.es.length > 1 ? `${v.es.length} ekstre` : 'Ekstre'} ${gunK(v.bas)} – ${gunK(v.bitis)}` : 'Ekstre yüklenmedi'));
   sayac(t);
   $('#mb').hidden = !!G.kat || !v.maas;
   $('#mb i').style.width = Math.min(100, v.maas ? t / v.maas * 100 : 0) + '%';
@@ -306,7 +311,7 @@ function katAc(k, n) {
 
 // ---------- Ortak parçalar ----------
 const satir = (o) => h('button', {class: 'sat', onclick: o.git}, fis(o.kat), h('span', {}, h('b', {}, o.ad), h('span', {class: 'mut kk'}, o.alt), o.oran != null && h('span', {class: 'cu', st: {'--k': renk(o.kat), '--w': Math.max(1, Math.min(100, o.oran * 100)) + '%'}}, h('i'))), h('span', {class: 'sag'}, h('b', {}, tl(o.t)), h('span', {class: 'mut kk'}, o.yan)));
-const turAd = (x) => [x.tur === 'iade' ? 'iade' : x.tur === 'eski' ? 'önceki dönem taksiti' : x.tur === 'ucret' ? 'banka ücreti' : x.tur === 'kredi' ? `${x.kno}/${x.ksay} taksit${x.tarih > bugun() ? ', ödeme bekliyor' : ''}` : x.el ? 'elle eklendi' : x.birikim ? 'birikim alımı' : '', x.say ? `${x.no}/${x.say} taksit` : ''].filter(Boolean).join(', ');
+const turAd = (x) => [x.tur === 'iade' ? 'iade' : x.tur === 'eski' ? 'önceki dönem taksiti' : x.tur === 'ucret' ? 'banka ücreti' : x.tur === 'kredi' ? `${x.kno}/${x.ksay} taksit${x.tarih > bugun() ? ', ödeme bekliyor' : ''}` : x.el ? 'elle eklendi' : x.birikim ? 'birikim alımı' : '', x.say ? `${x.no}/${x.say} taksit` : '', x.bnk || ''].filter(Boolean).join(', ');
 const yukleDug = (yazi) => h('button', {class: 'dug', onclick: () => ekleAc('ekstre')}, ik(IK.yukle), yazi);
 
 // ---------- Özet ----------
@@ -316,6 +321,7 @@ function ozet(v) {
   const bel = grupla(v.r.filter((x) => x.kat === 'belirsiz'), (x) => x.firma), enb = Math.max(1, ...gr.map((g) => g.t));
   return [
     bel.length && h('button', {class: 'ban', onclick: () => tanit(bel)}, h('span', {class: 'sor'}, '?'), h('span', {}, h('b', {}, 'Kategori seçimi gerekli'), `${bel.length} işyeri, ${tl(top_(bel.flatMap((b) => b.r)))} TL`), ik(IK.sag)),
+    borcBolum(v),
     h('section', {class: 'bol'}, h('h2', {}, 'Kategori dağılımı'), h('div', {}, gr.map((g) => {
       const l = lim.get(g.ad), firma = new Set(g.r.map((x) => x.firma)).size;
       return satir({kat: g.ad, ad: ad(g.ad), alt: l ? (g.t > l ? `Limit ${tl(g.t - l)} TL aşıldı` : `Kalan limit ${tl(l - g.t)} TL`) : g.ad === 'kredi' ? `${firma} kredi` : `${firma} işyeri${g.k ? `, ${g.k} işlem` : ''}`, t: g.t, yan: yuz(g.t / (v.toplam || 1)), oran: l ? g.t / l : g.t / enb, git: () => katAc(g.ad)});
@@ -324,6 +330,32 @@ function ozet(v) {
     h('section', {class: 'bol'}, h('h2', {}, 'Öne çıkanlar'), h('div', {class: 'kar'}, bulgular(v))),
     taksitler(v),
   ];
+}
+// Kart borçları: güncel dönemde her kartın son ekstresi, geçmiş dönemde yalnız o döneminkiler.
+function borcListe(d) {
+  const son = donemler(), guncel = son[son.length - 1] === d, m = new Map(); for (const e of ekstreler()) if (guncel ? e.donem <= d : e.donem === d) m.set(e.banka + '|' + (e.kart || ''), e);
+  // Kart numarası okunamayan eski kayıt, aynı bankanın yeni ekstresi varsa tekrar sayılmaz.
+  return [...m.values()].filter((e) => e.kart || ![...m.values()].some((x) => x !== e && x.banka === e.banka && x.donem > e.donem)).sort((a, b) => borcu(b) - borcu(a));
+}
+const kalanGun = (t) => Math.round((Date.parse(t) - Date.parse(bugun())) / 864e5);
+const odemeYazi = (e) => { if (e.odendi) return 'Ödendi'; if (!e.sonOdeme) return `${ayAd(e.donem)} ekstresi`; const g = kalanGun(e.sonOdeme); return `Son ödeme ${gunAd(e.sonOdeme)}${g > 1 && g <= 45 ? `, ${g} gün kaldı` : g === 1 ? ', yarın' : g === 0 ? ', bugün' : g < 0 && g > -45 ? ', tarihi geçti' : ''}`; };
+function borcBolum(v) {
+  const l = borcListe(v.donem); if (!l.length) return null;
+  const ac = l.filter((e) => !e.odendi && borcu(e) > 0), t = ac.reduce((a, e) => a + borcu(e), 0), as = ac.reduce((a, e) => a + (e.asgari || 0), 0);
+  return h('section', {class: 'bol'}, h('h2', {}, 'Kart borçları'), h('div', {class: 'kutu brc'}, h('span', {class: 'mut kk'}, ac.length ? `Ödenecek toplam${l.length > 1 ? `, ${ac.length} kart` : ''}` : 'Tüm kart borçları ödendi'), h('b', {class: 'brt'}, `${tl(t, 2)} TL`), as > 0 && h('span', {class: 'mut kk'}, `Asgari ödeme toplamı ${tl(as, 2)} TL`),
+    ac.length > 1 && h('div', {class: 'brs', 'aria-hidden': 'true'}, ac.map((e) => h('i', {st: {background: Tema.s.varlik(BKOD.indexOf(e.banka) * 3 + 1, Ekstre.BANKA[e.banka][2]), flex: `${borcu(e)} 0 0`}})))),
+    h('div', {}, l.map((e) => h('button', {class: 'sat', onclick: () => bankaAc(e.belge)}, bankaSimge(e.banka), h('span', {}, h('b', {}, bankaAd(e)), h('span', {class: 'mut kk' + (!e.odendi && e.sonOdeme && kalanGun(e.sonOdeme) <= 3 && kalanGun(e.sonOdeme) > -45 ? ' acil' : '')}, odemeYazi(e))), h('span', {class: 'sag'}, h('b', {class: e.odendi ? 'ode' : ''}, tl(borcu(e))), h('span', {class: 'mut kk'}, e.odendi ? '' : t > 0 && ac.length > 1 ? yuz(borcu(e) / t) : 'TL'))))),
+    h('button', {class: 'dug sa', onclick: () => ekleAc('ekstre')}, ik(IK.yukle), 'Başka banka ekstresi ekle'));
+}
+function bankaAc(id) {
+  const e = ekstreler().find((x) => x.belge === id); if (!e) return; const r = ayVeri(e.donem).r.filter((x) => String(x.id).startsWith(e.pdf + 'i') && !x.belge).sort((a, b) => a.tarih < b.tarih ? 1 : -1);
+  const st = (a, d) => d ? h('div', {}, h('dt', {}, a), h('dd', {}, d)) : null;
+  pencere([h('h2', {}, bankaAd(e)), h('span', {}, `${ayAd(e.donem)} ekstresi`)], [
+    h('dl', {class: 'bil'}, st('Ekstre borcu', e.borc != null ? `${tl(e.borc, 2)} TL` : 'Okunamadı'), st('Asgari ödeme', e.asgari ? `${tl(e.asgari, 2)} TL` : ''), st('Son ödeme tarihi', e.sonOdeme ? gunAd(e.sonOdeme) + ' ' + e.sonOdeme.slice(0, 4) : ''), st('Hesap kesim tarihi', gunAd(e.bitis) + ' ' + e.bitis.slice(0, 4)), st('Dönem harcaması', `${tl(e.toplam, 2)} TL`)),
+    anahtarA('tamam', 'Borç ödendi', 'Toplam borçtan düşülür', !!e.odendi, (x) => { const {odendi, ...b} = D.belgeler.get(id); kaydet(id, x ? {...b, odendi: true} : b); }),
+    h('div', {class: 'cift'}, PDFLER.has(e.pdf) && h('button', {class: 'dug sa', onclick: () => pdfAc(e.pdf)}, ik(IK.belge), 'PDF’i aç'), h('button', {class: 'dug teh', onclick: () => ekstreSil(e)}, ik(IK.cop), 'Ekstreyi sil')),
+    h('section', {class: 'bol'}, h('h3', {}, `${r.length} işlem`), h('div', {}, r.map((x) => satir({kat: x.kat, ad: x.firma, alt: [gunAd(x.tarih), turAd({...x, bnk: ''})].filter(Boolean).join(', '), t: x.tutar, yan: ad(x.kat), git: () => firmaAc(x.firma)})))),
+  ]);
 }
 function bulgular(v) {
   const al = v.r.filter((x) => x.tur === 'alis'); if (!al.length) return [h('p', {class: 'mut'}, 'Bu dönem için yeterli veri bulunmuyor.')];
@@ -435,10 +467,10 @@ function aylar(v) {
       : on ? h('section', {class: 'bol'}, h('h2', {}, `${ayAd(on.donem)} karşılaştırması`), h('p', {}, v.toplam >= on.toplam ? `Toplam harcama ${tl(v.toplam - on.toplam)} TL arttı.` : `Toplam harcama ${tl(on.toplam - v.toplam)} TL azaldı.`),
       h('div', {}, fark.map((x) => satir({kat: x.k, ad: ad(x.k), alt: `${tl(x.e)} TL → ${tl(x.y)} TL`, t: x.f, yan: x.f > 0 ? 'arttı' : x.f < 0 ? 'azaldı' : 'aynı', git: () => katAc(x.k)}))))
       : h('section', {class: 'kutu'}, h('b', {}, 'Dönem karşılaştırması'), h('p', {class: 'mut'}, 'Karşılaştırma için en az iki döneme ait ekstre gereklidir.'), yukleDug('Ekstre yükle')),
-    h('section', {class: 'bol'}, h('h2', {}, 'Ekstreler'), ekstreler().length ? h('div', {class: 'bol'}, [...ekstreler()].reverse().map((e) => h('div', {class: 'kutu'}, h('div', {st: {display: 'flex', 'justify-content': 'space-between', gap: '10px'}}, h('b', {}, ayAd(e.donem)), h('b', {}, tl(e.toplam, 2) + ' TL')),
+    h('section', {class: 'bol'}, h('h2', {}, 'Ekstreler'), ekstreler().length ? h('div', {class: 'bol'}, [...ekstreler()].reverse().map((e) => h('div', {class: 'kutu'}, h('div', {st: {display: 'flex', 'justify-content': 'space-between', gap: '10px'}}, h('b', {}, `${bankaAd(e)}, ${ayAd(e.donem)}`), h('b', {}, tl(e.toplam, 2) + ' TL')),
       h('span', {class: 'mut kk'}, `${gunAd(e.baslangic)} – ${gunAd(e.bitis)}, ${e.islemler.length} işlem${e.sonOdeme ? `. Son ödeme ${gunAd(e.sonOdeme)}` : ''}${e.asgari ? `, asgari ${tl(e.asgari, 2)} TL` : ''}`),
-      h('div', {class: 'cift'}, PDFLER.has(e.donem) && h('button', {class: 'dug sa', onclick: () => pdfAc(e.donem)}, ik(IK.belge), 'PDF’i aç'), h('button', {class: 'dug teh', onclick: () => ekstreSil(e)}, ik(IK.cop), 'Ekstreyi sil'))))) : h('p', {class: 'mut'}, 'Yüklenmiş ekstre bulunmuyor.')),
-    h('section', {class: 'kutu'}, h('b', {}, `${ayAd(G.ay)} dönemini sil`), h('p', {class: 'mut kk'}, 'Bu döneme ait ekstre, elle eklenen harcamalar ve PDF dosyası birlikte silinir. Krediler ve birikimler korunur.'), h('button', {class: 'dug kir', onclick: () => aySil(v)}, ik(IK.cop), 'Dönemi tamamen sil')),
+      h('div', {class: 'cift'}, PDFLER.has(e.pdf) && h('button', {class: 'dug sa', onclick: () => pdfAc(e.pdf)}, ik(IK.belge), 'PDF’i aç'), h('button', {class: 'dug teh', onclick: () => ekstreSil(e)}, ik(IK.cop), 'Ekstreyi sil'))))) : h('p', {class: 'mut'}, 'Yüklenmiş ekstre bulunmuyor.')),
+    h('section', {class: 'kutu'}, h('b', {}, `${ayAd(G.ay)} dönemini sil`), h('p', {class: 'mut kk'}, 'Bu döneme ait tüm ekstreler, elle eklenen harcamalar ve PDF dosyaları birlikte silinir. Krediler ve birikimler korunur.'), h('button', {class: 'dug kir', onclick: () => aySil(v)}, ik(IK.cop), 'Dönemi tamamen sil')),
   ];
 }
 
@@ -451,31 +483,40 @@ function sor(baslik, metin, evet) {
   });
 }
 // Verilen kayıtları siler, "Geri al" ile hepsini PDF dahil geri getirir.
-async function topluSil(idler, donem, mesaj) {
-  const eski = idler.map((id) => [id, D.belgeler.get(id)]).filter(([, b]) => b), pdf = donem && PDFLER.has(donem) ? await Pdf.al(donem).catch(() => null) : null;
+async function topluSil(idler, pdfler, mesaj) {
+  const eski = idler.map((id) => [id, D.belgeler.get(id)]).filter(([, b]) => b), yedek = [];
+  for (const a of pdfler) if (PDFLER.has(a)) { const p = await Pdf.al(a).catch(() => null); if (p) yedek.push([a, p]); }
   for (const [id] of eski) if (!await kaydet(id, null)) return;
-  if (donem) { await Pdf.sil(donem).catch(() => {}); PDFLER.delete(donem); ciz(); }
-  tost(mesaj, async () => { for (const [id, b] of eski) await kaydet(id, b); if (pdf) { await Pdf.koy(donem, pdf.ad, pdf.ham).catch(() => {}); PDFLER.add(donem); ciz(); } });
+  for (const a of pdfler) { await Pdf.sil(a).catch(() => {}); PDFLER.delete(a); } if (pdfler.length) ciz();
+  tost(mesaj, async () => { for (const [id, b] of eski) await kaydet(id, b); for (const [a, p] of yedek) { await Pdf.koy(a, p.ad, p.ham).catch(() => {}); PDFLER.add(a); } if (yedek.length) ciz(); });
 }
 async function ekstreSil(e) {
-  if (await sor(`${ayAd(e.donem)} ekstresi silinsin mi?`, `${e.islemler.length} işlem ve ${tl(e.toplam, 2)} TL tutarındaki kayıt kaldırılacak. Elle eklenen harcamalar korunur.`, 'Ekstreyi sil')) topluSil(['ay-' + e.donem], e.donem, 'Ekstre silindi.');
+  if (await sor(`${bankaAd(e)} ${ayAd(e.donem)} ekstresi silinsin mi?`, `${e.islemler.length} işlem ve ${tl(e.toplam, 2)} TL tutarındaki kayıt kaldırılacak. Diğer bankaların ekstreleri ve elle eklenen harcamalar korunur.`, 'Ekstreyi sil')) { kapat(); topluSil([e.belge], [e.pdf], 'Ekstre silindi.'); }
 }
 async function aySil(v) {
-  const el = eller().filter((x) => donemOf(x.tarih) === v.donem), say = [v.e && `${v.e.islemler.length} işlemlik ekstre`, el.length && `elle eklenen ${el.length} harcama`, PDFLER.has(v.donem) && 'PDF dosyası'].filter(Boolean);
+  const el = eller().filter((x) => donemOf(x.tarih) === v.donem), pd = v.es.filter((e) => PDFLER.has(e.pdf)).length, say = [v.es.length && (v.es.length > 1 ? `${v.es.length} bankanın ekstresi` : `${v.e.islemler.length} işlemlik ekstre`), el.length && `elle eklenen ${el.length} harcama`, pd && (pd > 1 ? `${pd} PDF dosyası` : 'PDF dosyası')].filter(Boolean);
   if (!say.length) { tost('Bu dönemde silinecek kayıt yok. Krediler Özet bölümünden yönetilir.'); return; }
-  if (await sor(`${ayAd(v.donem)} dönemi tamamen silinsin mi?`, `Silinecekler: ${say.join(', ')}. Kredi tanımları ve birikim kayıtları korunur.`, 'Dönemi sil')) { G.gun = null; topluSil(['ay-' + v.donem, ...el.map((x) => x.belge)], v.donem, `${ayAd(v.donem)} silindi.`); }
+  if (await sor(`${ayAd(v.donem)} dönemi tamamen silinsin mi?`, `Silinecekler: ${say.join(', ')}. Kredi tanımları ve birikim kayıtları korunur.`, 'Dönemi sil')) { G.gun = null; topluSil([...v.es.map((e) => e.belge), ...el.map((x) => x.belge)], v.es.map((e) => e.pdf), `${ayAd(v.donem)} silindi.`); }
 }
 
 // ---------- PDF ----------
-const PDFLER = new Set(); // PDF'i bu cihazda bulunan dönemler
+const PDFLER = new Set(); // PDF'i bu cihazda bulunan ekstreler
 const OKUNAN = new WeakMap(); // yeni okunan ekstrenin özgün dosyası
 const pdfTara = () => Pdf.hepsi().then((l) => { PDFLER.clear(); l.forEach((d) => PDFLER.add(d)); ciz(); }, () => {});
+// Parola yalnızca dosyayı açmak için kullanılır; hiçbir yere kaydedilmez.
+const parolaSor = (kap, ad_, yanlis) => new Promise((ok) => {
+  const g = h('input', {type: 'password', id: 'pPar', autocomplete: 'off', autocapitalize: 'off'}), e = hataP();
+  kap.replaceChildren(h('form', {class: 'bol', st: {gap: '14px'}, onsubmit: (ev) => { ev.preventDefault(); if (goster(e, g.value ? '' : 'PDF parolasını girin.')) return; ok(g.value); }}, h('b', {}, `${ad_} parola korumalı`), h('p', {class: 'mut kk'}, 'Bankanın ekstre için bildirdiği PDF parolasını girin. Parola bu cihazda yalnızca dosyayı açmak için kullanılır, saklanmaz. İnternet bankacılığı şifrenizi yazmayın.'), h('label', {class: 'al'}, 'PDF parolası', g), e, h('div', {class: 'cift'}, h('button', {class: 'dug sa', type: 'button', onclick: () => ok(null)}, 'Bu dosyayı geç'), h('button', {class: 'dug', type: 'submit'}, 'Aç'))));
+  if (yanlis) goster(e, 'Parola yanlış. Tekrar deneyin.'); g.focus();
+});
 async function pdfAc(donem) {
   const say = h('div', {class: 'bol'}, h('p', {class: 'mut'}, 'PDF açılıyor…'));
-  pencere([h('h2', {}, ayAd(donem)), h('span', {}, 'Hesap özeti')], say);
+  const eb = ekstreler().find((x) => x.pdf === donem); pencere([h('h2', {}, ayAd(donem.slice(0, 7))), h('span', {}, `${eb ? bankaAd(eb) + ' ' : ''}hesap özeti`)], say);
   try {
     const p = await Pdf.al(donem), f = new File([p.ham], p.ad, {type: 'application/pdf'}), pay = navigator.canShare && navigator.canShare({files: [f]});
-    const b = await (await pdfjs()).getDocument({data: new Uint8Array(p.ham.slice(0)), isEvalSupported: false, disableFontFace: true}).promise, gen = say.clientWidth, or = Math.min(3, devicePixelRatio || 1) * 1.5;
+    let b = null, pr = '', yn = false; const pj = await pdfjs();
+    while (!b) { try { b = await pj.getDocument({data: new Uint8Array(p.ham.slice(0)), isEvalSupported: false, disableFontFace: true, ...(pr ? {password: pr} : {})}).promise; } catch (e) { if (e.name !== 'PasswordException') throw e; pr = await parolaSor(say, p.ad, yn); yn = true; if (!pr) { kapat(); return; } say.replaceChildren(h('p', {class: 'mut'}, 'PDF açılıyor…')); } }
+    const gen = say.clientWidth, or = Math.min(3, devicePixelRatio || 1) * 1.5;
     const kap = h('div', {class: 'syf'}), sayfa = [];
     say.replaceChildren(h('button', {class: 'dug sa', onclick: () => { if (pay) { navigator.share({files: [f]}).catch(() => {}); return; } const u = URL.createObjectURL(f), a = h('a', {href: u, download: f.name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }}, pay ? 'Paylaş veya kaydet' : 'Bilgisayara indir'), kap);
     for (let n = 1; n <= b.numPages; n++) {
@@ -596,34 +637,53 @@ function ekleAc(mod = 'ekstre') {
 function yukleForm() {
   const kap = h('div', {class: 'bol'});
   const giris = h('input', {type: 'file', accept: 'application/pdf,.pdf', multiple: true, 'aria-label': 'Ekstre PDF dosyası seçin', onchange: () => oku([...giris.files])});
-  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’i seçin'), h('span', {class: 'mut kk'}, 'Birden fazla dosya seçilebilir'), giris), h('p', {class: 'mut kk'}, 'Dosyalar bu cihazda işlenir ve saklanır, hiçbir sunucuya gönderilmez. İş Bankası Maximum ekstreleri desteklenir; diğer bankaların ekstrelerinde eksik okuma olabilir.'));
+  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’lerini seçin'), h('span', {class: 'mut kk'}, 'Farklı bankaları birlikte seçebilirsiniz'), giris), h('div', {class: 'bnk'}, ['isbank', 'akbank', 'denizbank', 'enpara'].map((b) => h('span', {}, bankaSimge(b), Ekstre.BANKA[b][0]))), h('p', {class: 'mut kk'}, 'Banka kendiliğinden tanınır. Dosyalar bu cihazda işlenir ve saklanır, hiçbir sunucuya gönderilmez.'));
   const oku = async (dosyalar) => {
     if (!dosyalar.length) return;
-    const cu = h('i'), yz = h('b', {}, 'Dosya okunuyor'); kap.replaceChildren(yz, h('div', {class: 'oku'}, cu));
+    const cu = h('i'), yz = h('b', {}, 'Dosya okunuyor'), oc = h('div', {class: 'oku'}, cu); kap.replaceChildren(yz, oc);
     const son = [], hata = [];
     for (const [i, d] of dosyalar.entries()) {
       yz.textContent = dosyalar.length > 1 ? `${i + 1}. dosya okunuyor` : 'İşlemler okunuyor';
-      try { const ham = await d.arrayBuffer(), e = await Ekstre.pdfOku(new Uint8Array(ham.slice(0)), await pdfjs(), (p) => { cu.style.width = (i + p) / dosyalar.length * 100 + '%'; }); OKUNAN.set(e, {ham, ad: d.name}); son.push(e); }
-      catch (e) { hata.push(`${d.name}: ${e.name === 'PasswordException' ? 'dosya parola korumalı, parolasız sürümünü yükleyin' : e.message === 'islem-yok' ? 'işlem satırı bulunamadı, dosya taranmış görüntü olabilir' : 'okunamadı'}`); }
+      try {
+        const ham = await d.arrayBuffer(), pj = await pdfjs(); let e = null, pr = '', yn = false;
+        while (!e) {
+          try { e = await Ekstre.pdfOku(new Uint8Array(ham.slice(0)), pj, (p) => { cu.style.width = (i + p) / dosyalar.length * 100 + '%'; }, pr); }
+          catch (h_) { if (h_.name !== 'PasswordException') throw h_; pr = await parolaSor(kap, d.name, yn); yn = true; kap.replaceChildren(yz, oc); if (!pr) throw h_; }
+        }
+        OKUNAN.set(e, {ham, ad: d.name}); son.push(e);
+      }
+      catch (e) { hata.push(`${d.name}: ${e.name === 'PasswordException' ? 'parola girilmediği için atlandı' : e.message === 'islem-yok' ? 'işlem satırı bulunamadı, dosya taranmış görüntü olabilir' : 'okunamadı'}`); }
     }
     onizle(kap, son, hata);
   };
   return kap;
 }
+// Aynı bankanın aynı dönemdeki ikinci kartı ayrı kayıt olur; aynı kartın ekstresi yeniden yüklenirse eskisinin yerini alır.
+function ekstreId(e, once = []) {
+  const b = 'ay-' + e.donem + (e.banka !== 'isbank' ? '-' + e.banka : ''), kay = [...ekstreler().filter((x) => x.donem === e.donem && x.banka === e.banka), ...once.filter((x) => x.e.donem === e.donem && x.e.banka === e.banka).map((x) => ({belge: x.id, kart: x.e.kart}))];
+  const ayni = kay.find((x) => !x.kart || !e.kart || x.kart === e.kart); if (ayni) return ayni.belge; return kay.some((x) => x.belge === b) ? `${b}-${e.kart}` : b;
+}
 function onizle(kap, son, hata) {
-  const maas = h('input', {inputmode: 'numeric', id: 'yMaas', value: ayarlar().maas ? ham(ayarlar().maas) : '', placeholder: 'Örn. 50.000'});
-  kap.replaceChildren(...hata.map((m) => h('p', {st: {color: 'var(--bad)'}, role: 'alert'}, m)), ...son.map((e) => {
-    const g = grupla(e.islemler, (x) => x.kat), b = new Set(e.islemler.filter((x) => (kural().get(x.firma) || tahmin(x)) === 'belirsiz').map((x) => x.firma)).size;
-    return h('div', {class: 'kutu'}, h('b', {}, `${ayAd(e.donem)}, ${e.islemler.length} işlem`), h('span', {st: {'font-size': '28px', 'font-weight': 800}}, tl(e.toplam, 2) + ' TL'), h('div', {st: {display: 'flex', height: '14px', gap: '2px', 'border-radius': '7px', overflow: 'hidden'}}, g.filter((x) => x.t > 0).map((x) => h('i', {st: {background: renk(x.ad), flex: `${x.t} 0 0`}}))),
-      h('span', {class: 'kk'}, e.tutuyor ? 'Toplam, ekstredeki borç tutarıyla eşleşiyor.' : e.tutuyor === false ? `Uyarı: Ekstredeki borç ${tl(e.borc, 2)} TL. Bazı satırlar okunamamış olabilir.` : 'Ekstre toplamı bulunamadı. Tutarları kontrol edin.'),
-      b > 0 && h('span', {class: 'mut kk'}, `${b} işyeri sınıflandırma bekliyor.`), D.belgeler.has('ay-' + e.donem) && h('span', {class: 'mut kk'}, 'Bu dönem kayıtlı. Kaydettiğinizde mevcut ekstrenin yerini alır.'));
-  }), son.length ? h('div', {class: 'bol'}, h('label', {class: 'al'}, 'Dönem geliri (TL)', maas), h('button', {class: 'dug', onclick: async (ev) => {
-    ev.currentTarget.disabled = true; const m = para(maas.value) || 0;
+  const maas = h('input', {inputmode: 'numeric', id: 'yMaas', value: ayarlar().maas ? ham(ayarlar().maas) : '', placeholder: 'Örn. 50.000'}), liste = () => { const l = []; for (const e of son) l.push({e, id: ekstreId(e, l)}); return l; };
+  const ayniMi = (l, i) => l.findIndex((x) => x.id === l[i].id) !== i, bt = son.filter((e) => e.borc != null), ciz_ = () => {
+    const l = liste();
+    kutular.replaceChildren(...l.map(({e, id}, i) => {
+      const g = grupla(e.islemler, (x) => x.kat), b = new Set(e.islemler.filter((x) => (kural().get(x.firma) || tahmin(x)) === 'belirsiz').map((x) => x.firma)).size, sc = h('select', {'aria-label': 'Banka', onchange: () => { e.banka = sc.value; ciz_(); }}, BKOD.map((k) => h('option', {value: k, selected: k === e.banka}, Ekstre.BANKA[k][0])));
+      return h('div', {class: 'kutu'}, h('div', {class: 'bsc'}, bankaSimge(e.banka), sc, h('span', {class: 'mut kk'}, ayAd(e.donem))), h('span', {class: 'mut kk'}, e.borc != null ? 'Ekstre borcu' : 'Dönem harcaması'), h('span', {st: {'font-size': '28px', 'font-weight': 800, 'line-height': 1.1}}, tl(borcu(e), 2) + ' TL'), h('span', {class: 'mut kk'}, [`${e.islemler.length} işlem`, e.sonOdeme && `son ödeme ${gunAd(e.sonOdeme)}`, e.asgari && `asgari ${tl(e.asgari, 2)} TL`].filter(Boolean).join(', ')),
+        h('div', {st: {display: 'flex', height: '14px', gap: '2px', 'border-radius': '7px', overflow: 'hidden'}}, g.filter((x) => x.t > 0).map((x) => h('i', {st: {background: renk(x.ad), flex: `${x.t} 0 0`}}))),
+        h('span', {class: 'kk'}, e.tutuyor ? 'Okunan işlemler, ekstredeki borçla kuruşu kuruşuna eşleşiyor.' : e.tutuyor === false ? `Uyarı: Okunan işlemler ekstredeki borçla eşleşmiyor (okunan harcama ${tl(e.toplam, 2)} TL). Bazı satırlar eksik olabilir.` : e.borc != null ? `Okunan harcama ${tl(e.toplam, 2)} TL. Önceki dönem borcu okunamadığı için tam karşılaştırma yapılamadı.` : 'Ekstre borcu bulunamadı. Tutarları kontrol edin.'),
+        e.banka === 'diger' && h('span', {class: 'kk', st: {color: 'var(--bad)'}}, 'Banka tanınamadı. Yukarıdan bankayı seçin ve tutarları kontrol edin.'),
+        b > 0 && h('span', {class: 'mut kk'}, `${b} işyeri sınıflandırma bekliyor.`), ayniMi(l, i) ? h('span', {class: 'kk', st: {color: 'var(--bad)'}}, 'Bu ekstre birden fazla kez seçildi, bir kez kaydedilir.') : D.belgeler.has(id) && h('span', {class: 'mut kk'}, 'Bu ekstre kayıtlı. Kaydettiğinizde mevcut olanın yerini alır.'));
+    }));
+  }, kutular = h('div', {class: 'bol'});
+  ciz_();
+  kap.replaceChildren(...hata.map((m) => h('p', {st: {color: 'var(--bad)'}, role: 'alert'}, m)), bt.length > 1 && h('div', {class: 'kutu brc'}, h('span', {class: 'mut kk'}, `${bt.length} ekstrenin toplam borcu`), h('b', {class: 'brt'}, `${tl(bt.reduce((a, e) => a + e.borc, 0), 2)} TL`)) || '', kutular, son.length ? h('div', {class: 'bol'}, h('label', {class: 'al'}, 'Dönem geliri (TL)', maas), h('button', {class: 'dug', onclick: async (ev) => {
+    ev.currentTarget.disabled = true; const m = para(maas.value) || 0, l = liste();
     kaydet('ayarlar', {...ayarlar(), kesim: +son[son.length - 1].bitis.slice(8), ...(m ? {maas: m} : {})});
-    let ok = true; for (const e of son) ok = await kaydet('ay-' + e.donem, {tip: 'ekstre', ...e, maas: m}) && ok;
+    let ok = true; for (const {e, id} of l) ok = await kaydet(id, {tip: 'ekstre', ...e, maas: m}) && ok;
     if (!ok) { ev.target.disabled = false; return; }
-    for (const e of son) { const p = OKUNAN.get(e); if (p) await Pdf.koy(e.donem, p.ad, p.ham).then(() => PDFLER.add(e.donem), () => tost('PDF saklanamadı, işlemler kaydedildi.')); }
-    G.ay = son.map((e) => e.donem).sort().pop(); G.kat = null; G.gun = null; G.sekme = 'ozet'; kapat(); ciz(true); scrollTo(0, 0); tost('Ekstre kaydedildi.');
+    for (const {e, id} of l) { const p = OKUNAN.get(e); if (p) await Pdf.koy(id.slice(3), p.ad, p.ham).then(() => PDFLER.add(id.slice(3)), () => tost('PDF saklanamadı, işlemler kaydedildi.')); }
+    G.ay = son.map((e) => e.donem).sort().pop(); G.kat = null; G.gun = null; G.sekme = 'ozet'; kapat(); ciz(true); scrollTo(0, 0); tost(son.length > 1 ? `${new Set(l.map((x) => x.id)).size} ekstre kaydedildi.` : 'Ekstre kaydedildi.');
   }}, ik(IK.tamam), 'Kaydet')) : h('button', {class: 'dug', onclick: () => ekleAc('ekstre')}, 'Başka dosya seçin'));
 }
 let pdfSoz = null;
@@ -683,7 +743,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '4.2';
+const SURUM = '5.0';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -727,8 +787,8 @@ function acilisAc() {
   pencere([h('h2', {}, 'Açılış bölümü')], grup('Uygulama açıldığında', ...[['son', 'Son kullanılan bölüm'], ['harcama', 'Harcama'], ['birikim', 'Birikim']].map(([k, a]) => h('button', {class: 'ayr', type: 'button', role: 'radio', 'aria-checked': String(s0 === k), onclick: () => { ayarYaz({acilis: k}); yerel.yaz('acilis', k); acilisAc(); }}, h('span', {}, a), s0 === k && ik(IK.tamam)))), null, ayarAc);
 }
 function gelirAc() {
-  const e = G.ay && D.belgeler.get('ay-' + G.ay), v = G.ay ? ayVeri(G.ay) : null, n0 = v ? v.maas : ayarlar().maas, m = h('input', {class: 'byk', inputmode: 'numeric', id: 'aMaas', value: n0 ? ham(n0) : '', placeholder: 'Örn. 50.000'});
-  pencere([h('h2', {}, 'Aylık gelir')], h('form', {class: 'bol', st: {gap: '16px'}, onsubmit: async (ev) => { ev.preventDefault(); const n = para(m.value) || 0; await ayarYaz({maas: n}); if (e) await kaydet('ay-' + G.ay, {...D.belgeler.get('ay-' + G.ay), maas: n}); ayarAc(); tost('Gelir kaydedildi.'); }}, h('label', {class: 'al'}, 'Aylık gelir (TL)', m), e && h('p', {class: 'mut kk'}, `${ayAd(G.ay)} dönemine ve bundan sonra yüklenecek ekstrelere uygulanır.`), h('button', {class: 'dug'}, 'Kaydet')), null, ayarAc);
+  const e = G.ay ? donemEkstre(G.ay) : [], v = G.ay ? ayVeri(G.ay) : null, n0 = v ? v.maas : ayarlar().maas, m = h('input', {class: 'byk', inputmode: 'numeric', id: 'aMaas', value: n0 ? ham(n0) : '', placeholder: 'Örn. 50.000'});
+  pencere([h('h2', {}, 'Aylık gelir')], h('form', {class: 'bol', st: {gap: '16px'}, onsubmit: async (ev) => { ev.preventDefault(); const n = para(m.value) || 0; await ayarYaz({maas: n}); for (const x of e) await kaydet(x.belge, {...D.belgeler.get(x.belge), maas: n}); ayarAc(); tost('Gelir kaydedildi.'); }}, h('label', {class: 'al'}, 'Aylık gelir (TL)', m), e.length > 0 && h('p', {class: 'mut kk'}, `${ayAd(G.ay)} dönemine ve bundan sonra yüklenecek ekstrelere uygulanır.`), h('button', {class: 'dug'}, 'Kaydet')), null, ayarAc);
 }
 function favAc() {
   let l = [...favKat()]; const kap = h('div', {class: 'hepsi'}), yz = h('p', {class: 'mut kk', role: 'status'});
@@ -832,7 +892,7 @@ function ogretici() {
   const tema = () => h('div', {class: 'ot'}, ['oto', 'renkli', 'siyah', 'okyanus', 'gul', 'yagmur'].map((id) => { const t = Tema.HAZIR.find((x) => x.id === (id === 'oto' ? Tema.mevsim() : id)); return h('button', {type: 'button', 'aria-pressed': String(temaKayit().id === id), onclick: () => { temaKoy({id}); yaz(); }}, onizleme(t), id === 'oto' ? 'Otomatik' : t.ad); }));
   const S_ = [
     ['harcama', 'Hoş geldiniz', 'Harcamalarınızı ve birikiminizi tek yerden izleyin. Üyelik gerekmez, kayıtlarınız yalnızca bu cihazda kalır.', () => h('div', {class: 'olo'}, $('#logo').content.cloneNode(true))],
-    ['harcama', 'Ekstrenizi yükleyin', 'İş Bankası Maximum ekstresinin PDF dosyasını seçin. İşlemler kategorilere ayrılır. İsterseniz harcama ve kredi de ekleyin.', () => h('div', {class: 'obs'}, bal('yeme', 116, 92, 44, 0), bal('alisveris', 88, 12, 6, 1), bal('market', 78, 192, 0, 2), bal('yakit', 70, 22, 112, 3), bal('fatura', 58, 206, 120, 4), bal('ev', 44, 132, 164, 5))],
+    ['harcama', 'Ekstrenizi yükleyin', 'İş Bankası, Akbank, DenizBank ve Enpara ekstrelerinin PDF dosyalarını seçin. İşlemler kategorilere ayrılır, hangi bankaya ne kadar borcunuz olduğu görünür.', () => h('div', {class: 'obs'}, bal('yeme', 116, 92, 44, 0), bal('alisveris', 88, 12, 6, 1), bal('market', 78, 192, 0, 2), bal('yakit', 70, 22, 112, 3), bal('fatura', 58, 206, 120, 4), bal('ev', 44, 132, 164, 5))],
     ['birikim', 'Birikiminizi izleyin', 'Altın ve döviz alımlarınızı ekleyin. Kâr veya zararınız canlı fiyatla hesaplanır.', () => h('div', {class: 'oks'}, kul('ABD doları', '500 USD', '#7fd99a', 2), kul('Çeyrek altın', '4 adet', '#ffc233', 1), kul('Gram altın', '10 gr', '#ffcf4a', 0))],
     ['harcama', 'Görünümü seçin', 'Bu adım isteğe bağlıdır. Temayı daha sonra Ayarlar bölümünden değiştirebilirsiniz.', tema],
   ];

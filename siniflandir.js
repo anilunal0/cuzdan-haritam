@@ -56,6 +56,8 @@
 
   // Ham açıklamadan [işyeri adı, kategori, dayanak] üretir. dayanak: 'marka', 'sozcuk' ya da null
   function bul(aciklama) {
+    if (/(^|\s)(fa[iıİI]z|kkdf|bsmv)/i.test(aciklama)) return ['Banka faizi ve vergisi', 'diger', 'marka'];
+    if (/^nak[iıİI]t avans/i.test(aciklama)) return ['Nakit avans', 'diger', 'marka'];
     const temiz = aciklama.replace(ARACI, ''), D = duz(temiz);
     const m = MARKALAR.find((x) => x.r.some((r) => r.test(D)));
     if (m) return [m.ad, m.k, 'marka'];
