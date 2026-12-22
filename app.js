@@ -636,7 +636,7 @@ function ayarAc() {
 
 // ---------- Birikim ----------
 const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, kisa, kartSatirlari, kartDonem,
-  ciz: (x) => ciz(x), sekme: (x) => sekme(x), krediBorcu: () => krediler().reduce((a, k) => a + krediDurum(k).kalanTutar, 0), gelir: (d) => ayVeri(d).maas});
+  ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 function modSec(m) {
   if (G.mod === m) return; G.mod = m; yerel.yaz('mod', m); G.sekme = 'ozet'; G.kat = null; sahneAnahtar = ''; B.sifirla(); $('#sahne').replaceChildren();
   if (m === 'birikim') Fiyat.yenile(); ciz(true); scrollTo({top: 0, behavior: AZ ? 'auto' : 'smooth'});

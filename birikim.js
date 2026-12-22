@@ -7,13 +7,19 @@ window.Birikim = (c) => {
   const V = {
     gram: ['Gram altın', 'gr', 'gr', '#ffcf4a', 'Altın'], ceyrek: ['Çeyrek altın', 'adet', '¼', '#ffc233', 'Altın'], yarim: ['Yarım altın', 'adet', '½', '#ffb52e', 'Altın'], tam: ['Tam altın', 'adet', '1', '#ffa928', 'Altın'],
     cumhuriyet: ['Cumhuriyet altını', 'adet', 'C', '#f59e2a', 'Altın'], gremse: ['Gremse altın', 'adet', '2½', '#eb9330', 'Altın'], resat: ['Reşat altını', 'adet', 'R', '#e08a3a', 'Altın'], bilezik: ['22 ayar bilezik', 'gr', '22', '#ffd97a', 'Altın'],
-    ayar18: ['18 ayar altın', 'gr', '18', '#f3cf8e', 'Altın'], ayar14: ['14 ayar altın', 'gr', '14', '#e8c79a', 'Altın'], gumus: ['Gram gümüş', 'gr', 'Ag', '#c9d2de', 'Maden'], platin: ['Gram platin', 'gr', 'Pt', '#b3c4d6', 'Maden'],
+    ayar18: ['18 ayar altın', 'gr', '18', '#f3cf8e', 'Altın'], ayar14: ['14 ayar altın', 'gr', '14', '#e8c79a', 'Altın'], taki: ['Diğer (bilezik, kolye, takı)', 'gr', '◇', '#f7bd6b', 'Altın'], gumus: ['Gram gümüş', 'gr', 'Ag', '#c9d2de', 'Maden'], platin: ['Gram platin', 'gr', 'Pt', '#b3c4d6', 'Maden'],
     usd: ['ABD doları', 'USD', '$', '#7fd69a', 'Döviz'], eur: ['Euro', 'EUR', '€', '#7db8ff', 'Döviz'], gbp: ['İngiliz sterlini', 'GBP', '£', '#b9a2ff', 'Döviz'], chf: ['İsviçre frangı', 'CHF', '₣', '#ff9d9d', 'Döviz'],
     tl: ['Türk lirası', 'TL', '₺', '#5fd0bd', 'Diğer'], diger: ['Diğer yatırım', 'adet', '+', '#d9b3ea', 'Diğer'],
   };
   const FAV = ['gram', 'ceyrek', 'bilezik', 'usd'];
+  // Takının değeri ayarına göre gram fiyatıyla bulunur. Ağırlığı bilinmeyen takıda ayar yoktur, maliyetiyle gösterilir.
+  const AYAR = {24: 'gram', 22: 'bilezik', 18: 'ayar18', 14: 'ayar14'}, TAKI = ['Bilezik', 'Kolye', 'Küpe', 'Yüzük', 'Takı seti'];
+  const adli = (k) => k === 'diger' || k === 'taki';
+  const kimlik = (b) => b.varlik === 'diger' ? 'diger:' + b.ad : b.varlik === 'taki' ? `taki:${b.ad}:${b.ayar || ''}` : b.varlik;
+  const bir = (k, ayar) => k === 'taki' && !ayar ? 'adet' : V[k][1];
+  const canliF = (k, ayar) => Fiyat.al(k === 'taki' ? AYAR[ayar] : k);
   const ALTIN = new Set(Object.keys(V).filter((k) => V[k][4] === 'Altın'));
-  const ad = (k, a) => k === 'diger' && a ? a : V[k][0], renk = (k) => V[k][3];
+  const ad = (k, a, ayar) => adli(k) && a ? a + (ayar ? ` (${ayar} ayar)` : '') : V[k][0], renk = (k) => V[k][3];
   const mik = (n) => n.toLocaleString('tr-TR', {maximumFractionDigits: 4});
   const simge = (k) => h('span', {class: 'fis vs', st: {'--k': renk(k)}, 'aria-hidden': 'true'}, V[k][2]);
   const yon = (n) => n >= 0 ? 'art' : 'aza';
@@ -29,23 +35,23 @@ window.Birikim = (c) => {
   const toplamTutar = (x) => x.say ? Math.round(x.tutar * x.say * 100) / 100 : x.tutar;
   // Ekstrede olmayan kredi kartı alımları harcama listesine de yazılır.
   const kartHarcama = () => belgeler().filter((b) => b.odeme === 'kart' && b.yon === 'al' && !b.id.startsWith('brk-') && !eslesen(b))
-    .map((b) => ({id: b.id, belge: b.id, firma: b.firma || ad(b.varlik, b.ad) + ' alımı', kat: 'kuyum', tutar: b.tutar, tarih: b.tarih, tur: 'alis', birikim: true}));
+    .map((b) => ({id: b.id, belge: b.id, firma: b.firma || ad(b.varlik, b.ad, b.ayar) + ' alımı', kat: 'kuyum', tutar: b.tutar, tarih: b.tarih, tur: 'alis', birikim: true}));
   // Ekstredeki kuyum alımlarından henüz ayrıntısı girilmemiş olanlar.
   function bekleyen() {
     const kap = belgeler().filter((b) => b.odeme === 'kart' && !b.id.startsWith('brk-')).map(eslesen).filter(Boolean).map((x) => x.anahtar);
     return c.kartSatirlari().filter((x) => x.kat === 'kuyum' && x.tur === 'alis' && x.tutar > 0 && !D.belgeler.has(kartAnahtar(x)) && !kap.includes(x.anahtar)).map((x) => ({...x, tutar: toplamTutar(x), brk: kartAnahtar(x)}));
   }
   const elFiyat = (a) => ((ayarlar().elFiyat || []).find((x) => x.ad === a) || {}).f || null;
-  const fiyat = (k, a) => k === 'tl' ? 1 : k === 'diger' ? elFiyat(a) : (Fiyat.al(k) || {}).al || null;
+  const fiyat = (v) => v.k === 'tl' ? 1 : v.k === 'diger' ? elFiyat(v.ad) : (canliF(v.k, v.ayar) || {}).al || null;
   function portfoy() {
     const g = new Map();
     for (const b of belgeler().sort((x, y) => x.tarih < y.tarih ? -1 : x.tarih > y.tarih ? 1 : x.yon === 'al' ? -1 : 1)) {
-      const an = b.varlik === 'diger' ? 'diger:' + b.ad : b.varlik; if (!g.has(an)) g.set(an, {an, k: b.varlik, ad: ad(b.varlik, b.ad), m: 0, mal: 0, ger: 0, is: []});
+      const an = kimlik(b); if (!g.has(an)) g.set(an, {an, k: b.varlik, ayar: b.ayar || null, ham: b.ad, ad: ad(b.varlik, b.ad, b.ayar), m: 0, mal: 0, ger: 0, is: []});
       const v = g.get(an); v.is.push(b);
       if (b.yon === 'al') { v.m += b.miktar; v.mal += b.tutar; } else { const o = v.m ? v.mal / v.m : 0; v.ger += b.tutar - o * b.miktar; v.mal -= o * b.miktar; v.m -= b.miktar; }
       if (Math.abs(v.m) < 1e-6) { v.m = 0; v.mal = 0; }
     }
-    const l = [...g.values()].map((v) => { const f = fiyat(v.k, v.ad); return {...v, f, deger: f ? v.m * f : v.mal, kz: f ? v.m * f - v.mal : 0, oran: f && v.mal > 0 ? (v.m * f - v.mal) / v.mal : null}; });
+    const l = [...g.values()].map((v) => { const f = fiyat(v); return {...v, f, deger: f ? v.m * f : v.mal, kz: f ? v.m * f - v.mal : 0, oran: f && v.mal > 0 ? (v.m * f - v.mal) / v.mal : null}; });
     const acik = l.filter((v) => v.m > 0).sort((a, b) => b.deger - a.deger), bek = bekleyen(), top = (a, f) => a.reduce((x, y) => x + f(y), 0), bt = top(bek, (x) => x.tutar);
     const kz = top(acik, (v) => v.kz), mal = top(acik.filter((v) => v.f), (v) => v.mal);
     return {acik, tum: l, bek, bt, deger: top(acik, (v) => v.deger) + bt, maliyet: top(acik, (v) => v.mal) + bt, kz, oran: mal > 0 ? kz / mal : null, ger: top(l, (v) => v.ger), fiyatsiz: acik.filter((v) => !v.f)};
@@ -68,7 +74,7 @@ window.Birikim = (c) => {
   // Külçe yığını: değeri büyük olan varlığın külçesi daha yüksektir.
   function kulce(p) {
     const W = $('#sahne').clientWidth, H = $('#sahne').clientHeight, X = Math.min(W - 40, 420), x0 = (W - X) / 2, egim = 16, ust_ = 13;
-    let l = p.acik.map((v) => ({ad: v.ad, t: v.deger, r: renk(v.k), alt: `${mik(v.m)} ${V[v.k][1]}`, git: () => varlikAc(v.an)}));
+    let l = p.acik.map((v) => ({ad: v.ad, t: v.deger, r: renk(v.k), alt: `${mik(v.m)} ${bir(v.k, v.ayar)}`, git: () => varlikAc(v.an)}));
     if (p.bt) l.push({ad: 'Ayrıntı bekleyen', t: p.bt, r: '#8fb5ae', alt: `${p.bek.length} kart alımı`, git: () => bekleyenAc()});
     l.sort((a, b) => b.t - a.t); if (l.length > 6) { const k = l.slice(5); l = [...l.slice(0, 5), {ad: `Diğer ${k.length} varlık`, t: k.reduce((a, x) => a + x.t, 0), r: '#9fc3bd', alt: '', git: () => c.sekme('ozet')}]; }
     const svg = s('svg', {class: 'sv kul', role: 'group', 'aria-label': 'Birikim dağılımı'});
@@ -90,7 +96,7 @@ window.Birikim = (c) => {
   }
 
   // ---------- Bölümler ----------
-  const varlikSatir = (v) => h('button', {class: 'sat', onclick: () => varlikAc(v.an)}, simge(v.k), h('span', {}, h('b', {}, v.ad), h('span', {class: 'mut kk'}, `${mik(v.m)} ${V[v.k][1]}${v.f && v.k !== 'tl' ? ` × ${tl(v.f, 2)}` : ''}`)), h('span', {class: 'sag'}, h('b', {}, tl(v.deger)), v.k === 'tl' ? null : h('span', {class: 'kk ' + (v.f ? yon(v.kz) : 'mut')}, v.f ? fark(v.kz, v.oran) : 'Fiyat girilmedi')));
+  const varlikSatir = (v) => h('button', {class: 'sat', onclick: () => varlikAc(v.an)}, simge(v.k), h('span', {}, h('b', {}, v.ad), h('span', {class: 'mut kk'}, `${mik(v.m)} ${bir(v.k, v.ayar)}${v.f && v.k !== 'tl' ? ` × ${tl(v.f, 2)}` : ''}`)), h('span', {class: 'sag'}, h('b', {}, tl(v.deger)), v.k === 'tl' ? null : h('span', {class: 'kk ' + (v.f ? yon(v.kz) : 'mut')}, v.f ? fark(v.kz, v.oran) : v.k === 'taki' ? 'Maliyet değeri' : 'Fiyat girilmedi')));
   const bekSatir = (x) => h('button', {class: 'sat', onclick: () => ekleAc(x)}, simge('gram'), h('span', {}, h('b', {}, x.firma), h('span', {class: 'mut kk'}, `${tarihYil(x.tarih)}, kredi kartı`)), h('span', {class: 'sag'}, h('b', {}, tl(x.tutar)), h('span', {class: 'kk vur'}, 'Ayrıntı gir')));
   const baslat = () => h('section', {class: 'bol', st: {gap: '16px'}}, h('h2', {}, 'Birikiminizi takip edin'), h('p', {class: 'mut'}, 'Altın, gümüş, döviz ve diğer yatırımlarınızı ekleyin. Güncel değerleri canlı fiyatlarla hesaplanır.'), h('button', {class: 'dug', onclick: () => ekleAc()}, ik(IK.arti), 'Birikim ekle'));
   function hedefKart(p) {
@@ -100,11 +106,10 @@ window.Birikim = (c) => {
   }
   function portfoyB() {
     const p = portfoy(); if (bosMu(p)) return [baslat()];
-    const borc = c.krediBorcu();
     return [
       p.bek.length > 0 && h('button', {class: 'ban', onclick: () => p.bek.length === 1 ? ekleAc(p.bek[0]) : bekleyenAc()}, h('span', {class: 'sor'}, String(p.bek.length)), h('span', {}, h('b', {}, 'Kartla yapılan altın alımı'), `${tl(p.bt)} TL. Tür ve miktar girin.`), ik(IK.sag)),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
-      h('section', {class: 'bol'}, h('h2', {}, 'Genel durum'), h('dl', {class: 'bil kutu'}, [['Toplam varlık', tl(p.deger, 2) + ' TL'], ['Toplam maliyet', tl(p.maliyet, 2) + ' TL'], p.oran != null && ['Güncel kâr / zarar', fark(p.kz, p.oran), yon(p.kz)], p.ger !== 0 && ['Satışlardan gerçekleşen', fark(p.ger), yon(p.ger)], borc > 0 && ['Kalan kredi borcu', '−' + tl(borc, 2) + ' TL'], borc > 0 && ['Borç düşülünce net', (p.deger < borc ? '−' : '') + tl(Math.abs(p.deger - borc), 2) + ' TL', p.deger - borc < 0 ? 'aza' : '']].filter(Boolean).map(([a, y, k]) => h('div', {}, h('dt', {}, a), h('dd', {class: k || ''}, y)))),
+      h('section', {class: 'bol'}, h('h2', {}, 'Genel durum'), h('dl', {class: 'bil kutu'}, [['Toplam varlık', tl(p.deger, 2) + ' TL'], ['Toplam maliyet', tl(p.maliyet, 2) + ' TL'], p.oran != null && ['Güncel kâr / zarar', fark(p.kz, p.oran), yon(p.kz)], p.ger !== 0 && ['Satışlardan gerçekleşen', fark(p.ger), yon(p.ger)]].filter(Boolean).map(([a, y, k]) => h('div', {}, h('dt', {}, a), h('dd', {class: k || ''}, y)))),
         h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.')),
       hedefKart(p),
     ];
@@ -112,11 +117,11 @@ window.Birikim = (c) => {
   function islemB() {
     const p = portfoy(), l = [...belgeler(), ...p.bek.map((x) => ({...x, bek: x, yon: 'al', odeme: 'kart'}))].sort((a, b) => a.tarih < b.tarih ? 1 : -1); if (!l.length) return [baslat()];
     const g = new Map(); l.forEach((x) => { const a = x.tarih.slice(0, 7); if (!g.has(a)) g.set(a, []); g.get(a).push(x); });
-    return [...g].map(([a, r]) => h('section', {class: 'bol'}, h('h2', {}, ayAd(a)), h('div', {}, r.map((x) => x.bek ? bekSatir(x.bek) : h('button', {class: 'sat', onclick: () => ekleAc(null, x)}, simge(x.varlik), h('span', {}, h('b', {}, `${ad(x.varlik, x.ad)} ${x.yon === 'al' ? 'alışı' : 'satışı'}`), h('span', {class: 'mut kk'}, `${gunAd(x.tarih)}, ${mik(x.miktar)} ${V[x.varlik][1]}${x.odeme === 'kart' ? ', kredi kartı' : ''}`)), h('span', {class: 'sag'}, h('b', {}, (x.yon === 'al' ? '' : '−') + tl(x.tutar)), h('span', {class: 'mut kk'}, x.varlik === 'tl' ? '' : `${tl(x.tutar / x.miktar, 2)} / ${V[x.varlik][1]}`)))))));
+    return [...g].map(([a, r]) => h('section', {class: 'bol'}, h('h2', {}, ayAd(a)), h('div', {}, r.map((x) => x.bek ? bekSatir(x.bek) : h('button', {class: 'sat', onclick: () => ekleAc(null, x)}, simge(x.varlik), h('span', {}, h('b', {}, `${ad(x.varlik, x.ad, x.ayar)} ${x.yon === 'al' ? 'alışı' : 'satışı'}`), h('span', {class: 'mut kk'}, `${gunAd(x.tarih)}, ${mik(x.miktar)} ${bir(x.varlik, x.ayar)}${x.odeme === 'kart' ? ', kredi kartı' : ''}`)), h('span', {class: 'sag'}, h('b', {}, (x.yon === 'al' ? '' : '−') + tl(x.tutar)), h('span', {class: 'mut kk'}, x.varlik === 'tl' ? '' : `${tl(x.tutar / x.miktar, 2)} / ${bir(x.varlik, x.ayar)}`)))))));
   }
   function piyasaB() {
     const d = Fiyat.durum(), dis = (u, y) => h('a', {class: 'dug sa', href: u, target: '_blank', rel: 'noopener noreferrer'}, y);
-    const grup = (g) => h('section', {class: 'bol'}, h('h2', {}, g === 'Maden' ? 'Gümüş ve platin' : g), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Ürün', 'Alış', 'Satış', 'Gün'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, Object.keys(V).filter((k) => V[k][4] === g).map((k) => { const f = Fiyat.al(k); return f && h('tr', {}, h('th', {scope: 'row'}, V[k][0]), h('td', {}, tl(f.al, f.al < 1000 ? 2 : 0)), h('td', {}, tl(f.sat, f.sat < 1000 ? 2 : 0)), h('td', {class: f.deg == null ? '' : yon(f.deg)}, f.deg == null ? '–' : `${f.deg >= 0 ? '+' : '−'}%${tl(Math.abs(f.deg), 2)}`)); }))));
+    const grup = (g) => h('section', {class: 'bol'}, h('h2', {}, g === 'Maden' ? 'Gümüş ve platin' : g), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Ürün', 'Alış', 'Satış', 'Gün'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, Object.keys(V).filter((k) => V[k][4] === g && k !== 'taki').map((k) => { const f = Fiyat.al(k); return f && h('tr', {}, h('th', {scope: 'row'}, V[k][0]), h('td', {}, tl(f.al, f.al < 1000 ? 2 : 0)), h('td', {}, tl(f.sat, f.sat < 1000 ? 2 : 0)), h('td', {class: f.deg == null ? '' : yon(f.deg)}, f.deg == null ? '–' : `${f.deg >= 0 ? '+' : '−'}%${tl(Math.abs(f.deg), 2)}`)); }))));
     return [
       h('section', {class: 'kutu'}, h('b', {}, d.son ? `${canli() ? 'Canlı fiyat' : 'Son alınan fiyat'}: ${tarihYil(d.son.t.slice(0, 10))}, ${d.son.t.slice(11, 16)}` : 'Fiyat bilgisi yok'), h('span', {class: 'mut kk', role: 'status'}, d.hata ? 'Fiyat servisine ulaşılamadı. İnternet bağlantınızı kontrol edin.' : `Kaynak: ${d.son ? d.son.kaynak : '–'}. Sayfa açıkken dakikada bir sorgulanır.`), h('button', {class: 'dug', disabled: d.suruyor, onclick: () => { Fiyat.yenile(); ciz(); }}, ik(IK.yenile), d.suruyor ? 'Güncelleniyor' : 'Şimdi güncelle')),
       d.son && grup('Altın'), d.son && grup('Maden'), d.son && grup('Döviz'),
@@ -126,10 +131,10 @@ window.Birikim = (c) => {
   function gelisimB() {
     const p = portfoy(); if (bosMu(p)) return [baslat()];
     const gc = (D.belgeler.get('gecmis') || {}).gunler || [], ay = bugun().slice(0, 7), l = Array.from({length: 6}, (_, i) => { const a = ekleAy(ay, i - 5); return {a, t: belgeler().filter((b) => b.tarih.startsWith(a)).reduce((x, b) => x + (b.yon === 'al' ? b.tutar : -b.tutar), 0) + p.bek.filter((b) => b.tarih.startsWith(a)).reduce((x, b) => x + b.tutar, 0)}; });
-    const enb = Math.max(1, ...l.map((x) => Math.abs(x.t))), gel = c.gelir(ay), bu = l[5].t;
+    const enb = Math.max(1, ...l.map((x) => Math.abs(x.t))), bu = l[5].t;
     return [
       h('section', {class: 'bol'}, h('h2', {}, 'Portföy değeri'), gc.length > 1 ? cizgi(gc) : h('p', {class: 'mut'}, 'Değer her gün bir kez kaydedilir. Grafik, ikinci günden itibaren burada görüntülenir.')),
-      h('section', {class: 'bol'}, h('h2', {}, 'Aylık birikim'), h('p', {class: 'mut'}, gel ? `${ayAd(ay)}: ${tl(bu)} TL, gelirin ${yuz(Math.max(0, bu) / gel)} oranında.` : `${ayAd(ay)}: ${tl(bu)} TL.`), h('div', {class: 'kutu'}, h('div', {class: 'tak', st: {width: '100%'}}, l.map((x) => h('div', {}, h('b', {}, x.t ? c.kisa(Math.abs(x.t)) : '–'), h('u', {}, h('i', {st: {'--h': Math.max(3, Math.abs(x.t) / enb * 92) + 'px', background: x.t < 0 ? '#ff7a7a' : '#3ccab8'}})), AYLAR[+x.a.slice(5) - 1].slice(0, 3)))))),
+      h('section', {class: 'bol'}, h('h2', {}, 'Aylık birikim'), h('p', {class: 'mut'}, `${ayAd(ay)}: ${tl(bu)} TL.`), h('div', {class: 'kutu'}, h('div', {class: 'tak', st: {width: '100%'}}, l.map((x) => h('div', {}, h('b', {}, x.t ? c.kisa(Math.abs(x.t)) : '–'), h('u', {}, h('i', {st: {'--h': Math.max(3, Math.abs(x.t) / enb * 92) + 'px', background: x.t < 0 ? '#ff7a7a' : '#3ccab8'}})), AYLAR[+x.a.slice(5) - 1].slice(0, 3)))))),
       h('section', {class: 'bol'}, h('h2', {}, 'Hedef'), hedefKart(p)),
     ];
   }
@@ -145,13 +150,14 @@ window.Birikim = (c) => {
   function bekleyenAc() { const b = bekleyen(); if (!b.length) { kapat(); return; } pencere([h('h2', {}, 'Ayrıntı bekleyen alımlar'), h('span', {}, 'Kredi kartı ekstresinden alındı')], [h('p', {class: 'mut'}, 'Tür ve miktar girildiğinde kâr veya zarar hesaplanır.'), h('div', {}, b.map(bekSatir))]); }
   function varlikAc(an) {
     const v = portfoy().tum.find((x) => x.an === an); if (!v) { kapat(); return; }
-    const f = Fiyat.al(v.k), gi = h('input', {id: 'bElF', inputmode: 'decimal', placeholder: '0,00', value: v.f && v.k === 'diger' ? tl(v.f, 2) : ''});
-    pencere([h('h2', {}, v.ad), h('span', {}, `${mik(v.m)} ${V[v.k][1]}`), h('span', {class: 'bu'}, tl(v.deger, 2) + ' TL')], [
+    const f = canliF(v.k, v.ayar), gi = h('input', {id: 'bElF', inputmode: 'decimal', placeholder: '0,00', value: v.f && v.k === 'diger' ? tl(v.f, 2) : ''});
+    pencere([h('h2', {}, v.ad), h('span', {}, `${mik(v.m)} ${bir(v.k, v.ayar)}`), h('span', {class: 'bu'}, tl(v.deger, 2) + ' TL')], [
       v.k !== 'tl' && v.f && v.m > 0 && h('p', {class: 'kz ' + yon(v.kz)}, h('b', {}, `${v.kz >= 0 ? 'Kâr' : 'Zarar'}: ${fark(v.kz, v.oran).slice(1)}`)),
       h('dl', {class: 'bil'}, [['Maliyet', tl(v.mal, 2) + ' TL'], v.m > 0 && v.k !== 'tl' && ['Ortalama alış', `${tl(v.mal / v.m, 2)} TL`], f && ['Güncel alış fiyatı', `${tl(f.al, 2)} TL`], f && ['Güncel satış fiyatı', `${tl(f.sat, 2)} TL`], v.ger !== 0 && ['Gerçekleşen kâr / zarar', fark(v.ger), yon(v.ger)]].filter(Boolean).map(([a, y, k]) => h('div', {}, h('dt', {}, a), h('dd', {class: k || ''}, y)))),
+      v.k === 'taki' && h('p', {class: 'mut kk'}, v.ayar ? 'Değer, takının ağırlığı ve ayarına göre altın olarak hesaplanır. İşçilik ve taş bedeli bozdurma değerine dahil değildir.' : 'Ağırlık ve ayar girilmediği için maliyetiyle gösterilir. Hesaplanması için işlemi düzenleyin.'),
       v.k === 'diger' && h('form', {class: 'kutu', onsubmit: async (e) => { e.preventDefault(); const n = para(gi.value, 4); await kaydet('ayarlar', {...ayarlar(), elFiyat: [...(ayarlar().elFiyat || []).filter((x) => x.ad !== v.ad), ...(n ? [{ad: v.ad, f: n, t: bugun()}] : [])]}); varlikAc(an); tost('Fiyat güncellendi.'); }}, h('label', {class: 'al'}, 'Güncel birim fiyat (TL)', gi), h('span', {class: 'mut kk'}, 'Bu varlık için canlı fiyat bulunmaz, elle güncellenir.'), h('button', {class: 'dug'}, 'Fiyatı kaydet')),
-      h('div', {class: 'cift'}, h('button', {class: 'dug', onclick: () => ekleAc(null, null, {varlik: v.k, ad: v.k === 'diger' ? v.ad : '', yon: 'al'})}, 'Alış ekle'), v.m > 0 && h('button', {class: 'dug sa', onclick: () => ekleAc(null, null, {varlik: v.k, ad: v.k === 'diger' ? v.ad : '', yon: 'sat'})}, 'Satış ekle')),
-      h('section', {class: 'bol'}, h('h2', {}, 'İşlemler'), h('div', {class: 'zam', st: {'--k': renk(v.k)}}, [...v.is].reverse().map((x) => h('div', {}, h('span', {}, `${x.yon === 'al' ? 'Alış' : 'Satış'}, ${mik(x.miktar)} ${V[x.varlik][1]}`, h('span', {class: 'mut kk', st: {display: 'block'}}, tarihYil(x.tarih))), h('b', {}, tl(x.tutar, 2)), h('button', {class: 'yu', 'aria-label': 'İşlemi düzenle', onclick: () => ekleAc(null, x)}, ik(IK.kalem)))))),
+      h('div', {class: 'cift'}, h('button', {class: 'dug', onclick: () => ekleAc(null, null, {varlik: v.k, ad: adli(v.k) ? v.ham : '', ayar: v.ayar, yon: 'al'})}, 'Alış ekle'), v.m > 0 && h('button', {class: 'dug sa', onclick: () => ekleAc(null, null, {varlik: v.k, ad: adli(v.k) ? v.ham : '', ayar: v.ayar, yon: 'sat'})}, 'Satış ekle')),
+      h('section', {class: 'bol'}, h('h2', {}, 'İşlemler'), h('div', {class: 'zam', st: {'--k': renk(v.k)}}, [...v.is].reverse().map((x) => h('div', {}, h('span', {}, `${x.yon === 'al' ? 'Alış' : 'Satış'}, ${mik(x.miktar)} ${bir(x.varlik, x.ayar)}`, h('span', {class: 'mut kk', st: {display: 'block'}}, tarihYil(x.tarih))), h('b', {}, tl(x.tutar, 2)), h('button', {class: 'yu', 'aria-label': 'İşlemi düzenle', onclick: () => ekleAc(null, x)}, ik(IK.kalem)))))),
     ], 'kuyum');
   }
   function hedefAc() {
@@ -161,34 +167,35 @@ window.Birikim = (c) => {
   }
   // bek: ekstreden gelen alım, d: düzenlenen işlem, on: ön seçim
   function ekleAc(bek, d, on) {
-    const kartli = bek || (d && d.id.startsWith('brk-')), kay = d || on || {}; let v = kay.varlik || null, yn = kay.yon || 'al', od = kartli ? 'kart' : kay.odeme || 'nakit', tutarElle = !!(d || bek);
+    const kartli = bek || (d && d.id.startsWith('brk-')), kay = d || on || {}; let v = kay.varlik || null, yn = kay.yon || 'al', ay = kay.varlik === 'taki' ? kay.ayar || null : 22, od = kartli ? 'kart' : kay.odeme || 'nakit', tutarElle = !!(d || bek);
     const uy = hataP(), oz = h('p', {class: 'mut kk', role: 'status'});
-    const mi = h('input', {class: 'byk', id: 'bMiktar', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', value: d ? mik(d.miktar) : ''}), tu = h('input', {class: 'byk', id: 'bTutar', inputmode: 'decimal', autocomplete: 'off', placeholder: '0,00', readonly: !!kartli, value: d || bek ? tl((d || bek).tutar, 2) : ''}), ta = tarihK('bTarih', d ? d.tarih : bek ? bek.tarih : bugun()), no = h('input', {id: 'bNot', autocomplete: 'off', placeholder: 'İsteğe bağlı', value: d ? d.not || '' : ''}), an = h('input', {id: 'bAd', autocomplete: 'off', placeholder: 'Örn. Hisse, fon veya kripto adı', value: kay.ad || ''}), anL = h('label', {class: 'al'}, 'Yatırım adı', an);
+    const mi = h('input', {class: 'byk', id: 'bMiktar', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', value: d && !(d.varlik === 'taki' && !d.ayar) ? mik(d.miktar) : ''}), tu = h('input', {class: 'byk', id: 'bTutar', inputmode: 'decimal', autocomplete: 'off', placeholder: '0,00', readonly: !!kartli, value: d || bek ? tl((d || bek).tutar, 2) : ''}), ta = tarihK('bTarih', d ? d.tarih : bek ? bek.tarih : bugun()), no = h('input', {id: 'bNot', autocomplete: 'off', placeholder: 'İsteğe bağlı', value: d ? d.not || '' : ''}), an = h('input', {id: 'bAd', autocomplete: 'off', placeholder: 'Örn. Hisse, fon veya kripto adı', value: kay.ad || ''}), anB = h('span', {}), anL = h('label', {class: 'al'}, anB, an);
     ta.readOnly = !!kartli;
     const miL = h('label', {class: 'al'}, h('span', {}, 'Miktar'), mi), tuS = h('span', {}), dol = h('button', {class: 'dug sa', type: 'button', onclick: () => { tutarElle = false; hesap(true); }}, 'Güncel fiyatla hesapla');
-    const birim = () => { const f = v && Fiyat.al(v); return f ? (yn === 'al' ? f.sat : f.al) : null; };
+    const birim = () => { const f = v && canliF(v, ay); return f ? (yn === 'al' ? f.sat : f.al) : null; };
     function hesap(zorla) {
-      const n = para(mi.value, 4), f = birim(); anL.hidden = v !== 'diger'; miL.firstChild.textContent = v ? `Miktar (${V[v][1]})` : 'Miktar'; tuS.textContent = yn === 'al' ? 'Ödenen toplam tutar (TL)' : 'Alınan toplam tutar (TL)';
+      const n = para(mi.value, 4), f = birim(); anL.hidden = !adli(v); tkL.hidden = ayL.hidden = v !== 'taki'; anB.textContent = v === 'taki' ? 'Takı adı' : 'Yatırım adı'; an.placeholder = v === 'taki' ? 'Örn. Burma bilezik' : 'Örn. Hisse, fon veya kripto adı'; miL.firstChild.textContent = v === 'taki' ? 'Ağırlık (gr), bilinmiyorsa boş bırakın' : v ? `Miktar (${V[v][1]})` : 'Miktar'; tuS.textContent = yn === 'al' ? 'Ödenen toplam tutar (TL)' : 'Alınan toplam tutar (TL)';
       if (v === 'tl' && n) { tu.value = tl(n, 2); }
       else if (!kartli && n && f && (zorla || !tutarElle)) tu.value = tl(n * f, 2);
       dol.hidden = !!kartli || !f || v === 'tl'; const t = para(tu.value);
       oz.textContent = n && t && v && v !== 'tl' ? `Birim fiyat ${tl(t / n, 2)} TL.${f ? ` Güncel ${yn === 'al' ? 'satış' : 'alış'} fiyatı ${tl(f, 2)} TL.` : ''}` : '';
     }
-    mi.addEventListener('input', () => hesap()); tu.addEventListener('input', () => { tutarElle = true; hesap(); });
+    mi.addEventListener('input', () => hesap()); an.addEventListener('input', () => tkL.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === an.value.trim())))); tu.addEventListener('input', () => { tutarElle = true; hesap(); });
     const hap = (l, sec, git) => { const k = h('div', {class: 'hap duz'}, l.map(([x, y]) => h('button', {type: 'button', 'aria-pressed': String(x === sec), onclick: (e) => { k.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); git(x); hesap(); }}, y))); return k; };
+    const tkL = h('div', {class: 'al'}, 'Takı türü', hap(TAKI.map((x) => [x, x]), kay.ad, (x) => { an.value = x; })), ayL = h('div', {class: 'al'}, 'Ayar', hap([22, 18, 14, 24].map((x) => [x, `${x} ayar`]), ay || 22, (x) => { ay = x; }));
     const odL = h('div', {class: 'al'}, 'Ödeme yöntemi', hap([['nakit', 'Nakit veya banka'], ['kart', 'Kredi kartı']], od, (x) => { od = x; odN.hidden = x !== 'kart'; })), odN = h('p', {class: 'mut kk', hidden: od !== 'kart'}, 'Bu alım Harcama bölümüne de eklenir. Ekstre yüklendiğinde aynı işlem ikinci kez sayılmaz.');
-    const sc = secici(Object.keys(V).filter((k) => k !== 'diger' || !bek).map((k) => ({k, ad: V[k][0], renk: renk(k), ikon: h('span', {class: 'vs'}, V[k][2]), grup: V[k][4]})), bek ? ['gram', 'ceyrek', 'bilezik', 'yarim'] : FAV, v, (k) => { v = k; hesap(); }, 'Tüm varlıklar');
+    const sc = secici(Object.keys(V).filter((k) => k !== 'diger' || !bek).map((k) => ({k, ad: V[k][0], renk: renk(k), ikon: h('span', {class: 'vs'}, V[k][2]), grup: V[k][4]})), bek ? ['gram', 'ceyrek', 'yarim', 'tam', 'bilezik', 'taki'] : FAV, v, (k) => { v = k; if (k === 'taki' && !ay) ay = 22; hesap(); }, 'Tüm varlıklar');
     const sil = async () => {
       if (bek || kartli) { if (!await sor('Birikimden çıkarılsın mı?', 'İşlem Harcama bölümünde kalır, birikim hesabına katılmaz.', 'Birikimden çıkar')) return; const id = bek ? bek.brk : d.id, es = D.belgeler.get(id); kapat(); await kaydet(id, {tip: 'birikimyok'}); tost('Birikimden çıkarıldı.', () => kaydet(id, es || null)); return; }
-      if (!await sor('İşlem silinsin mi?', `${ad(d.varlik, d.ad)}, ${mik(d.miktar)} ${V[d.varlik][1]}, ${tl(d.tutar, 2)} TL`, 'İşlemi sil')) return; const es = D.belgeler.get(d.id); kapat(); await kaydet(d.id, null); tost('İşlem silindi.', () => kaydet(d.id, es));
+      if (!await sor('İşlem silinsin mi?', `${ad(d.varlik, d.ad, d.ayar)}, ${mik(d.miktar)} ${bir(d.varlik, d.ayar)}, ${tl(d.tutar, 2)} TL`, 'İşlemi sil')) return; const es = D.belgeler.get(d.id); kapat(); await kaydet(d.id, null); tost('İşlem silindi.', () => kaydet(d.id, es));
     };
     pencere([h('h2', {}, bek ? 'Altın alımı ayrıntısı' : d ? 'İşlemi düzenle' : 'Birikim ekle'), bek && h('span', {}, `${bek.firma}, ${tarihYil(bek.tarih)}`)], h('form', {class: 'bol', st: {gap: '18px'}, novalidate: true, onsubmit: async (e) => {
-      e.preventDefault(); const n = para(mi.value, 4), t = para(tu.value), a = v === 'diger' ? an.value.trim() : '';
-      const el = v && yn === 'sat' ? (portfoy().tum.find((x) => x.an === (v === 'diger' ? 'diger:' + a : v)) || {m: 0}).m + (d && d.yon === 'sat' && d.varlik === v && (d.ad || '') === a ? d.miktar : 0) : 0;
-      if (goster(uy, !v ? 'Varlık türünü seçin.' : v === 'diger' && !a ? 'Yatırım adını girin.' : !n ? 'Miktar girin.' : !t ? 'Tutar girin.' : !ta.value || !ta.validity.valid ? 'Geçerli bir tarih seçin.' : ta.value > bugun() ? 'İşlem tarihi bugünden sonra olamaz.' : yn === 'sat' && n > el + 1e-6 ? `Satış miktarı eldeki miktarı aşıyor. Eldeki: ${mik(el)} ${V[v][1]}.` : '')) return;
+      e.preventDefault(); let n = para(mi.value, 4); const bosT = v === 'taki' && !mi.value.trim(), t = para(tu.value), a = adli(v) ? an.value.trim() : '', yay = v === 'taki' && !bosT ? ay || 22 : null, an_ = v && kimlik({varlik: v, ad: a, ayar: yay}); if (bosT) n = 1;
+      const el = v && yn === 'sat' ? (portfoy().tum.find((x) => x.an === an_) || {m: 0}).m + (d && d.yon === 'sat' && kimlik(d) === an_ ? d.miktar : 0) : 0;
+      if (goster(uy, !v ? 'Varlık türünü seçin.' : v === 'diger' && !a ? 'Yatırım adını girin.' : v === 'taki' && !a ? 'Takı türünü seçin veya adını yazın.' : !n ? (v === 'taki' ? 'Geçerli bir ağırlık girin veya boş bırakın.' : 'Miktar girin.') : !t ? 'Tutar girin.' : !ta.value || !ta.validity.valid ? 'Geçerli bir tarih seçin.' : ta.value > bugun() ? 'İşlem tarihi bugünden sonra olamaz.' : yn === 'sat' && n > el + 1e-6 ? `Satış miktarı eldeki miktarı aşıyor. Eldeki: ${mik(el)} ${bir(v, yay)}.` : '')) return;
       const id = bek ? bek.brk : d ? d.id : 'br-' + Date.now().toString(36);
-      if (await kaydet(id, {tip: 'birikim', varlik: v, ad: a, yon: yn, miktar: n, tutar: t, tarih: ta.value, odeme: yn === 'al' ? od : 'nakit', firma: bek ? bek.firma : d ? d.firma || '' : '', not: no.value.trim()})) { G.mod = 'birikim'; kapat(); ciz(true); tost(od === 'kart' && yn === 'al' && !kartli ? `Birikime ve ${ayAd(c.kartDonem(ta.value))} harcamasına eklendi.` : 'Birikim kaydedildi.'); }
-    }}, !kartli && hap([['al', 'Alış'], ['sat', 'Satış']], yn, (x) => { yn = x; odL.hidden = x !== 'al'; odN.hidden = x !== 'al' || od !== 'kart'; }), h('div', {class: 'al'}, 'Varlık', sc), anL, miL, h('div', {class: 'bol'}, h('label', {class: 'al'}, tuS, tu), oz, dol), h('label', {class: 'al'}, 'Tarih', ta), !kartli && odL, !kartli && odN, h('label', {class: 'al'}, 'Not', no), uy, h('button', {class: 'dug'}, 'Kaydet'), (d || bek) && h('button', {class: 'dug teh', type: 'button', onclick: sil}, kartli ? 'Bu alım birikim değil' : 'İşlemi sil')));
+      if (await kaydet(id, {tip: 'birikim', varlik: v, ad: a, ...(yay ? {ayar: yay} : {}), yon: yn, miktar: n, tutar: t, tarih: ta.value, odeme: yn === 'al' ? od : 'nakit', firma: bek ? bek.firma : d ? d.firma || '' : '', not: no.value.trim()})) { G.mod = 'birikim'; kapat(); ciz(true); tost(od === 'kart' && yn === 'al' && !kartli ? `Birikime ve ${ayAd(c.kartDonem(ta.value))} harcamasına eklendi.` : 'Birikim kaydedildi.'); }
+    }}, !kartli && hap([['al', 'Alış'], ['sat', 'Satış']], yn, (x) => { yn = x; odL.hidden = x !== 'al'; odN.hidden = x !== 'al' || od !== 'kart'; }), h('div', {class: 'al'}, 'Varlık', sc), tkL, anL, ayL, miL, h('div', {class: 'bol'}, h('label', {class: 'al'}, tuS, tu), oz, dol), h('label', {class: 'al'}, 'Tarih', ta), !kartli && odL, !kartli && odN, h('label', {class: 'al'}, 'Not', no), uy, h('button', {class: 'dug'}, 'Kaydet'), (d || bek) && h('button', {class: 'dug teh', type: 'button', onclick: sil}, kartli ? 'Bu alım birikim değil' : 'İşlemi sil')));
     odL.hidden = yn !== 'al'; hesap();
   }
 
