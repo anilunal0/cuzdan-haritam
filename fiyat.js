@@ -29,8 +29,12 @@
   // Aynı anda tek istek; sonuç ya da hata "fiyat" olayıyla duyurulur.
   function yenile() {
     return surer ||= (async () => {
-      let r = null; for (const k of KAYNAK) { try { r = await birinden(k); break; } catch { /* sıradaki kaynak */ } }
-      hata = !r; if (r) { son = r; try { localStorage.setItem(K, JSON.stringify(r)); } catch { /* yalnız bellekte */ } }
+      const yas = () => son ? Date.now() - son.alindi : Infinity, dene = (k) => birinden(k).catch(() => null);
+      // Kaynakların fiyatları birbirinden farklıdır. Kaynak değişimi sahte kâr/zarar göstermesin diye
+      // yedeğe ancak elde bir saatten yeni ana kaynak fiyatı yoksa geçilir.
+      let r = await dene(KAYNAK[0]); if (!r) { await new Promise((o) => setTimeout(o, 1500)); r = await dene(KAYNAK[0]); }
+      if (!r && (yas() > 36e5 || son.kaynak !== KAYNAK[0].ad)) r = await dene(KAYNAK[1]);
+      hata = !r && yas() > 5 * 60000; if (r) { son = r; try { localStorage.setItem(K, JSON.stringify(r)); } catch { /* yalnız bellekte */ } }
       surer = null; dispatchEvent(new Event('fiyat')); return !!r;
     })();
   }
