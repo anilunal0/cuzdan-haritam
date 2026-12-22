@@ -5,8 +5,11 @@ Kredi kartı ekstrelerini (İş Bankası Maximum PDF) cihazda işleyen, mobil ö
 - Ekstre yükleme, elle harcama ve kredi takibi
 - Anahtar sözcük ve marka tabanlı otomatik kategori tahmini
 - Dönem karşılaştırması, kategori limitleri, gelecek dönem yükümlülükleri
+- Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
 - Yedekleme ve geri yükleme
 
 Tüm veriler kullanıcının cihazında saklanır. Bu depo kişisel veri içermez; yedek dosyaları ve ekstreler depoya eklenmemelidir.
+
+Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gramhane](https://api.gramhane.com). Bu servislere yalnızca fiyat isteği gönderilir, kullanıcı verisi gönderilmez.
 
 PDF okuma: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0).
