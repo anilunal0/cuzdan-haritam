@@ -6,10 +6,10 @@
 
   // Bilinen markalar: "desen|desen = Görünen ad". Desen sözcük başında aranır; sondaki $ tam sözcük, baştaki ^ satır başı demektir.
   const MARKA = {
-    fatura: 'KREDI KARTI YILLIK UCRET = Kart yıllık ücreti; APPLE COM|ITUNES = Apple; GOOGLE = Google; NETFLIX = Netflix; YOUTUBE = YouTube; SPOTIFY = Spotify; DISNEY = Disney+; EXXEN = Exxen; BLUTV|HBO MAX = HBO Max; GAIN$ = Gain; MICROSOFT = Microsoft; OPENAI|CHATGPT = OpenAI; ANTHROPIC|CLAUDE AI = Anthropic; ADOBE = Adobe; TT MOBIL = Türk Telekom Mobil; TURK TELEKOM|TTNET = Türk Telekom; TURKCELL = Turkcell; VODAFONE = Vodafone; TURKNET = TurkNet; SUPERONLINE = Superonline; DIGITURK = Digiturk; TIVIBU = Tivibu; ENERJISA = Enerjisa; IGDAS = İGDAŞ; BASKENTGAZ|BASKENT DOGALGAZ = Başkentgaz',
+    fatura: 'KREDI KARTI YILLIK UCRET = Kart yıllık ücreti; APPLE COM|ITUNES = Apple; GOOGLE = Google; NETFLIX = Netflix; YOUTUBE = YouTube; SPOTIFY = Spotify; DISNEY = Disney+; EXXEN = Exxen; BLUTV|HBO MAX = HBO Max; GAIN$ = Gain; MICROSOFT = Microsoft; OPENAI|CHATGPT = OpenAI; ANTHROPIC|CLAUDE AI = Anthropic; ADOBE = Adobe; TT MOBIL = Türk Telekom Mobil; TURK TELEKOM|TTNET = Türk Telekom; TURKCELL|TRKCLL = Turkcell; VODAFONE = Vodafone; TURKNET = TurkNet; SUPERONLINE = Superonline; DIGITURK = Digiturk; TIVIBU = Tivibu; ENERJISA = Enerjisa; IGDAS = İGDAŞ; BASKENTGAZ|BASKENT DOGALGAZ = Başkentgaz',
     yeme: 'DOMINOS = Domino\u0027s; BURGER KING = Burger King; MCDONALD = McDonald\u0027s; KFC$ = KFC; POPEYES = Popeyes; STARBUCKS = Starbucks; KAHVE DUNYASI = Kahve Dünyası; ESPRESSOLAB|ESPRESSO LAB = Espressolab; SIMIT SARAYI = Simit Sarayı; SIMITCI DUNYASI = Simitçi Dünyası; KOFTECI YUSUF = Köfteci Yusuf; BAYDONER = Baydöner; HD ISKENDER = HD İskender; SBARRO = Sbarro; LITTLE CAESARS = Little Caesars; PIZZA HUT = Pizza Hut; TAVUK DUNYASI = Tavuk Dünyası; USTA DONERCI = Usta Dönerci; KOMAGENE = Komagene; MADO$ = Mado; ARBYS = Arby\u0027s; COFFY = Coffy; MIKEL COFFEE = Mikel Coffee; GLORIA JEANS = Gloria Jean\u0027s; YEMEKSEPETI|YEMEK SEPETI = Yemeksepeti; TIKLAGELSIN|TIKLA GELSIN = Tıkla Gelsin; IKEA.* RESTORAN = IKEA Restoran',
     market: 'BIM$ = BİM; A101 = A101; ^SOK$|SOK MARKET = ŞOK; MIGROS = Migros; MACROCENTER = Macrocenter; CARREFOUR = CarrefourSA; HAKMAR = Hakmar; FILE MARKET = File Market; METRO GROS = Metro Market; GETIR$ = Getir; TARIM KREDI = Tarım Kredi Market; HAPPY CENTER = Happy Center',
-    alisveris: 'TRENDYOL = Trendyol; HEPSIBURADA = Hepsiburada; AMAZON = Amazon; N11$ = n11; PTTAVM = PttAVM; TEMU$ = Temu; ALIEXPRESS = AliExpress; SHEIN = Shein; LCWAIKIKI|LC WAIKIKI|LCW$ = LC Waikiki; KOTON = Koton; DEFACTO = DeFacto; ZARA$ = Zara; H&M|H & M = H&M; MAVI JEANS|MAVI GIYIM = Mavi Jeans; FLO$ = FLO; DEICHMANN = Deichmann; BOYNER = Boyner; PENTI = Penti; COLINS = Colin\u0027s; BERSHKA = Bershka; STRADIVARIUS = Stradivarius; PULL ?&? ?BEAR = Pull&Bear; DECATHLON = Decathlon; ADIDAS = Adidas; NIKE$ = Nike; PUMA$ = Puma; SKECHERS = Skechers; TEKNOSA = Teknosa; MEDIA ?MARKT = MediaMarkt; VATAN BILGISAYAR = Vatan Bilgisayar; ITOPYA = İtopya; MINISO = Miniso',
+    alisveris: 'TRENDYOL = Trendyol; HEPSIBU = Hepsiburada; AMAZON = Amazon; N11$ = n11; PTTAVM = PttAVM; TEMU$ = Temu; ALIEXPRESS = AliExpress; SHEIN = Shein; LCWAIKIKI|LC WAIKIKI|LCW$ = LC Waikiki; KOTON = Koton; DEFACTO = DeFacto; ZARA$ = Zara; H&M|H & M = H&M; MAVI JEANS|MAVI GIYIM = Mavi Jeans; FLO$ = FLO; DEICHMANN = Deichmann; BOYNER = Boyner; PENTI = Penti; COLINS = Colin\u0027s; BERSHKA = Bershka; STRADIVARIUS = Stradivarius; PULL ?&? ?BEAR = Pull&Bear; DECATHLON = Decathlon; ADIDAS = Adidas; NIKE$ = Nike; PUMA$ = Puma; SKECHERS = Skechers; TEKNOSA = Teknosa; MEDIA ?MARKT = MediaMarkt; VATAN BILGISAYAR = Vatan Bilgisayar; ITOPYA = İtopya; MINISO = Miniso',
     ev: 'IKEA = IKEA; KOCTAS = Koçtaş; BAUHAUS = Bauhaus; TEKZEN = Tekzen; ENGLISH HOME = English Home; MADAME COCO = Madame Coco; KARACA$ = Karaca; PASABAHCE = Paşabahçe; VIVENSE = Vivense; ISTIKBAL = İstikbal; BELLONA = Bellona; CICEKSEPETI|CICEK SEPETI = Çiçeksepeti',
     bakim: 'GRATIS$ = Gratis; WATSONS = Watsons; ROSSMANN = Rossmann; ^EVE$ = Eve; SEPHORA = Sephora; FLORMAR = Flormar; MACFIT|MAC FIT = MACFit',
     yakit: 'PETROL OFISI = Petrol Ofisi; OPET$ = Opet; SHELL = Shell; BP$ = BP; AYTEMIZ = Aytemiz; LUKOIL = Lukoil; ALPET = Alpet; TURKIYE PETROLLERI = Türkiye Petrolleri; TOTAL ?ENERGIES|TOTAL OIL|TOTAL ISTASYON = TotalEnergies; TRUGO = Trugo; ZES$ = ZES; TUVTURK = TÜVTÜRK',
@@ -51,17 +51,17 @@
     return /[AOU]/.test(once || sonra || 'E') ? 'I' : 'İ';
   }).join(''));
   const baslik = (s) => s.toLocaleLowerCase('tr-TR').replace(/(^|[\s./&-])(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase('tr-TR'));
-  const ARACI = /^((İADE|IADE|S|IYZICO|İYZİCO|PAYTR|PAYCELL|PARAM|SIPAY|SİPAY|PAYU|CRAFTGATE|HEPSIPAY|PAPARA|MOKA|TAMI)\s*[/*]\s*)+/i;
+  const ARACI = /^((İADE|IADE|S|IYZICO|İYZİCO|PAYTR|PAYCELL|PARAM|SIPAY|SİPAY|PAYU|CRAFTGATE|HEPSIPAY|PAPARA|MOKA|TAMI|TKPAY|QNBPAY|PAYNET|MONEYPAY|OZAN|HEPSİPAY(-HEP)?|HEPSIPAY-HEP)\s*[/*]\s*)+/i;
   const SEHIR = /\s*(ANKARA|ISTANBUL|İSTANBUL|IZMIR|İZMİR|BURSA|ANTALYA|KONYA|ADANA|ESKISEHIR|ESKİŞEHİR|KAYSERI|KAYSERİ|GAZIANTEP|GAZİANTEP|MERSIN|MERSİN)$/i;
 
   // Ham açıklamadan [işyeri adı, kategori, dayanak] üretir. dayanak: 'marka', 'sozcuk' ya da null
   function bul(aciklama) {
-    if (/(^|\s)(fa[iıİI]z|kkdf|bsmv)/i.test(aciklama)) return ['Banka faizi ve vergisi', 'diger', 'marka'];
+    if (/(^|\s)(fa[iıİI]z|kkdf|bsmv|vade fark|k[aâ]r pay|avans [uüÜ]cret)/i.test(aciklama)) return ['Banka faizi ve vergisi', 'diger', 'marka'];
     if (/^nak[iıİI]t avans/i.test(aciklama)) return ['Nakit avans', 'diger', 'marka'];
     const temiz = aciklama.replace(ARACI, ''), D = duz(temiz);
     const m = MARKALAR.find((x) => x.r.some((r) => r.test(D)));
     if (m) return [m.ad, m.k, 'marka'];
-    const ad = temiz.replace(/\d{7,}/g, '').replace(/\s+(TR|TU|IE|GB|NL|US|DE)$/, '').replace(SEHIR, '').replace(/^WWW\./i, '')
+    const ad = temiz.replace(/\d{7,}/g, '').replace(/\s+(TR|TU|IE|GB|NL|US|DE)$/, '').replace(SEHIR, '').replace(/\s*\/+\s*$/, '').replace(/^WWW\./i, '')
       .replace(/\s+(LTD|ŞTİ|A\.Ş|A\.S|SAN\.? ?(VE )?T[Iİ]C)(\.|\s.*)?$/i, '').replace(/\s+/g, ' ').trim().replace(/\s+[A-ZÇĞİÖŞÜ]$/, '');
     const s = SOZCUK.find((x) => x.r.test(D));
     return [baslik(iSec(ad)) || 'Bilinmeyen İşyeri', s ? s.k : 'belirsiz', s ? 'sozcuk' : null];

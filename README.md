@@ -1,6 +1,6 @@
 # Cüzdan
 
-Kredi kartı ekstrelerini (İş Bankası, Akbank, DenizBank, Enpara PDF) cihazda işleyen, mobil öncelikli harcama takip uygulaması.
+Kredi kartı ekstrelerini (Türkiye'de sık kullanılan bankaların PDF ekstreleri) cihazda işleyen, mobil öncelikli harcama takip uygulaması.
 
 - Ekstre yükleme, elle harcama ve kredi takibi
 - Anahtar sözcük ve marka tabanlı otomatik kategori tahmini

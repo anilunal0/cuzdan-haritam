@@ -637,7 +637,7 @@ function ekleAc(mod = 'ekstre') {
 function yukleForm() {
   const kap = h('div', {class: 'bol'});
   const giris = h('input', {type: 'file', accept: 'application/pdf,.pdf', multiple: true, 'aria-label': 'Ekstre PDF dosyası seçin', onchange: () => oku([...giris.files])});
-  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’lerini seçin'), h('span', {class: 'mut kk'}, 'Farklı bankaları birlikte seçebilirsiniz'), giris), h('div', {class: 'bnk'}, ['isbank', 'akbank', 'denizbank', 'enpara'].map((b) => h('span', {}, bankaSimge(b), Ekstre.BANKA[b][0]))), h('p', {class: 'mut kk'}, 'Banka kendiliğinden tanınır. Dosyalar bu cihazda işlenir ve saklanır, hiçbir sunucuya gönderilmez.'));
+  kap.append(h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Ekstre PDF’lerini seçin'), h('span', {class: 'mut kk'}, 'Farklı bankaları birlikte seçebilirsiniz'), giris), h('div', {class: 'bnk'}, BKOD.slice(0, 12).map((b) => h('span', {}, bankaSimge(b), Ekstre.BANKA[b][0].replace('Ziraat Bankası', 'Ziraat')))), h('p', {class: 'mut kk'}, `${BKOD.slice(12, -1).map((b) => Ekstre.BANKA[b][0]).join(', ')} ekstreleri de yüklenebilir. Banka kendiliğinden tanınır.`), h('p', {class: 'mut kk'}, 'Dosyalar bu cihazda işlenir ve saklanır, hiçbir sunucuya gönderilmez.'));
   const oku = async (dosyalar) => {
     if (!dosyalar.length) return;
     const cu = h('i'), yz = h('b', {}, 'Dosya okunuyor'), oc = h('div', {class: 'oku'}, cu); kap.replaceChildren(yz, oc);
@@ -652,7 +652,7 @@ function yukleForm() {
         }
         OKUNAN.set(e, {ham, ad: d.name}); son.push(e);
       }
-      catch (e) { hata.push(`${d.name}: ${e.name === 'PasswordException' ? 'parola girilmediği için atlandı' : e.message === 'islem-yok' ? 'işlem satırı bulunamadı, dosya taranmış görüntü olabilir' : 'okunamadı'}`); }
+      catch (e) { hata.push(`${d.name}: ${e.name === 'PasswordException' ? 'parola girilmediği için atlandı' : e.message === 'islem-yok' ? 'işlem satırı bulunamadı, dosya taranmış görüntü olabilir' : e.message === 'hesap-dokumu' ? 'hesap hareketleri dökümü. Kredi kartı ekstresinin PDF dosyasını seçin' : 'okunamadı'}`); }
     }
     onizle(kap, son, hata);
   };
@@ -743,7 +743,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '5.0';
+const SURUM = '5.1';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -892,7 +892,7 @@ function ogretici() {
   const tema = () => h('div', {class: 'ot'}, ['oto', 'renkli', 'siyah', 'okyanus', 'gul', 'yagmur'].map((id) => { const t = Tema.HAZIR.find((x) => x.id === (id === 'oto' ? Tema.mevsim() : id)); return h('button', {type: 'button', 'aria-pressed': String(temaKayit().id === id), onclick: () => { temaKoy({id}); yaz(); }}, onizleme(t), id === 'oto' ? 'Otomatik' : t.ad); }));
   const S_ = [
     ['harcama', 'Hoş geldiniz', 'Harcamalarınızı ve birikiminizi tek yerden izleyin. Üyelik gerekmez, kayıtlarınız yalnızca bu cihazda kalır.', () => h('div', {class: 'olo'}, $('#logo').content.cloneNode(true))],
-    ['harcama', 'Ekstrenizi yükleyin', 'İş Bankası, Akbank, DenizBank ve Enpara ekstrelerinin PDF dosyalarını seçin. İşlemler kategorilere ayrılır, hangi bankaya ne kadar borcunuz olduğu görünür.', () => h('div', {class: 'obs'}, bal('yeme', 116, 92, 44, 0), bal('alisveris', 88, 12, 6, 1), bal('market', 78, 192, 0, 2), bal('yakit', 70, 22, 112, 3), bal('fatura', 58, 206, 120, 4), bal('ev', 44, 132, 164, 5))],
+    ['harcama', 'Ekstrenizi yükleyin', 'Kredi kartı ekstrelerinizin PDF dosyalarını seçin. Ziraat, VakıfBank, Halkbank, İş Bankası, Garanti ve diğer bankalar kendiliğinden tanınır. İşlemler kategorilere ayrılır, hangi bankaya ne kadar borcunuz olduğu görünür.', () => h('div', {class: 'obs'}, bal('yeme', 116, 92, 44, 0), bal('alisveris', 88, 12, 6, 1), bal('market', 78, 192, 0, 2), bal('yakit', 70, 22, 112, 3), bal('fatura', 58, 206, 120, 4), bal('ev', 44, 132, 164, 5))],
     ['birikim', 'Birikiminizi izleyin', 'Altın ve döviz alımlarınızı ekleyin. Kâr veya zararınız canlı fiyatla hesaplanır.', () => h('div', {class: 'oks'}, kul('ABD doları', '500 USD', '#7fd99a', 2), kul('Çeyrek altın', '4 adet', '#ffc233', 1), kul('Gram altın', '10 gr', '#ffcf4a', 0))],
     ['harcama', 'Görünümü seçin', 'Bu adım isteğe bağlıdır. Temayı daha sonra Ayarlar bölümünden değiştirebilirsiniz.', tema],
   ];
