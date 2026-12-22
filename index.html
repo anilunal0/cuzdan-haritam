@@ -13,7 +13,7 @@
 <link rel="icon" href="ikon-192.png" sizes="192x192">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="tema.js?v=17"></script>
+<script src="tema.js?v=18"></script>
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#141b45;--mut:#5d6486;--line:#e4e6f0;--soft:#f3f4fa;--hero:#141b45;--on:#ffffff;--onmut:#b9c0e2;--act:#ff8552;--navy:#141b45;--cam:rgba(255,255,255,.15);--bad:#c62f2f;--iyi:#0b7a43}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1130;--ink:#eef0fb;--mut:#a3aad0;--line:#262e5c;--soft:#171e48;--hero:#1b2458;--bad:#ff8f8f;--iyi:#6fe39a}}
@@ -54,9 +54,16 @@ button,a,label{touch-action:manipulation}#hero{contain:layout style}#panel{conta
 .b text{text-anchor:middle;font-weight:800;pointer-events:none}
 .b .ic{transition:transform .24s cubic-bezier(.3,1.5,.5,1)}
 .seg{fill:none;cursor:pointer;transition:stroke-width .25s,opacity .25s,stroke-dasharray .5s cubic-bezier(.2,.8,.2,1),stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
-.gor{position:absolute;right:8px;bottom:0;display:flex;background:var(--cam);border-radius:22px;padding:3px}
+.gor{display:flex;background:var(--cam);border-radius:24px;padding:3px;margin:8px auto 0;max-width:400px}
 .kat .gor{background:rgba(0,0,0,.14)}
-.gor button{width:42px;height:38px;border-radius:20px;display:grid;place-items:center}.gor [aria-pressed=true]{background:#fff;color:var(--navy)}
+.gor button{flex:1;height:42px;border-radius:21px;display:grid;place-items:center}.gor [aria-pressed=true]{background:#fff;color:var(--navy)}.gor button:active{opacity:.7}
+.ipu{font-size:14px;line-height:1.35;text-align:center;margin:8px 0 0;color:var(--onmut);text-wrap:balance}.ipu b{color:var(--on)}.kat .ipu,.kat .ipu b{color:var(--navy)}
+.blg{display:grid;grid-template-columns:repeat(var(--s),minmax(0,1fr));gap:8px;margin-top:10px}.blg button{display:grid;align-content:start;gap:1px;padding:9px 11px 10px;border-radius:17px;background:var(--cam);text-align:left;font-size:13px}.blg button:active{opacity:.7}.blg small,.blg span{font-size:13px;line-height:1.25;color:var(--onmut)}.blg small{min-height:2.5em}.blg b{font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em}.blg b,.blg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv:focus{outline:none}.gz{cursor:pointer}.gz:focus{outline:none}.gz:focus-visible>rect:first-of-type,.gz:focus-visible>circle{stroke:var(--on);stroke-width:3}.gz:active{opacity:.8}#sahne text{pointer-events:none}.syok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 30px;color:var(--onmut)}
+.gzk{transform-box:fill-box;transform-origin:center;animation:gzk .3s calc(var(--n)*22ms) cubic-bezier(.3,1.3,.5,1) backwards}@keyframes gzk{from{transform:scale(.6);opacity:0}}
+.czg{stroke-dasharray:1;animation:czg .7s ease-out}@keyframes czg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bna{transform-box:fill-box;transform-origin:50% 100%;animation:bna .45s calc(var(--n)*45ms) cubic-bezier(.3,1.25,.5,1) backwards}@keyframes bna{from{transform:scaleY(0)}}.bne{animation:bne .25s calc(.35s + var(--n)*45ms) backwards}@keyframes bne{from{opacity:0}}.pnc{animation:bne .3s calc(.45s + var(--n)*60ms) backwards}.ant{animation:ant 1.6s infinite}@keyframes ant{50%{opacity:.25}}.yld_{animation:ant 3.4s calc(var(--n)*.7s) infinite}
+.svi{animation:svi .4s calc(var(--n)*70ms) cubic-bezier(.2,.9,.3,1) backwards}@keyframes svi{from{transform:translateY(60px);opacity:0}}.dlg{animation:dlgk 3.6s linear infinite}@keyframes dlgk{to{transform:translateX(40px)}}.kilit :is(.dlg,.ant,.yld_),[data-hareket="0"] :is(.dlg,.ant,.yld_){animation-play-state:paused}
 .iske{position:absolute;border-radius:50%;background:var(--cam);animation:nab 1.4s ease-in-out infinite alternate}@keyframes nab{to{opacity:.4;transform:scale(.94)}}
 </style>
 <template id="logo"><svg viewBox="90 90 340 332" aria-hidden="true"><path class="lc" pathLength="1" d="M352.100 180.900A122 122 0 1 0 352.100 331.100"/><circle class="ln" cx="378" cy="256" r="31"/></svg></template>
@@ -68,6 +75,7 @@ button,a,label{touch-action:manipulation}#hero{contain:layout style}#panel{conta
   <div class="ust"><button class="yu" id="geri" aria-label="Önceki ay"></button><div class="ay" id="ayad">Yükleniyor</div><button class="yu" id="ileri" aria-label="Sonraki ay"></button></div>
   <div id="rakam"><div class="tut" id="tut">0<small> TL</small></div><button class="yu" id="goz" type="button" aria-label="Tutarları gizle"></button><div class="mb" id="mb"><i></i></div><div class="om" id="om">Kayıtlar yükleniyor</div></div>
   <div id="sahne"><i class="iske" style="left:20%;top:40px;width:150px;height:150px"></i><i class="iske" style="left:60%;top:80px;width:96px;height:96px;animation-delay:.3s"></i><i class="iske" style="left:42%;top:196px;width:80px;height:80px;animation-delay:.6s"></i></div>
+  <div id="alt"></div>
 </div></header>
 <style>
 #panel{position:relative;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-22px;padding:22px 0 calc(112px + env(safe-area-inset-bottom));min-height:50vh}
@@ -113,6 +121,10 @@ button,a,label{touch-action:manipulation}#hero{contain:layout style}#panel{conta
 .brc{gap:4px}.brt{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.brs{display:flex;height:14px;gap:3px;border-radius:7px;overflow:hidden;margin-top:8px}.sat .acil{color:var(--bad);font-weight:700}.ode{text-decoration:line-through;opacity:.6}
 .bnk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;font-size:12px;line-height:1.2;font-weight:700;text-align:center}.bnk>span{display:grid;justify-items:center;align-content:start;gap:6px}.bsc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}.bsc select{height:46px;border:2px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 10px;min-width:0;width:100%}
 .dg>.ayr[role=switch]{background:var(--soft);border-radius:18px;padding:12px 14px;flex:none;height:auto}
+[data-efekt=kar] .blg button{background:color-mix(in srgb,var(--on) 15%,var(--hero))}
+/* görünüm seçimi */
+.gkw{display:grid;gap:24px}.gkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.gk{position:relative}.gk>.yu{position:absolute;right:5px;top:5px;background:rgba(255,255,255,.92);color:#1a1a1a;width:40px;height:40px}.gk>.yu svg{width:20px;height:20px}.gkb{display:grid;gap:3px;width:100%;text-align:left}.gkb b{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.gkb b svg.ik{width:19px;height:19px;stroke-width:3}.gkb small{font-size:13px;line-height:1.3;color:var(--mut)}
+.gko{display:block;border-radius:18px;background:var(--hero);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.gko svg{display:block;width:100%;height:auto}[aria-pressed=true]>.gko{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}.kpl .gko svg{opacity:.45}.ayr.blr[role=switch]{grid-template-columns:minmax(0,1fr) auto}.ayr.blr+.ayr::before{left:14px}
 /* ayarlar */
 .grp{display:grid;gap:8px}.grp h3,.temalar h3{font-size:14px;font-weight:700;color:var(--mut)}.grp>div{background:var(--soft);border-radius:20px;overflow:hidden}
 .ayr{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 14px;text-align:left;font-weight:700;cursor:pointer}.ayr+.ayr::before{content:"";position:absolute;left:62px;right:0;top:0;height:1px;background:var(--line)}.ayr:active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -185,7 +197,7 @@ a.dug{text-decoration:none}
 #nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),440px);height:66px;background:var(--nav);color:var(--navm);border-radius:33px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;box-shadow:0 10px 30px rgba(10,14,40,.35);z-index:5}
 #nav button{height:58px;display:grid;place-items:center;align-content:center;font-size:13px;font-weight:700;gap:1px;border-radius:29px;transition:color .2s}#nav [aria-current=page]{color:#fff}#nav [aria-current=page] svg{transform:translateY(-2px);transition:transform .25s}
 #nav #ekle{width:58px;height:58px;margin:auto;background:var(--act);color:var(--actk);border-radius:50%;transform:translateY(-12px);transition:transform .2s}#nav #ekle:active{transform:translateY(-12px) scale(.9) rotate(90deg)}#ekle svg{width:28px;height:28px;stroke-width:2.6}
-@media(min-width:900px){#uyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}#hero{position:sticky;top:0;height:100vh;padding-top:24px}#sahne{height:calc(100vh - 340px);min-height:318px}.br #sahne{height:calc(100vh - 505px);min-height:240px}#panel{margin:0;border-radius:0;padding-top:34px}}
+@media(min-width:900px){#uyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}#hero{position:sticky;top:0;height:100vh;padding-top:24px}#sahne{height:calc(100vh - 540px);min-height:230px}.br #sahne{height:calc(100vh - 505px);min-height:240px}#panel{margin:0;border-radius:0;padding-top:34px}}
 </style>
 <main id="panel"><div class="pic" id="ic"></div></main>
 </div>
@@ -220,11 +232,12 @@ dialog::backdrop{background:rgba(6,8,22,.76);animation:sol .3s}@keyframes sol{fr
 <dialog id="ogr" aria-label="Öğretici"></dialog>
 <dialog id="onay" role="alertdialog" aria-labelledby="onayB"></dialog>
 <div id="tost" role="status"></div>
-<script src="depo.js?v=17"></script>
-<script src="siniflandir.js?v=17"></script>
-<script src="ekstre.js?v=17"></script>
-<script src="fiyat.js?v=17"></script>
-<script src="birikim.js?v=17"></script>
-<script src="efekt.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="depo.js?v=18"></script>
+<script src="siniflandir.js?v=18"></script>
+<script src="ekstre.js?v=18"></script>
+<script src="fiyat.js?v=18"></script>
+<script src="birikim.js?v=18"></script>
+<script src="efekt.js?v=18"></script>
+<script src="gorunum.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body></html>

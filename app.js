@@ -219,7 +219,6 @@ function balonlar(ogeler, tikla, koyuZemin) {
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tikla(o, n); } });
     return n;
   });
-  dugum.push({engel: true, tut: true, r: 50, x: W - 50, y: H - 14, g: null});
   let durgun = 0;
   const adim = () => {
     let hiz = 0;
@@ -286,7 +285,7 @@ function ustCiz(v) {
   $('#geri').disabled = !G.kat && i <= 0; $('#ileri').disabled = i < 0 || i >= dl.length - 1; $('#ileri').style.visibility = G.kat ? 'hidden' : '';
   $('#geri').setAttribute('aria-label', G.kat ? 'Tüm harcamalara dön' : 'Önceki ay');
   H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat);
-  if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
+  if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; altCiz(null); if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
   const r = G.kat ? v.r.filter((x) => x.kat === G.kat) : v.r, t = G.kat ? top_(r) : v.toplam;
   $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `${v.es.length > 1 ? `${v.es.length} ekstre` : 'Ekstre'} ${gunK(v.bas)} – ${gunK(v.bitis)}` : 'Ekstre yüklenmedi'));
   sayac(t);
@@ -295,12 +294,43 @@ function ustCiz(v) {
   const kalan = v.maas - t;
   $('#om').textContent = G.kat ? `${kez(r) ? kez(r) + ' işlem, ' : ''}toplam harcamadaki payı ${yuz(t / (v.toplam || 1))}`
     : v.maas ? `Gelir kullanımı ${yuz(t / v.maas)}, ${kalan >= 0 ? `kalan ${tl(kalan)} TL` : `aşım ${tl(-kalan)} TL`}` : `${kez(v.r)} işlem. Gelir bilgisi Ayarlar bölümünden eklenebilir.`;
-  const an = [gizli, Tema.s.id, JSON.stringify(Tema.s.v), G.ay, G.kat, G.gor, boy().W, boy().H, v.r.map((x) => x.kat + x.tutar).join()].join('|');
+  const gor = gorSec(); altCiz(v);
+  const an = [gizli, Tema.s.id, JSON.stringify(Tema.s.v), G.ay, G.kat, gor, boy().W, boy().H, v.maas, JSON.stringify(ayarlar().limitler || 0), (onceki(v) || {}).toplam, bugun(), v.r.map((x) => x.kat + x.tarih + x.tutar).join()].join('|');
   if (an === sahneAnahtar) return; sahneAnahtar = an;
   const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: Tema.s.koyu})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
   const tikla = (o, n) => { if (G.kat) firmaAc(o.ad); else katAc(o.kat, n); };
-  const gor = h('div', {class: 'gor'}, [['balon', 'ozet', 'Baloncuk'], ['halka', 'halka', 'Halka']].map(([g, i2, a]) => h('button', {'aria-label': a + ' görünümü', 'aria-pressed': String(G.gor === g), onclick: () => { G.gor = g; yerel.yaz('gor', g); ciz(); }}, ik(IK[i2]))));
-  $('#sahne').replaceChildren(G.gor === 'balon' ? balonlar(ogeler, tikla, !!G.kat) : halka(ogeler, tikla, [G.kat ? 'Toplam' : 'Harcanan', tl(t)], !!G.kat), gor);
+  cancelAnimationFrame(anim); anim = 0; const koyuZ = !!G.kat, zemin = koyuZ ? renk(G.kat) : Tema.s.hero, lim = koyuZ && (ayarlar().limitler || []).find((l) => l.kat === G.kat), once = onceki(v);
+  const og = ogeler.filter((o) => o.t > 0), d = {v, r, t, og, tikla, zemin, kat: G.kat, on: koyuZ ? Tema.s.koyu : Tema.s.on, act: koyuZ ? Tema.s.koyu : Tema.s.v['--act'], once, onceR: once && (koyuZ ? once.r.filter((x) => x.kat === G.kat) : once.r), gunAc: (g) => gunAc(g, v), kalanAc: (o) => kalanAc(o),
+    kap: koyuZ ? (lim ? {t: lim.tutar, ad: 'Limit', kalan: 'Limitten kalan', asim: 'Limit aşımı'} : null) : v.maas ? {t: v.maas, ad: 'Gelir', kalan: 'Gelirden kalan', asim: 'Gelir aşımı'} : null, gelirAc: koyuZ ? null : gelirAc};
+  $('#sahne').replaceChildren(!og.length ? h('p', {class: 'syok'}, 'Bu dönemde gösterilecek harcama yok.') : gor === 'balon' ? balonlar(ogeler, tikla, koyuZ) : gor === 'halka' ? halka(ogeler, tikla, [G.kat ? 'Toplam' : 'Harcanan', tl(t)], koyuZ) : GR.cizer[gor](d));
+}
+// Dönem karşılaştırması yalnızca iki dönemde de aynı bankaların ekstresi varsa anlamlıdır.
+function onceki(v) { const dl = donemler(), o = dl[dl.indexOf(v.donem) - 1], y = o && ayVeri(o), b = (x) => x.es.map((e) => e.banka).sort().join(); return y && o === ekleAy(v.donem, -1) && b(y) === b(v) && y.toplam > 0 ? y : null; }
+
+// ---------- Orta alan görünümleri ve kısa bilgiler ----------
+const gorAyar = () => { const a = ayarlar().orta || {}, acik = GR.SIRA.filter((g) => !(a.kapali || []).includes(g)); return {acik: acik.length ? acik : ['balon'], bilgi: a.bilgi || ['fark', 'ortalama', 'zirve']}; };
+const gorSec = () => { const {acik} = gorAyar(); return acik.includes(G.gor) ? G.gor : acik[0]; };
+function gorKoy(g) { G.gor = g; yerel.yaz('gor', g); ciz(); }
+const gunAc = (t, v) => { const l = v.r.filter((x) => x.tarih === t && (!G.kat || x.kat === G.kat)), g = grupla(l, () => t)[0], [b, ...k] = gunDetay(t, g); pencere([b, G.kat && h('span', {}, ad(G.kat))], k); };
+const kalanAc = (o) => pencere([h('h2', {}, o.ad), h('span', {}, `Toplam ${tl(o.t)} TL`)], h('div', {}, o.kalan.map((x) => satir({kat: x.kat, ad: x.ad, alt: `${x.k} işlem`, t: x.t, yan: 'TL', git: () => { kapat(); if (G.kat) setTimeout(() => firmaAc(x.ad), 260); else katAc(x.kat); }}))));
+// ad, açıklama, (dönem) => [değer, alt yazı, dokununca] ya da null
+const BILGI = {
+  fark: ['Önceki döneme göre', 'Harcama arttı mı, azaldı mı', (v) => { const o = onceki(v); if (!o) return null; const suruyor = v.gunSon > bugun(), a = GR.seri(v, v.r, true), b = GR.seri(o, o.r, false), x = a.d[a.d.length - 1], y = suruyor ? b.d[Math.min(a.d.length, b.d.length) - 1] : b.d[b.d.length - 1]; if (!(y > 0)) return null; const f = x - y; return [`${f > 0 ? '+' : f < 0 ? '−' : ''}${yuz(Math.abs(f) / y)}`, Math.abs(f) < 1 ? 'aynı düzeyde' : `${kisa(Math.abs(f))} TL ${f > 0 ? 'fazla' : 'az'}`, () => gorAyar().acik.includes('akis') ? gorKoy('akis') : sekme('aylar')]; }],
+  ortalama: ['Günlük ortalama', 'Dönemde güne düşen harcama', (v) => { const b = v.gunSon > bugun() && bugun() >= v.bas ? bugun() : v.gunSon, n = Math.round((Date.parse(b) - Date.parse(v.bas)) / 864e5) + 1, t = top_(v.r.filter((x) => x.tarih >= v.bas && x.tarih <= b)); return n > 0 && t > 0 ? [`${tl(t / n)} TL`, `${n} günde`, () => sekme('gun')] : null; }],
+  zirve: ['En yüksek gün', 'En çok harcanan gün', (v) => { const g = grupla(v.r.filter((x) => x.tarih >= v.bas && x.tarih <= v.gunSon), (x) => x.tarih)[0]; return g && g.t > 0 ? [gunK(g.ad), `${kisa(g.t)} TL`, () => gunAc(g.ad, v)] : null; }],
+  kalan: ['Gelirden kalan', 'Gelir girildiyse gösterilir', (v) => { if (!v.maas) return null; const k = v.maas - v.toplam, n = Math.round((Date.parse(v.bitis) - Date.parse(bugun())) / 864e5) + 1; return [`${tl(k)} TL`, k > 0 && n > 0 && bugun() >= v.bas ? `günde ${tl(k / n)} TL` : k < 0 ? 'gelir aşıldı' : `gelirin ${yuz(k / v.maas)} kadarı`, gelirAc]; }],
+  buyuk: ['En büyük harcama', 'Tek seferde en yüksek işlem', (v) => { const x = v.r.filter((y) => y.tur === 'alis').reduce((a, y) => !a || y.tutar > a.tutar ? y : a, null); return x && [`${tl(x.tutar)} TL`, x.firma, () => firmaAc(x.firma)]; }],
+  sik: ['En sık işyeri', 'En çok işlem yapılan yer', (v) => { const g = grupla(v.r.filter((x) => x.tur === 'alis'), (x) => x.firma).sort((a, b) => b.k - a.k || b.t - a.t)[0]; return g && g.k > 1 ? [g.ad, `${g.k} işlem, ${kisa(g.t)} TL`, () => firmaAc(g.ad)] : null; }],
+  islem: ['İşlem sayısı', 'Adet ve ortalama tutar', (v) => { const l = v.r.filter((x) => x.tur === 'alis'); return l.length ? [String(l.length), `ortalama ${tl(top_(l) / l.length)} TL`, () => sekme('firma')] : null; }],
+  taksit: ['Taksitler', 'Bu döneme düşen taksit tutarı', (v) => { const l = v.r.filter((x) => x.say > 1 && x.tutar > 0); return l.length ? [`${tl(top_(l))} TL`, `${l.length} taksitli işlem`, () => listeAc('Taksitli işlemler', l, (x) => `${x.no}/${x.say} taksit`)] : null; }],
+  borc: ['Kart borcu', 'Ödenecek toplam ve en yakın tarih', (v) => { const l = borcListe(v.donem).filter((e) => !e.odendi && borcu(e) > 0); if (!l.length) return null; const y = l.filter((e) => e.sonOdeme && e.sonOdeme >= bugun()).sort((a, b) => a.sonOdeme < b.sonOdeme ? -1 : 1)[0]; return [`${tl(l.reduce((a, e) => a + borcu(e), 0))} TL`, y ? `son gün ${gunK(y.sonOdeme)}` : `${l.length} kart`, () => { const b = document.querySelector('.brc'); if (b) b.closest('section').scrollIntoView({behavior: AZ ? 'auto' : 'smooth', block: 'start'}); else sekme('ozet'); }]; }],
+};
+function altCiz(v) {
+  const e = $('#alt'); if (!v) { e.replaceChildren(); return; }
+  const {acik, bilgi} = gorAyar(), g0 = gorSec(), b = G.kat ? [] : bilgi.map((k) => BILGI[k] && [BILGI[k][0], BILGI[k][2](v)]).filter((x) => x && x[1]);
+  e.replaceChildren(...[acik.length > 1 && h('div', {class: 'gor', role: 'group', 'aria-label': 'Görünüm'}, acik.map((g) => h('button', {'aria-label': GR.TUR[g][0] + ' görünümü', 'aria-pressed': String(g === g0), onclick: () => gorKoy(g)}, ik(GR.TUR[g][1])))),
+    h('p', {class: 'ipu'}, h('b', {}, GR.TUR[g0][0]), ' ', G.kat && g0 === 'kavanoz' ? 'Limit varsa boş kısım limitten kalandır.' : GR.TUR[g0][3]),
+    b.length > 0 && h('div', {class: 'blg', st: {'--s': b.length}}, b.map(([a, [d, y, f]]) => h('button', {type: 'button', onclick: f}, h('small', {}, a), h('b', {}, d), h('span', {}, y))))].filter(Boolean));
 }
 function katAc(k, n) {
   const sel = $('#sel'), hr = $('#hero').getBoundingClientRect(), sr = $('#sahne').getBoundingClientRect();
@@ -743,7 +773,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '5.1';
+const SURUM = '5.2';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -760,13 +790,23 @@ function temaEsitle() {
 function ayarAc() {
   const a = ayarlar(), son = a.yedek ? gunAd(a.yedek) : 'Hiç alınmadı', acilis = {son: 'Son kullanılan', harcama: 'Harcama', birikim: 'Birikim'}[a.acilis || 'son'];
   pencere([h('h2', {}, 'Ayarlar')], [
-    grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('gozk', 'Tutarları gizle', 'Ekrandaki tutarlar nokta olarak gösterilir', gizli, gizle), anahtarA('efekt', 'Hareketli efektler', 'Kar ve yağmur animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
+    grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('gozk', 'Tutarları gizle', 'Ekrandaki tutarlar nokta olarak gösterilir', gizli, gizle), satirA('ozet', 'Harcama görünümleri', GR.TUR[gorSec()][0], gorunumAc), anahtarA('efekt', 'Hareketli efektler', 'Kar ve yağmur animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
     grup('Harcama', satirA('gelir', 'Aylık gelir', a.maas ? tl(a.maas) + ' TL' : 'Girilmedi', gelirAc), satirA('yildiz', 'Favori kategoriler', String(favKat().length), favAc), satirA('limit', 'Kategori limitleri', (a.limitler || []).length ? String(a.limitler.length) : 'Yok', limitAc), satirA('kural', 'Kategori kuralları', (a.kurallar || []).length ? String(a.kurallar.length) : 'Yok', kuralAc)),
     grup('Birikim', satirA('yildiz', 'Favori fiyatlar', String(B.favF().length), () => B.favFiyatAc(ayarAc)), satirA('hedef', 'Birikim hedefi', a.hedef ? tl(a.hedef.tutar) + ' TL' : 'Belirlenmedi', () => B.hedefAc(ayarAc)), B.yoksay().length > 0 && satirA('kuyumA', 'Yok sayılan kart alımları', String(B.yoksay().length), B.yoksayAc)),
     grup('Yardım', satirA('ogren', 'Öğreticiyi göster', '', () => { kapat(); setTimeout(ogretici, 240); })),
     grup('Veri ve yedekleme', satirA('indir', 'Yedek indir', son, yedekAl), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
     h('p', {class: 'mut kk alt_'}, 'Veriler ve ayarlar yalnızca bu cihazda saklanır. Uygulama veya tarayıcı verileri silinirse kayıtlar da silinir; düzenli yedek almanız önerilir. Yedek dosyası PDF’leri içermez.', h('br'), h('br'), `Cüzdan, sürüm ${SURUM}`),
   ]);
+}
+// Seçilen görünüm hemen uygulanır ve pencere kapanır; göz simgesi görünümü geçiş çubuğundan çıkarır.
+function gorunumAc() {
+  const eski = dlg.querySelector('.gkg') ? dlg.querySelector('.dg').scrollTop : 0, {acik, bilgi} = gorAyar(), sec = gorSec(), yaz = (o) => ayarYaz({orta: {...(ayarlar().orta || {}), ...o}});
+  pencere([h('h2', {}, 'Harcama görünümleri')], h('div', {class: 'gkw'},
+    h('section', {class: 'bol'}, h('p', {class: 'mut kk'}, 'Harcama ekranının ortasında görmek istediğinizi seçin. Göz simgesi, görünümü ekrandaki geçiş çubuğunda gösterir ya da gizler.'), h('div', {class: 'gkg'}, GR.SIRA.map((g) => { const [a, , m] = GR.TUR[g], ac = acik.includes(g); return h('div', {class: 'gk' + (ac ? '' : ' kpl')},
+      h('button', {type: 'button', class: 'gkb', 'aria-pressed': String(g === sec), onclick: () => { if (!ac) yaz({kapali: GR.SIRA.filter((x) => !acik.includes(x) && x !== g)}); kapat(); if (G.mod !== 'harcama') modSec('harcama'); G.sekme = 'ozet'; gorKoy(g); scrollTo(0, 0); tost(`${a} görünümü seçildi.`); }}, h('span', {class: 'gko'}, GR.onizle(g)), h('b', {}, a, g === sec && ik(IK.tamam)), h('small', {}, m)),
+      h('button', {type: 'button', class: 'yu', 'aria-pressed': String(ac), 'aria-label': `${a} görünümünü geçiş çubuğunda göster`, onclick: () => { if (ac && acik.length === 1) { tost('En az bir görünüm açık kalmalıdır.'); return; } yaz({kapali: GR.SIRA.filter((x) => x === g ? ac : !acik.includes(x))}); gorunumAc(); }}, ik(ac ? IK.goz : IK.gozk))); }))),
+    h('section', {class: 'grp'}, h('h3', {}, `Kısa bilgiler, ${bilgi.length}/3 seçili`), h('p', {class: 'mut kk'}, 'Görünümün altında yer alır. Verisi olmayan bilgi ekranda gösterilmez.'), h('div', {}, Object.entries(BILGI).map(([k, [a, m]]) => { const ac = bilgi.includes(k); return h('button', {class: 'ayr blr', type: 'button', role: 'switch', 'aria-checked': String(ac), onclick: () => { if (!ac && bilgi.length >= 3) { tost('En fazla 3 bilgi seçilebilir. Önce birini kapatın.'); return; } yaz({bilgi: ac ? bilgi.filter((x) => x !== k) : [...bilgi, k]}); gorunumAc(); }}, h('span', {}, a, h('small', {}, m)), h('span', {class: 'swt'}, h('i'))); })))), null, ayarAc);
+  dlg.querySelector('.dg').scrollTop = eski;
 }
 function gizle(x) { gizli = typeof x === 'boolean' ? x : !gizli; yerel.yaz('gizli', gizli ? '1' : '0'); $('#goz').replaceChildren(ik(gizli ? IK.gozk : IK.goz)); $('#goz').setAttribute('aria-pressed', String(gizli)); sahneAnahtar = ''; B.sifirla(); ciz(); }
 function yedekAl() {
@@ -833,6 +873,7 @@ function temaKur(t) {
 addEventListener('tema', () => { sahneAnahtar = ''; B.sifirla(); if (D.hazir) ciz(); });
 
 // ---------- Birikim ----------
+const GR = window.Gorunum({h, s, ik, AZ, tl, kisa, yuz, gunAd, gunK, ayAd, ekleGun, bugun, boy, top_, grupla, sim, renk});
 const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, bellekli, boy, sakin, ham, satirA, ayarAc: () => ayarAc(), kisa, kartSatirlari, kartDonem,
   ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 function modSec(m) {
@@ -860,7 +901,7 @@ function ciz(gecis) {
   temaEsitle(); kabuk();
   if (G.mod === 'birikim') {
     $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
-    if (!D.hazir) return; B.ust(); const k = $('#ic'); k.classList.toggle('gir', !!gecis); k.replaceChildren(...[D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata), ...B.panel()].flat().filter(Boolean)); return;
+    altCiz(null); if (!D.hazir) return; B.ust(); const k = $('#ic'); k.classList.toggle('gir', !!gecis); k.replaceChildren(...[D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata), ...B.panel()].flat().filter(Boolean)); return;
   }
   $('#geri').style.visibility = '';
   const dl = donemler(); if (!dl.includes(G.ay)) { G.ay = dl[dl.length - 1] || null; G.kat = null; }

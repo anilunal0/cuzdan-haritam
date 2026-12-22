@@ -82,5 +82,5 @@ window.Tema = (() => {
   uygula(secim, false);
   // Yazı tipi sayfanın açılmasını bekletmesin diye sonradan eklenir.
   const yt = document.createElement('link'); yt.rel = 'stylesheet'; yt.href = 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&display=swap'; document.head.append(yt);
-  return {HAZIR, coz, birikimi, bolumSec, mevsim, uygula, secim: () => secim, get s() { return simdi; }};
+  return {HAZIR, kar, kont, oku, yeter, coz, birikimi, bolumSec, mevsim, uygula, secim: () => secim, get s() { return simdi; }};
 })();
