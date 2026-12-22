@@ -23,7 +23,8 @@ const KAT = {
 const IK = {sol: 'M15 5l-7 7 7 7', sag: 'M9 5l7 7-7 7', ayar: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z', kapa: 'M6 6l12 12M18 6L6 18', arti: 'M12 5v14M5 12h14',
   ozet: 'M9 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM17 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM7 20h.01', gun: 'M4 6h16v14H4V6zM4 11h16M8 3v4M16 3v4', firma: 'M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-5h4v5', aylar: 'M5 20V11M12 20V4M19 20v-6',
   halka: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', yukle: 'M12 16V4M7 9l5-5 5 5M4 17v3h16v-3', kalem: 'M4 20l1-5L16 4l4 4L9 19l-5 1z', tamam: 'M5 13l5 5L19 7', cop: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', belge: 'M6 3h8l4 4v14H6V3zM14 3v4h4M9 12h6M9 16h6',
-  kule: 'M3 20l2-6h6l2 6H3zM11 20l2-6h6l2 6M7 12l2-6h6l2 6', liste: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', piyasa: 'M4 17l5-6 4 3 7-9M15 5h5v5', gelis: 'M4 20V4M4 20h16M8 16v-4M12 16V9M16 16V6', yenile: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6'};
+  kule: 'M3 20l2-6h6l2 6H3zM11 20l2-6h6l2 6M7 12l2-6h6l2 6', liste: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', piyasa: 'M4 17l5-6 4 3 7-9M15 5h5v5', gelis: 'M4 20V4M4 20h16M8 16v-4M12 16V9M16 16V6', tema: 'M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.500-1-1.500-1-2.500s1-1.500 2-1.500h2a4 4 0 0 0 4-4c0-4.500-4-8-9-8zM7.500 11h.01M11 7.500h.01M15.500 8.500h.01', efekt: 'M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9', ev: 'M4 11l8-7 8 7v9H4v-9z', gelir: 'M4 7h16v11H4V7zM12 10a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM7 10h.01M17 15h.01', yildiz: 'M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.700L12 16.700 6.900 19.500 8 13.800 3.800 9.900l5.700-.7L12 4z', limit: 'M4 16a8 8 0 0 1 16 0M12 16l4-5', kural: 'M4 5h10l6 7-6 7H4V5zM8.500 12h.01', hedef: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', indir: 'M12 4v12M7 11l5 5 5-5M4 20h16',
+  yenile: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6'};
 const AYLAR = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
 const GUNLER = 'Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi'.split(' ');
 
@@ -43,7 +44,8 @@ const koy = (e, o, c) => {
 const h = (t, o, ...c) => koy(document.createElement(t), o, c);
 const s = (t, o, ...c) => koy(document.createElementNS(NS, t), o, c);
 const ik = (d) => s('svg', {class: 'ik', viewBox: '0 0 24 24', 'aria-hidden': 'true'}, s('path', {d}));
-const ad = (k) => (KAT[k] || KAT.diger)[0], renk = (k) => (KAT[k] || KAT.diger)[1], sim = (k) => ik((KAT[k] || KAT.diger)[2]);
+const KSIRA = Object.keys(KAT);
+const ad = (k) => (KAT[k] || KAT.diger)[0], renk = (k) => Tema.s.kat(Math.max(0, KSIRA.indexOf(k)), (KAT[k] || KAT.diger)[1]), sim = (k) => ik((KAT[k] || KAT.diger)[2]);
 const fis = (k) => h('span', {class: 'fis', st: {'--k': renk(k)}}, sim(k));
 const tl = (n, b = 0) => n.toLocaleString('tr-TR', {minimumFractionDigits: b, maximumFractionDigits: b});
 const kisa = (n) => n >= 10000 ? tl(n / 1000) + ' bin' : tl(n);
@@ -63,7 +65,7 @@ const yerel = {al(k) { try { return localStorage.getItem(k); } catch { return nu
 
 // ---------- Durum ve kayıt ----------
 const D = {hazir: false, belgeler: new Map(), kol: null, hata: ''};
-const G = {mod: yerel.al('mod') === 'birikim' ? 'birikim' : 'harcama', ay: null, sekme: 'ozet', kat: null, gun: null, sira: 'tutar', ara: '', gor: yerel.al('gor') || 'balon'};
+const G = {mod: (['harcama', 'birikim'].includes(yerel.al('acilis')) ? yerel.al('acilis') : yerel.al('mod')) === 'birikim' ? 'birikim' : 'harcama', ay: null, sekme: 'ozet', kat: null, gun: null, sira: 'tutar', ara: '', gor: yerel.al('gor') || 'balon'};
 const ayarlar = () => D.belgeler.get('ayarlar') || {};
 const kural = () => new Map((ayarlar().kurallar || []).map((k) => [k.firma, k.kat]));
 const kesimGunu = () => { const e = ekstreler(); return e.length ? +e[e.length - 1].bitis.slice(8) : ayarlar().kesim || 31; };
@@ -166,7 +168,7 @@ function balonlar(ogeler, tikla, koyuZemin) {
     const r = Math.max(taban, k * olc * Math.sqrt(o.t)), a = i * 2.4;
     const g = s('g', {class: 'b', tabindex: 0, role: 'button', 'aria-label': `${o.ad}, ${tl(o.t)} TL`});
     const ic = s('g', {class: 'ic'}, s('circle', {r, fill: o.renk}));
-    const kel = o.ad.split(/[ ,]+/).filter((w) => !['ve'].includes(w)), yazi = koyuZemin ? '#fff' : '#141b45';
+    const kel = o.ad.split(/[ ,]+/).filter((w) => !['ve'].includes(w)), yazi = koyuZemin ? '#fff' : Tema.s.koyu;
     if (r > 30) {
       const b = Math.min(17, Math.max(13, r / 3.6)), sig = Math.floor(r * 1.72 / (b * 0.58));
       let l1 = o.kisa || kel[0]; if (!o.kisa && kel[1] && (l1 + ' ' + kel[1]).length <= sig) l1 += ' ' + kel[1];
@@ -175,7 +177,7 @@ function balonlar(ogeler, tikla, koyuZemin) {
       ic.append(s('text', {y: r > 46 ? 2 : -1, fill: yazi, 'font-size': b}, l1), s('text', {y: (r > 46 ? 2 : -1) + b * 1.25, fill: yazi, 'font-size': b + 1}, r > 40 ? tl(o.t) : kisa(o.t)));
     } else if (o.simge) { const ii = sim(o.kat), b = Math.min(22, r * 1.15); koy(ii, {x: -b / 2, y: -b / 2, st: {color: yazi, width: b + 'px', height: b + 'px'}}, []); ii.setAttribute('width', b); ii.setAttribute('height', b); ic.append(ii); }
     else if (r > 17) ic.append(s('text', {y: 4.5, fill: yazi, 'font-size': 13}, kisa(o.t)));
-    g.append(ic); svg.append(g);
+    Efekt.susle(ic, r); g.append(ic); svg.append(g);
     if (!AZ) { ic.style.transform = 'scale(0)'; setTimeout(() => { ic.style.transform = ''; }, 30 + i * 35); }
     const n = {o, g, r, x: W / 2 + Math.cos(a) * (40 + i * 9), y: H / 2 + Math.sin(a) * (30 + i * 7), vx: 0, vy: 0, tut: false};
     let bas = null;
@@ -221,7 +223,7 @@ function halka(ogeler, tikla, merkez, koyuZemin) {
   const W = $('#sahne').clientWidth, H = $('#sahne').clientHeight, R = Math.min(W, H) / 2 - 26, C = 2 * Math.PI * R;
   const og = ogeler.filter((o) => o.t > 0), T = og.reduce((a, o) => a + o.t, 0) || 1;
   const svg = s('svg', {class: 'sv', role: 'group', 'aria-label': 'Harcama dağılımı'});
-  const yazi = koyuZemin ? '#141b45' : '#fff'; let o0 = 0;
+  const yazi = koyuZemin ? Tema.s.koyu : Tema.s.on; let o0 = 0;
   const y1 = s('text', {x: W / 2, y: H / 2 - 4, fill: yazi, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700}, merkez[0]);
   const y2 = s('text', {x: W / 2, y: H / 2 + 26, fill: yazi, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800}, merkez[1]);
   let secili = null;
@@ -267,9 +269,9 @@ function ustCiz(v) {
   const kalan = v.maas - t;
   $('#om').textContent = G.kat ? `${kez(r) ? kez(r) + ' işlem, ' : ''}toplam harcamadaki payı ${yuz(t / (v.toplam || 1))}`
     : v.maas ? `Gelir kullanımı ${yuz(t / v.maas)}, ${kalan >= 0 ? `kalan ${tl(kalan)} TL` : `aşım ${tl(-kalan)} TL`}` : `${kez(v.r)} işlem. Gelir bilgisi Ayarlar bölümünden eklenebilir.`;
-  const an = [G.ay, G.kat, G.gor, $('#sahne').clientWidth, $('#sahne').clientHeight, v.r.map((x) => x.kat + x.tutar).join()].join('|');
+  const an = [Tema.s.id, JSON.stringify(Tema.s.v), G.ay, G.kat, G.gor, $('#sahne').clientWidth, $('#sahne').clientHeight, v.r.map((x) => x.kat + x.tutar).join()].join('|');
   if (an === sahneAnahtar) return; sahneAnahtar = an;
-  const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: '#141b45'})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
+  const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: Tema.s.koyu})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
   const tikla = (o, n) => { if (G.kat) firmaAc(o.ad); else katAc(o.kat, n); };
   const gor = h('div', {class: 'gor'}, [['balon', 'ozet', 'Baloncuk'], ['halka', 'halka', 'Halka']].map(([g, i2, a]) => h('button', {'aria-label': a + ' görünümü', 'aria-pressed': String(G.gor === g), onclick: () => { G.gor = g; yerel.yaz('gor', g); ciz(); }}, ik(IK[i2]))));
   $('#sahne').replaceChildren(G.gor === 'balon' ? balonlar(ogeler, tikla, !!G.kat) : halka(ogeler, tikla, [G.kat ? 'Toplam' : 'Harcanan', tl(t)], !!G.kat), gor);
@@ -333,8 +335,8 @@ function taksitler(v) {
   while (l.length && !(l[l.length - 1].k + l[l.length - 1].b)) l.pop(); if (!l.length) return null;
   const e = Math.max(...l.map((x) => x.k + x.b)), i0 = l[0], kart = l.some((x) => x.k), kre = l.some((x) => x.b);
   return h('section', {class: 'bol'}, h('h2', {}, 'Gelecek dönem yükümlülükleri'), h('p', {class: 'mut'}, `${ayAd(i0.d)} için kesinleşen tutar ${tl(i0.k + i0.b)} TL.`),
-    h('div', {class: 'kutu'}, h('div', {class: 'tak', st: {width: '100%'}}, l.map((x) => h('div', {}, h('b', {}, tl(x.k + x.b)), h('u', {}, x.b > 0 && h('i', {st: {'--h': Math.max(4, x.b / e * 90) + 'px', background: renk('kredi')}}), x.k > 0 && h('i', {st: {'--h': Math.max(4, x.k / e * 90) + 'px', background: '#ff8552'}})), AYLAR[+x.d.slice(5) - 1].slice(0, 3)))),
-      h('div', {class: 'lej'}, kart && h('span', {}, h('i', {st: {background: '#ff8552'}}), 'Kart taksitleri'), kre && h('span', {}, h('i', {st: {background: renk('kredi')}}), 'Krediler')),
+    h('div', {class: 'kutu'}, h('div', {class: 'tak', st: {width: '100%'}}, l.map((x) => h('div', {}, h('b', {}, tl(x.k + x.b)), h('u', {}, x.b > 0 && h('i', {st: {'--h': Math.max(4, x.b / e * 90) + 'px', background: renk('kredi')}}), x.k > 0 && h('i', {st: {'--h': Math.max(4, x.k / e * 90) + 'px', background: 'var(--act)'}})), AYLAR[+x.d.slice(5) - 1].slice(0, 3)))),
+      h('div', {class: 'lej'}, kart && h('span', {}, h('i', {st: {background: 'var(--act)'}}), 'Kart taksitleri'), kre && h('span', {}, h('i', {st: {background: renk('kredi')}}), 'Krediler')),
       su.length > 0 && h('button', {class: 'dug sa', onclick: () => listeAc('Devam eden kart taksitleri', su, (x) => `${x.no}/${x.say} taksit, kalan ${tl(x.tutar * (x.say - x.no))} TL`)}, 'Kart taksitlerini görüntüle')));
 }
 function katPanel(v) {
@@ -373,11 +375,11 @@ function birikim(v, gl, g) {
   const W = Math.min(560, $('#ic').clientWidth) - 32, H = 170; let t = 0; const P = gl.map((d) => t += g.has(d) ? g.get(d).t : 0);
   const enb = Math.max(v.maas || 0, ...P, 1) * 1.06, X = (i) => 6 + i / Math.max(1, gl.length - 1) * (W - 12), Y = (n) => H - 24 - n / enb * (H - 40);
   const yol = P.map((n, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(n).toFixed(1)).join('');
-  const cz = s('line', {y1: 8, y2: H - 24, stroke: 'currentColor', 'stroke-width': 1.5, opacity: 0}), nk = s('circle', {r: 7, fill: '#ff8552', stroke: 'var(--bg)', 'stroke-width': 3, cx: X(P.length - 1), cy: Y(P[P.length - 1])});
-  const cizgi = s('path', {d: yol, fill: 'none', stroke: '#ff8552', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1});
+  const cz = s('line', {y1: 8, y2: H - 24, stroke: 'currentColor', 'stroke-width': 1.5, opacity: 0}), nk = s('circle', {r: 7, fill: 'var(--act)', stroke: 'var(--bg)', 'stroke-width': 3, cx: X(P.length - 1), cy: Y(P[P.length - 1])});
+  const cizgi = s('path', {d: yol, fill: 'none', stroke: 'var(--act)', 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1});
   const svg = s('svg', {id: 'cizgi', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Dönem sonu toplamı ${tl(P[P.length - 1])} TL`},
     v.maas > 0 && [s('line', {x1: 6, x2: W - 6, y1: Y(v.maas), y2: Y(v.maas), stroke: 'currentColor', 'stroke-dasharray': '3 6', opacity: 0.6}), s('text', {x: 6, y: Y(v.maas) + 17, 'font-size': 13, fill: 'currentColor'}, `Gelir ${tl(v.maas)}`)],
-    s('path', {d: yol + `L${X(P.length - 1)} ${H - 24}L6 ${H - 24}Z`, fill: '#ff8552', opacity: 0.16}), cizgi, cz, nk,
+    s('path', {d: yol + `L${X(P.length - 1)} ${H - 24}L6 ${H - 24}Z`, fill: 'var(--act)', opacity: 0.16}), cizgi, cz, nk,
     s('text', {x: 6, y: H - 5, 'font-size': 13, fill: 'currentColor'}, gunAd(gl[0])), s('text', {x: W - 6, y: H - 5, 'font-size': 13, 'text-anchor': 'end', fill: 'currentColor'}, gunAd(gl[gl.length - 1])));
   if (!AZ && cizgi.animate) cizgi.animate([{strokeDasharray: '1 1', strokeDashoffset: 1}, {strokeDasharray: '1 1', strokeDashoffset: 0}], {duration: 1100, easing: 'ease-out'});
   const gez = (e) => {
@@ -424,7 +426,7 @@ function sor(baslik, metin, evet) {
   return new Promise((ok) => {
     const d = $('#onay'), bit = (r) => { d.onclose = null; d.close(); ok(r); };
     d.replaceChildren(h('div', {class: 'ony'}, h('span', {class: 'uyi'}, ik(IK.cop)), h('h2', {id: 'onayB'}, baslik), h('p', {class: 'mut'}, metin), h('div', {class: 'cift'}, h('button', {class: 'dug sa', autofocus: true, onclick: () => bit(false)}, 'Vazgeç'), h('button', {class: 'dug kir', onclick: () => bit(true)}, evet))));
-    d.onclose = () => ok(false); d.showModal();
+    d.onclose = () => { if (!d.open) ok(false); }; d.showModal(); // art arda iki soruda ilkinin gecikmeli kapanış olayı ikincisini yanıtlamasın
   });
 }
 // Verilen kayıtları siler, "Geri al" ile hepsini PDF dahil geri getirir.
@@ -464,20 +466,43 @@ async function pdfAc(donem) {
 
 // ---------- Açılır pencereler ----------
 const dlg = $('#dlg'), TOST = $('#tost'); let kapSure = 0;
-function pencere(ust, govde, k) {
-  clearTimeout(kapSure); dlg.classList.remove('kap'); TOST.classList.remove('ac'); document.body.append(TOST); // pencere içeriği değişince bildirim silinmesin
-  dlg.replaceChildren(h('div', {class: 'db' + (k ? ' renk' : ''), st: k ? {'--k': renk(k)} : {}}, h('button', {class: 'yu', 'aria-label': 'Kapat', onclick: kapat}, ik(IK.kapa)), ust), h('div', {class: 'dg'}, govde));
-  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+function pencere(ust, govde, k, geri) {
+  clearTimeout(kapSure); dlg.classList.remove('kap'); dlg.style.transform = ''; TOST.classList.remove('ac'); document.body.append(TOST); // pencere içeriği değişince bildirim silinmesin
+  const x = h('button', {class: 'yu', type: 'button', 'aria-label': 'Kapat', onclick: kapat}, ik(IK.kapa));
+  // iPhone'da klavye açıkken "click" kapanan klavyeyle birlikte kaybolabiliyor; parmak kalktığı anda kapat.
+  x.addEventListener('pointerup', (e) => { e.preventDefault(); kapat(); });
+  const bas = h('div', {class: 'db' + (k ? ' renk' : '') + (geri ? ' ger' : ''), st: k ? {'--k': renk(k)} : {}}, h('i', {class: 'tut_', 'aria-hidden': 'true'}), geri && h('button', {class: 'yu gr', type: 'button', 'aria-label': 'Geri', onclick: geri}, ik(IK.sol)), x, ust);
+  surukle(bas); dlg.replaceChildren(bas, h('div', {class: 'dg'}, govde));
+  if (!dlg.open) dlg.showModal(); klavye();
 }
-function kapat() { if (!dlg.open) return; if (AZ) { dlg.close(); return; } dlg.classList.add('kap'); kapSure = setTimeout(() => { dlg.classList.remove('kap'); dlg.close(); }, 210); }
-dlg.addEventListener('cancel', (e) => { e.preventDefault(); kapat(); });
-dlg.addEventListener('click', (e) => { if (e.target === dlg) kapat(); });
+function kapat() {
+  if (!dlg.open || dlg.classList.contains('kap')) return;
+  if (dlg.contains(document.activeElement)) document.activeElement.blur();
+  // Azaltılmış harekette de kısa bekle: dokunuşun ardından gelen tık alttaki düğmeye düşmesin.
+  dlg.classList.add('kap'); clearTimeout(kapSure); kapSure = setTimeout(() => { dlg.classList.remove('kap'); dlg.style.transform = ''; if (dlg.open) dlg.close(); }, AZ ? 60 : 210);
+}
 let tSure = 0;
 function tost(m, geri) {
   const t = TOST; (dlg.open && !dlg.classList.contains('kap') ? dlg : document.body).append(t);
   t.replaceChildren(h('span', {}, m), geri ? h('button', {onclick: () => { t.classList.remove('ac'); geri(); }}, 'Geri al') : h('i', {st: {width: '6px'}}));
   void t.offsetWidth; t.classList.add('ac'); clearTimeout(tSure); tSure = setTimeout(() => t.classList.remove('ac'), geri ? 6000 : 2800);
 }
+// Başlıktan aşağı çekerek kapatma
+function surukle(bas) {
+  let y0 = null, dy = 0;
+  bas.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || innerWidth >= 900) return; y0 = e.clientY; dy = 0; bas.setPointerCapture(e.pointerId); });
+  bas.addEventListener('pointermove', (e) => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); dlg.style.transform = dy ? `translateY(${dy}px)` : ''; });
+  const bit = () => { if (y0 == null) return; y0 = null; if (dy > 90) kapat(); else dlg.style.transform = ''; }; bas.addEventListener('pointerup', bit); bas.addEventListener('pointercancel', bit);
+}
+// Ekran klavyesi açıkken pencere klavyenin üstünde kalan alana sığar.
+const vv = window.visualViewport;
+function klavye() {
+  if (!vv || !dlg.open) return; const alt = innerWidth >= 900 ? 0 : Math.max(0, innerHeight - vv.height - vv.offsetTop), acik = alt > 80 && Math.abs(vv.scale - 1) < 0.05;
+  dlg.style.marginBottom = acik ? alt + 'px' : ''; dlg.style.maxHeight = acik ? Math.round(vv.height * 0.96) + 'px' : '';
+}
+if (vv) { vv.addEventListener('resize', klavye); vv.addEventListener('scroll', klavye); }
+dlg.addEventListener('cancel', (e) => { e.preventDefault(); kapat(); });
+dlg.addEventListener('click', (e) => { if (e.target === dlg) kapat(); });
 dlg.addEventListener('close', () => document.body.append(TOST));
 // Büyük favoriler + "tümü" düğmesi. l: [{k, ad, renk, ikon, grup}]
 const acikListe = new Set(); // "tümü" listesi açık bırakılan seçiciler
@@ -622,17 +647,91 @@ function krediAc(id) {
     h('p', {class: 'mut kk'}, 'Ödenen taksit sayısı ödeme tarihlerine göre hesaplanır.'),
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
+// ---------- Ayarlar ----------
+const SURUM = '3.0';
+const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
+const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
+const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
+const grup = (b, ...l) => h('section', {class: 'grp'}, h('h3', {}, b), h('div', {}, l));
+const temaKayit = () => ({id: 'renkli', hareket: true, ...(ayarlar().tema || {})});
+const temalarim = () => ayarlar().temalar || [];
+const temaBul = (id) => Tema.HAZIR.find((t) => t.id === id) || temalarim().find((t) => t.id === id) || Tema.HAZIR[0];
+function temaKoy(o) { const y = {...temaKayit(), ...o}, oz = temalarim().find((t) => t.id === y.id); ayarYaz({tema: {id: y.id, hareket: y.hareket}}); Tema.uygula({...y, ozel: oz}); }
+// Kayıttaki tema (ör. yedekten dönünce) ekrandakinden farklıysa uygula.
+function temaEsitle() {
+  if (!D.hazir || !ayarlar().tema) return; const t = temaKayit(), s_ = Tema.secim(), oz = temalarim().find((x) => x.id === t.id);
+  if (t.id !== s_.id || t.hareket !== s_.hareket || JSON.stringify(oz || null) !== JSON.stringify(s_.ozel || null)) Tema.uygula({...t, ozel: oz});
+}
 function ayarAc() {
-  const e = G.ay && D.belgeler.get('ay-' + G.ay), v = G.ay ? ayVeri(G.ay) : null, m = h('input', {inputmode: 'numeric', id: 'aMaas', value: (v ? v.maas : ayarlar().maas) ? tl(v ? v.maas : ayarlar().maas) : '', placeholder: 'Örn. 50.000'});
-  const kr = ayarlar().kurallar || [];
+  const a = ayarlar(), son = a.yedek ? gunAd(a.yedek) : 'Hiç alınmadı', acilis = {son: 'Son kullanılan', harcama: 'Harcama', birikim: 'Birikim'}[a.acilis || 'son'];
   pencere([h('h2', {}, 'Ayarlar')], [
-    h('form', {class: 'bol', onsubmit: async (ev) => { ev.preventDefault(); const n = para(m.value) || 0; await kaydet('ayarlar', {...ayarlar(), maas: n}); if (e) await kaydet('ay-' + G.ay, {...D.belgeler.get('ay-' + G.ay), maas: n}); kapat(); }}, h('label', {class: 'al'}, e ? `${ayAd(G.ay)} ve sonrası için aylık gelir (TL)` : 'Aylık gelir (TL)', m), h('button', {class: 'dug'}, 'Kaydet')),
-    kr.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Kategori kuralları'), kr.map((k) => h('div', {class: 'zam', st: {'--k': renk(k.kat)}}, h('div', {}, h('span', {}, k.firma, h('span', {class: 'mut kk', st: {display: 'block'}}, ad(k.kat))), h('button', {class: 'yu', 'aria-label': `${k.firma} kuralını sil`, onclick: () => { kaydet('ayarlar', {...ayarlar(), kurallar: kr.filter((x) => x.firma !== k.firma)}); ayarAc(); }}, ik(IK.kapa)))))),
-    h('section', {class: 'bol'}, h('h2', {}, 'Yedekleme'), h('button', {class: 'dug sa', onclick: () => { const u = URL.createObjectURL(new Blob([window.Depo.ver()], {type: 'application/json'})), l = h('a', {href: u, download: `cuzdan-yedek-${bugun()}.json`}); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }}, 'Yedek indir'),
-      h('label', {class: 'al'}, 'Yedekten geri yükle', h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', st: {padding: '10px 14px', height: 'auto'}, onchange: async (ev) => { const f = ev.target.files[0]; if (!f) return; if (!await sor('Yedek geri yüklensin mi?', 'Mevcut kayıtların tümü yedekteki kayıtlarla değiştirilir.', 'Geri yükle')) { ev.target.value = ''; return; } try { window.Depo.al(await f.text()); G.ay = null; kapat(); tost('Yedek geri yüklendi.'); } catch { tost('Geçersiz yedek dosyası.'); } }}))),
-    h('p', {class: 'mut kk'}, 'Tüm veriler yalnızca bu cihazda saklanır. Uygulama veya tarayıcı verileri silinirse kayıtlar da silinir; düzenli yedek almanız önerilir. Yedek dosyası PDF’leri içermez.'),
+    grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('efekt', 'Hareketli efektler', 'Kar ve yağmur animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
+    grup('Harcama', satirA('gelir', 'Aylık gelir', a.maas ? tl(a.maas) + ' TL' : 'Girilmedi', gelirAc), satirA('yildiz', 'Favori kategoriler', String(favKat().length), favAc), satirA('limit', 'Kategori limitleri', (a.limitler || []).length ? String(a.limitler.length) : 'Yok', limitAc), satirA('kural', 'Kategori kuralları', (a.kurallar || []).length ? String(a.kurallar.length) : 'Yok', kuralAc)),
+    grup('Birikim', satirA('hedef', 'Birikim hedefi', a.hedef ? tl(a.hedef.tutar) + ' TL' : 'Belirlenmedi', () => B.hedefAc(ayarAc))),
+    grup('Veri ve yedekleme', satirA('indir', 'Yedek indir', son, yedekAl), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
+    h('p', {class: 'mut kk alt_'}, 'Veriler ve ayarlar yalnızca bu cihazda saklanır. Uygulama veya tarayıcı verileri silinirse kayıtlar da silinir; düzenli yedek almanız önerilir. Yedek dosyası PDF’leri içermez.', h('br'), h('br'), `Cüzdan, sürüm ${SURUM}`),
   ]);
 }
+function yedekAl() {
+  const u = URL.createObjectURL(new Blob([window.Depo.ver()], {type: 'application/json'})), l = h('a', {href: u, download: `cuzdan-yedek-${bugun()}.json`}); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  ayarYaz({yedek: bugun()}); ayarAc(); tost('Yedek dosyası hazırlandı.');
+}
+async function yedekVer(ev) {
+  const f = ev.target.files[0]; if (!f) return; if (!await sor('Yedek geri yüklensin mi?', 'Mevcut kayıtların ve ayarların tümü yedektekilerle değiştirilir.', 'Geri yükle')) { ev.target.value = ''; return; }
+  try { window.Depo.al(await f.text()); G.ay = null; kapat(); tost('Yedek geri yüklendi.'); } catch { tost('Geçersiz yedek dosyası.'); }
+}
+async function hepsiniSil() {
+  if (!await sor('Tüm veriler silinsin mi?', 'Harcamalar, krediler, birikimler, PDF dosyaları ve ayarlar kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Devam et')) return;
+  if (!await sor('Son onay', `${D.belgeler.size} kayıt silinecek. Yedek almadıysanız vazgeçip önce yedek indirin.`, 'Hepsini sil')) return;
+  for (const d of [...PDFLER]) await Pdf.sil(d).catch(() => {}); PDFLER.clear(); window.Depo.al('[]'); Tema.uygula({id: 'renkli', hareket: true}); G.ay = null; G.kat = null; kapat(); ciz(true); tost('Tüm veriler silindi.');
+}
+function acilisAc() {
+  const s0 = ayarlar().acilis || 'son';
+  pencere([h('h2', {}, 'Açılış bölümü')], grup('Uygulama açıldığında', ...[['son', 'Son kullanılan bölüm'], ['harcama', 'Harcama'], ['birikim', 'Birikim']].map(([k, a]) => h('button', {class: 'ayr', type: 'button', role: 'radio', 'aria-checked': String(s0 === k), onclick: () => { ayarYaz({acilis: k}); yerel.yaz('acilis', k); acilisAc(); }}, h('span', {}, a), s0 === k && ik(IK.tamam)))), null, ayarAc);
+}
+function gelirAc() {
+  const e = G.ay && D.belgeler.get('ay-' + G.ay), v = G.ay ? ayVeri(G.ay) : null, n0 = v ? v.maas : ayarlar().maas, m = h('input', {class: 'byk', inputmode: 'numeric', id: 'aMaas', value: n0 ? tl(n0) : '', placeholder: 'Örn. 50.000'});
+  pencere([h('h2', {}, 'Aylık gelir')], h('form', {class: 'bol', st: {gap: '16px'}, onsubmit: async (ev) => { ev.preventDefault(); const n = para(m.value) || 0; await ayarYaz({maas: n}); if (e) await kaydet('ay-' + G.ay, {...D.belgeler.get('ay-' + G.ay), maas: n}); ayarAc(); tost('Gelir kaydedildi.'); }}, h('label', {class: 'al'}, 'Aylık gelir (TL)', m), e && h('p', {class: 'mut kk'}, `${ayAd(G.ay)} dönemine ve bundan sonra yüklenecek ekstrelere uygulanır.`), h('button', {class: 'dug'}, 'Kaydet')), null, ayarAc);
+}
+function favAc() {
+  let l = [...favKat()]; const kap = h('div', {class: 'hepsi'}), yz = h('p', {class: 'mut kk', role: 'status'});
+  const yaz = () => { yz.textContent = `${l.length}/6 seçildi. Kategori seçiminde büyük kutularla en üstte gösterilir.`; kap.replaceChildren(...KSIRA.filter((k) => !['kredi', 'belirsiz'].includes(k)).map((k) => h('button', {type: 'button', class: 'kr', st: {'--k': renk(k)}, 'aria-pressed': String(l.includes(k)), onclick: () => { if (l.includes(k)) { if (l.length === 1) { tost('En az bir favori kalmalıdır.'); return; } l = l.filter((x) => x !== k); } else if (l.length < 6) l.push(k); else { tost('En fazla 6 favori seçilebilir.'); return; } ayarYaz({favori: l}); yaz(); }}, h('i', {}, sim(k)), h('span', {}, ad(k)), l.includes(k) && h('em', {'aria-hidden': 'true'}, '★')))); };
+  yaz(); pencere([h('h2', {}, 'Favori kategoriler')], [yz, kap], null, ayarAc);
+}
+function limitAc() {
+  const m = new Map((ayarlar().limitler || []).map((l) => [l.kat, l.tutar])), g = KSIRA.filter((k) => !['kredi', 'belirsiz'].includes(k)).map((k) => [k, h('input', {inputmode: 'numeric', 'aria-label': `${ad(k)} aylık limiti, TL`, placeholder: 'Limit yok', value: m.has(k) ? tl(m.get(k)) : ''})]);
+  pencere([h('h2', {}, 'Kategori limitleri')], h('form', {class: 'bol', onsubmit: async (e) => { e.preventDefault(); const l = g.map(([k, i]) => ({kat: k, tutar: para(i.value) || 0})).filter((x) => x.tutar); await ayarYaz({limitler: l}); ayarAc(); tost('Limitler kaydedildi.'); }}, h('p', {class: 'mut kk'}, 'Aylık üst sınırları TL olarak girin. Boş bırakılan kategoride limit uygulanmaz.'), g.map(([k, i]) => h('label', {class: 'lims'}, fis(k), h('span', {}, ad(k)), i)), h('button', {class: 'dug yap'}, 'Kaydet')), null, ayarAc);
+}
+function kuralAc() {
+  const kr = ayarlar().kurallar || [];
+  pencere([h('h2', {}, 'Kategori kuralları')], kr.length ? [h('p', {class: 'mut kk'}, 'Kategorisini sizin belirlediğiniz işyerleri. Silinen kuralda otomatik kategori geri gelir.'), h('div', {}, kr.map((k) => h('div', {class: 'lims'}, fis(k.kat), h('span', {}, h('b', {}, k.firma), h('span', {class: 'mut kk', st: {display: 'block'}}, ad(k.kat))), h('button', {class: 'yu', type: 'button', 'aria-label': `${k.firma} kuralını sil`, onclick: async () => { await ayarYaz({kurallar: kr.filter((x) => x.firma !== k.firma)}); kuralAc(); tost('Kural silindi.', () => { ayarYaz({kurallar: kr}); }); }}, ik(IK.cop)))))] : h('p', {class: 'mut'}, 'Henüz kural yok. Bir işyerinin kategorisini değiştirdiğinizde burada listelenir.'), null, ayarAc);
+}
+
+// ---------- Temalar ----------
+const onizleme = (t) => { const c = Tema.coz(t), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: c.v['--hero']}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), [[0, 34, 8, 12], [2, 25, 45, 20], [3, 20, 24, 44], [4, 16, 62, 8]].map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}))); };
+function temaAc() {
+  const sec = temaKayit().id, kart = (t, oz) => h('div', {class: 'tk'}, h('button', {type: 'button', class: 'tkb', 'aria-pressed': String(t.id === sec), onclick: () => { temaKoy({id: t.id}); temaAc(); }}, onizleme(t), h('span', {}, t.ad, t.id === sec && ik(IK.tamam))), oz && h('button', {type: 'button', class: 'yu', 'aria-label': `${t.ad} temasını düzenle`, onclick: () => temaKur(t)}, ik(IK.kalem)));
+  const eski = dlg.querySelector('.temalar') ? dlg.querySelector('.dg').scrollTop : 0;
+  pencere([h('h2', {}, 'Tema')], h('div', {class: 'temalar'}, [['Temel', 'Temel'], ['Renkler', 'Renkler'], ['Özel', 'Özel temalar']].map(([g, a]) => h('section', {class: 'bol'}, h('h3', {}, a), h('div', {class: 'tkg'}, Tema.HAZIR.filter((t) => t.grup === g).map((t) => kart(t))))),
+    h('section', {class: 'bol'}, h('h3', {}, 'Temalarım'), temalarim().length > 0 && h('div', {class: 'tkg'}, temalarim().map((t) => kart(t, true))), h('button', {class: 'dug sa', type: 'button', onclick: () => temaKur()}, ik(IK.arti), 'Kendi temanızı oluşturun'))), null, ayarAc);
+  dlg.querySelector('.dg').scrollTop = eski;
+}
+const ANA = ['#141b45', '#0b3760', '#1d4448', '#17422d', '#38265f', '#611d3d', '#7a1322', '#642612', '#3f2c22', '#1d1d20', '#e7e7ea', '#f6dfe4'], VUR = ['#ff8552', '#ffd15e', '#a2d86b', '#58c4ff', '#86d3f2', '#c8a8ff', '#ffa3c0', '#ff6b6b', '#3ccab8', '#e8e8ec', '#1b1b1e'];
+function temaKur(t) {
+  if (!t && temalarim().length >= 8) { tost('En fazla 8 tema kaydedilebilir.'); return; }
+  const y = {id: 'oz-' + Date.now().toString(36), ad: '', mod: 'oto', hero: '#38265f', act: '#ffd15e', duzen: 'cok', efekt: 'yok', ...t}, on = h('div', {class: 'onb'}), uy = hataP();
+  const adi = h('input', {id: 'tAd', autocomplete: 'off', maxlength: 24, placeholder: 'Örn. Gece moru', value: y.ad});
+  const goz = () => { const c = Tema.coz(y), v = c.v, z = v['--bg'], u = [['yeme', '4.820', 62], ['alisveris', '3.150', 50], ['market', '2.040', 42], ['yakit', '980', 30]]; on.replaceChildren(h('div', {st: {...v, background: v['--hero'], color: v['--on']}, class: 'onh'}, h('b', {}, '12.480 TL'), h('span', {st: {color: v['--onmut']}}, 'Örnek görünüm'), h('div', {}, u.map(([k, , b]) => h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: c.koyu, width: b + 'px', height: b + 'px'}}, sim(k))))), h('div', {st: {background: z, color: v['--ink']}, class: 'onp'}, u.slice(0, 2).map(([k, m]) => h('span', {}, h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: c.koyu}}, sim(k)), ad(k), h('b', {}, m))), h('em', {st: {background: v['--act'], color: v['--actk']}}, 'Kaydet'))); };
+  const renkS = (b, alan, l) => { const g = h('input', {type: 'color', value: y[alan], 'aria-label': b + ', özel renk', oninput: () => { y[alan] = g.value; isle(); }}), kutular = l.map((r) => h('button', {type: 'button', class: 'rk', st: {background: r}, 'aria-label': r, onclick: () => { y[alan] = r; g.value = r; isle(); }})), isle = () => { kutular.forEach((k, i) => k.setAttribute('aria-pressed', String(l[i] === y[alan]))); goz(); }; kutular.forEach((k, i) => k.setAttribute('aria-pressed', String(l[i] === y[alan]))); return h('div', {class: 'al'}, b, h('div', {class: 'rks'}, kutular, h('label', {class: 'rk oz'}, '+', g))); };
+  const secS = (b, alan, l) => { const k = h('div', {class: 'hap duz'}, l.map(([d, a]) => h('button', {type: 'button', 'aria-pressed': String(y[alan] === d), onclick: (e) => { y[alan] = d; k.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === e.currentTarget))); goz(); }}, a))); return h('div', {class: 'al'}, b, k); };
+  goz();
+  pencere([h('h2', {}, t ? 'Temayı düzenle' : 'Kendi temanızı oluşturun')], h('form', {class: 'bol', st: {gap: '18px'}, novalidate: true, onsubmit: async (e) => {
+    e.preventDefault(); y.ad = adi.value.trim(); if (goster(uy, y.ad ? '' : 'Temaya bir ad verin.')) { adi.focus(); return; }
+    await ayarYaz({temalar: [...temalarim().filter((x) => x.id !== y.id), {id: y.id, ad: y.ad, mod: y.mod, hero: y.hero, act: y.act, duzen: y.duzen, efekt: y.efekt}]}); temaKoy({id: y.id}); temaAc(); tost('Tema kaydedildi ve uygulandı.');
+  }}, on, h('label', {class: 'al'}, 'Tema adı', adi), renkS('Ana renk', 'hero', ANA), renkS('Düğme rengi', 'act', VUR), secS('Zemin', 'mod', [['oto', 'Telefona göre'], ['acik', 'Açık'], ['koyu', 'Koyu']]), secS('Kategori renkleri', 'duzen', [['cok', 'Çok renkli'], ['uyum', 'Ana rengin tonları'], ['gri', 'Gri tonlar']]), secS('Efekt', 'efekt', [['yok', 'Yok'], ['kar', 'Kar'], ['yagmur', 'Yağmur']]), uy, h('button', {class: 'dug'}, 'Kaydet ve uygula'),
+    t && h('button', {class: 'dug teh', type: 'button', onclick: async () => { if (!await sor(`${t.ad} silinsin mi?`, 'Tema listenizden kaldırılır.', 'Temayı sil')) return; const l = temalarim(); if (temaKayit().id === t.id) temaKoy({id: 'renkli'}); await ayarYaz({temalar: l.filter((x) => x.id !== t.id)}); temaAc(); tost('Tema silindi.'); }}, 'Temayı sil')), null, temaAc);
+}
+addEventListener('tema', () => { sahneAnahtar = ''; B.sifirla(); if (D.hazir) ciz(); });
 
 // ---------- Birikim ----------
 const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, kisa, kartSatirlari, kartDonem,
@@ -653,7 +752,7 @@ function kabuk() {
   document.querySelectorAll('#nav [data-s]').forEach((b) => { if (b.dataset.s === G.sekme) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 function ciz(gecis) {
-  kabuk();
+  temaEsitle(); kabuk();
   if (G.mod === 'birikim') {
     $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
     if (!D.hazir) return; B.ust(); const k = $('#ic'); k.classList.toggle('gir', !!gecis); k.replaceChildren(...[D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata), ...B.panel()].flat().filter(Boolean)); return;

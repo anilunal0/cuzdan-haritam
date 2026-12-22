@@ -6,6 +6,7 @@ Kredi kartı ekstrelerini (İş Bankası Maximum PDF) cihazda işleyen, mobil ö
 - Anahtar sözcük ve marka tabanlı otomatik kategori tahmini
 - Dönem karşılaştırması, kategori limitleri, gelecek dönem yükümlülükleri
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
+- Hazır temalar, kullanıcı teması oluşturma, yılbaşı ve yağmur efektleri
 - Yedekleme ve geri yükleme
 
 Tüm veriler kullanıcının cihazında saklanır. Bu depo kişisel veri içermez; yedek dosyaları ve ekstreler depoya eklenmemelidir.
