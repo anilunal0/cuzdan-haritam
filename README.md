@@ -5,6 +5,10 @@ Kredi kartı ekstrelerini (Türkiye'de sık kullanılan bankaların PDF ekstrele
 - Ekstre yükleme, elle harcama ve kredi takibi
 - Anahtar sözcük ve marka tabanlı otomatik kategori tahmini
 - Dönem karşılaştırması, kategori limitleri, gelecek dönem yükümlülükleri
+- Harcama görünümleri: baloncuk, halka, kutular, takvim, akış, şehir, kavanoz; seçilebilir kısa bilgiler
+- Son üç ay ortalamasıyla kategori ve işyeri karşılaştırması, düzenli ödemeler, ay özeti
+- Bildirimler: ödeme günü, limit, ortalama üstü harcama, çift çekim, zam, fiyat alarmı; takvim (.ics) hatırlatıcısı
+- Çevrimdışı çalışma, CSV dışa aktarma
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
 - Hazır temalar, kullanıcı teması oluşturma, yılbaşı ve yağmur efektleri
 - Öğretici, tutar gizleme, tarihe göre değişen varsayılan tema (15 Aralık - 6 Ocak: Yılbaşı)

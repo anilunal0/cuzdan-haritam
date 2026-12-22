@@ -320,5 +320,5 @@ window.Birikim = (c) => {
   const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 55000)) Fiyat.yenile(); };
   setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
 
-  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN};
+  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN, V};
 };
