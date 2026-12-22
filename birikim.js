@@ -59,7 +59,7 @@ window.Birikim = (c) => {
   const bosMu = (p) => !p.acik.length && !p.bek.length && !p.tum.length;
 
   // ---------- Üst alan ----------
-  let anahtar = '';
+  let anahtar = '', degerler = '';
   const saat = () => { const d = Fiyat.durum(); if (d.suruyor && !d.son) return 'Fiyatlar alınıyor'; if (!d.son) return 'Fiyat alınamadı'; const [g, z] = d.son.t.split(' '); return `${g === bugun() ? '' : gunAd(g) + ' '}${z.slice(0, 5)}`; };
   const canli = () => { const d = Fiyat.durum(); return !!d.son && !d.hata && Date.now() - d.son.alindi < 5 * 60000; };
   function ust() {
@@ -68,7 +68,9 @@ window.Birikim = (c) => {
     sayac(p.deger); $('#mb').hidden = true;
     $('#om').replaceChildren(...(bos ? ['Altın, döviz ve diğer birikimlerinizi ekleyin'] : p.oran == null ? [`Maliyet ${tl(p.maliyet)} TL`] : [h('b', {class: 'pil ' + yon(p.kz)}, `${p.kz >= 0 ? 'Kâr' : 'Zarar'} ${fark(p.kz, p.oran).slice(1)}`)]));
     const an = [p.acik.map((v) => v.an + Math.round(v.deger / Math.max(1, p.deger) * 200)).join(), Math.round(p.bt), $('#sahne').clientWidth, $('#sahne').clientHeight].join('|');
-    if (an !== anahtar || !$('#sahne .kul')) { anahtar = an; $('#sahne').replaceChildren(kulce(p)); }
+    const dg = p.acik.map((v) => Math.round(v.deger)).join(), yeni = an !== anahtar || !$('#sahne .kul');
+    // Yalnız fiyat değiştiyse külçeler düşme hareketi olmadan yenilenir.
+    if (yeni || dg !== degerler) { anahtar = an; degerler = dg; const k = kulce(p); k.classList.toggle('sabit', !yeni); $('#sahne').replaceChildren(k); }
   }
   const sifirla = () => { anahtar = ''; };
   // Külçe yığını: değeri büyük olan varlığın külçesi daha yüksektir.
