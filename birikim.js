@@ -58,7 +58,7 @@ window.Birikim = (c) => {
   const canli = () => { const d = Fiyat.durum(); return !!d.son && !d.hata && Date.now() - d.son.alindi < 5 * 60000; };
   function ust() {
     const p = portfoy(), bos = bosMu(p);
-    $('#ayad').replaceChildren(h('span', {}, 'Toplam birikim'), h('small', {class: 'om', id: 'fsaat'}, h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `Canlı fiyat, ${saat()}` : `Son fiyat ${saat()}`));
+    $('#ayad').replaceChildren(h('span', {}, 'Toplam birikim'), h('small', {class: 'om', id: 'fsaat'}, h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `Canlı fiyat, ${saat()}` : Fiyat.durum().son ? `Son fiyat ${saat()}` : saat()));
     sayac(p.deger); $('#mb').hidden = true;
     $('#om').replaceChildren(...(bos ? ['Altın, döviz ve diğer birikimlerinizi ekleyin'] : p.oran == null ? [`Maliyet ${tl(p.maliyet)} TL`] : [h('b', {class: 'pil ' + yon(p.kz)}, `${p.kz >= 0 ? 'Kâr' : 'Zarar'} ${fark(p.kz, p.oran).slice(1)}`)]));
     const an = [p.acik.map((v) => v.an + Math.round(v.deger / Math.max(1, p.deger) * 200)).join(), Math.round(p.bt), $('#sahne').clientWidth, $('#sahne').clientHeight].join('|');
