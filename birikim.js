@@ -45,7 +45,7 @@ window.Birikim = (c) => {
   });
   const elFiyat = (a) => ((ayarlar().elFiyat || []).find((x) => x.ad === a) || {}).f || null;
   const fiyat = (v) => v.k === 'tl' ? 1 : v.k === 'diger' ? elFiyat(v.ad) : (canliF(v.k, v.ayar) || {}).al || null;
-  const fiyatAn = () => { const d = Fiyat.durum().son; return d ? d.alindi : 0; };
+  const fiyatAn = () => Fiyat.anahtar();
   const portfoy = c.bellekli(() => {
     const g = new Map();
     for (const b of [...belgeler()].sort((x, y) => x.tarih < y.tarih ? -1 : x.tarih > y.tarih ? 1 : x.yon === 'al' ? -1 : 1)) {
@@ -64,7 +64,7 @@ window.Birikim = (c) => {
   // ---------- Üst alan ----------
   let anahtar = '', degerler = '';
   const saat = () => { const d = Fiyat.durum(); if (d.suruyor && !d.son) return 'Fiyatlar alınıyor'; if (!d.son) return 'Fiyat alınamadı'; const [g, z] = d.son.t.split(' '); return `${g === bugun() ? '' : gunAd(g) + ' '}${z.slice(0, 5)}`; };
-  const canli = () => { const d = Fiyat.durum(); return !!d.son && !d.hata && Date.now() - d.son.alindi < 5 * 60000; };
+  const canli = () => Fiyat.yeni();
   // Toplam kâr/zarar kartı: halka, sayaç ve maliyet çubuğu. Fiyat değişince yerinde güncellenir.
   let kart = null;
   function kzKart(p) {
@@ -222,7 +222,9 @@ window.Birikim = (c) => {
     const d = Fiyat.durum(), dis = (u, y) => h('a', {class: 'dug sa', href: u, target: '_blank', rel: 'noopener noreferrer'}, y);
     const grup = (g) => h('section', {class: 'bol'}, h('h2', {}, g === 'Maden' ? 'Gümüş ve platin' : g), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Ürün', 'Alış', 'Satış', 'Gün'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, Object.keys(V).filter((k) => V[k][4] === g && k !== 'taki').map((k) => { const f = Fiyat.al(k); const y = favF().includes(k); return f && h('tr', {}, h('th', {scope: 'row'}, h('button', {type: 'button', class: 'yld', 'aria-pressed': String(y), 'aria-label': `${V[k][0]}, ${y ? 'favorilerden çıkar' : 'favorilere ekle'}`, onclick: () => favDegis(k)}, ik(IK.yildiz), V[k][0])), h('td', {}, c.ham(f.al, f.al < 1000 ? 2 : 0)), h('td', {}, c.ham(f.sat, f.sat < 1000 ? 2 : 0)), h('td', {class: f.deg == null ? '' : yon(f.deg)}, f.deg == null ? '–' : `${f.deg >= 0 ? '+' : '−'}%${c.ham(Math.abs(f.deg), 2)}`)); }))));
     return [
-      h('section', {class: 'kutu'}, h('b', {}, d.son ? `${canli() ? 'Canlı fiyat' : 'Son alınan fiyat'}: ${tarihYil(d.son.t.slice(0, 10))}, ${d.son.t.slice(11, 16)}` : 'Fiyat bilgisi yok'), h('span', {class: 'mut kk', role: 'status'}, d.hata ? 'Fiyat servisine ulaşılamadı. İnternet bağlantınızı kontrol edin.' : `Kaynak: ${d.son ? d.son.kaynak : '–'}. Sayfa açıkken dakikada bir sorgulanır.`), h('button', {class: 'dug', disabled: d.suruyor, onclick: () => { Fiyat.yenile(); ciz(); }}, ik(IK.yenile), d.suruyor ? 'Güncelleniyor' : 'Şimdi güncelle')),
+      h('section', {class: 'kutu'}, h('b', {}, d.son ? `${canli() ? 'Canlı fiyat' : 'Son alınan fiyat'}: ${tarihYil(d.son.t.slice(0, 10))}, ${d.son.t.slice(11, 16)}` : 'Fiyat bilgisi yok'), h('span', {class: 'mut kk', role: 'status'}, d.hata ? 'Fiyat servisine ulaşılamadı. İnternet bağlantınızı kontrol edin.' : `Canlı kaynak: ${d.son ? d.son.kaynak : '–'}. Sayfa açıkken dakikada bir güncellenir.`), h('button', {class: 'dug', disabled: d.suruyor, onclick: () => { Fiyat.yenile(); ciz(); }}, ik(IK.yenile), d.suruyor ? 'Güncelleniyor' : 'Şimdi güncelle')),
+      h('section', {class: 'bol'}, h('h2', {}, 'Fiyat türü'), h('div', {class: 'hap duz'}, [['kuyumcu', 'Kuyumcu'], ['serbest', 'Serbest piyasa']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(Fiyat.tur() === k), onclick: () => { Fiyat.turSec(k); ciz(); }}, a))),
+        h('p', {class: 'mut kk'}, Fiyat.tur() === 'kuyumcu' ? `Altın ve gümüş, Altınkaynak’ın ${gunAd(Fiyat.kuyumcu().t.slice(0, 10))} ${Fiyat.kuyumcu().t.slice(11, 16)} fiyatları canlı gram altın değişimiyle güncellenerek hesaplanır. Kuyumcudan kuyumcuya küçük farklar olabilir.` : 'Ons ve dolar üzerinden oluşan spot fiyat. Kuyumcuda geçerli alış ve satış fiyatından farklıdır.')),
       d.son && h('p', {class: 'mut kk'}, 'Yıldıza dokunduğunuz fiyatlar Birikim ekranının en üstünde gösterilir.'),
       d.son && grup('Altın'), d.son && grup('Maden'), d.son && grup('Döviz'),
       h('section', {class: 'bol'}, h('h2', {}, 'Kuyumcu fiyatları'), h('p', {class: 'mut kk'}, 'Karşılaştırma için sağlayıcıların kendi ekranları. Fiyatlar kuyumcuya göre değişebilir; işlem öncesi teyit edin.'), h('div', {class: 'cift'}, dis('https://www.haremaltin.com/', 'Harem Altın'), dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'))),
@@ -312,11 +314,11 @@ window.Birikim = (c) => {
       const p = portfoy(), g = (D.belgeler.get('gecmis') || {}).gunler || [], b = bugun(), x = g[g.length - 1], y = {t: b, d: Math.round(p.deger), m: Math.round(p.maliyet)};
       if (p.deger > 0 && (!x || x.t !== b || Math.abs(x.d - y.d) > Math.max(20, x.d * 0.001) || x.m !== y.m)) kaydet('gecmis', {tip: 'gecmis', gunler: [...g.filter((q) => q.t !== b), y].slice(-730)}, true);
     }
-    const f = JSON.stringify((Fiyat.durum().son || {}).v || null), ayni = f === cizilenF; cizilenF = f; if (G.mod !== 'birikim') return;
+    const f = JSON.stringify([(Fiyat.durum().son || {}).v || null, Fiyat.tur(), Fiyat.kuyumcu().t]), ayni = f === cizilenF; cizilenF = f; if (G.mod !== 'birikim') return;
     if (ayni && G.sekme !== 'firma' && $('#fsaat')) $('#fsaat').replaceChildren(...saatYazi()); else ciz();
   }));
   const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 55000)) Fiyat.yenile(); };
-  setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek);
+  setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
 
   return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN};
 };

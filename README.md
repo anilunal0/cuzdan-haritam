@@ -8,6 +8,7 @@ Kredi kartı ekstrelerini (İş Bankası Maximum PDF) cihazda işleyen, mobil ö
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
 - Hazır temalar, kullanıcı teması oluşturma, yılbaşı ve yağmur efektleri
 - Öğretici, tutar gizleme, tarihe göre değişen varsayılan tema (15 Aralık - 6 Ocak: Yılbaşı)
+- Kuyumcu fiyatı (Altınkaynak düzeyine oranlanır, `kuyumcu.json`) ya da serbest piyasa seçeneği
 - Favori fiyatlar: seçilen altın ve döviz fiyatları Birikim ekranının üstünde
 - Yedekleme ve geri yükleme
 
