@@ -72,6 +72,9 @@
     const k = a && kurallar.find((x) => x.kat !== 'belirsiz' && ilk(x.firma) === a);
     return k ? k.kat : null;
   }
-  const api = {bul, benzer, duz};
+  // Yalın yazılmış marka adları: ekran görüntüsünde harfi yanlış okunan işyerini bulmak için
+  const yalin = MARKALAR.flatMap((m) => m.r.map((r) => r.source.replace(/^\(\?:\^\| \)|^\^/, '').replace(/\(\?= \|\$\)$/, '')).filter((d) => /^[A-Z0-9 ]+$/.test(d)).map((d) => ({d, ad: m.ad, k: m.k})));
+  const markalar = () => yalin, markaMi = (a) => bul(a)[2] === 'marka';
+  const api = {bul, benzer, duz, markalar, markaMi};
   if (typeof module === 'object' && module.exports) module.exports = api; else kok.Sinif = api;
 })(this);

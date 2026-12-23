@@ -1,8 +1,10 @@
 # Cüzdan
 
-Kredi kartı ekstrelerini (Türkiye'de sık kullanılan bankaların PDF ekstreleri) cihazda işleyen, mobil öncelikli harcama takip uygulaması.
+Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, mobil öncelikli harcama takip uygulaması.
 
-- Ekstre yükleme, elle harcama ve kredi takibi
+- Ekran görüntüsünden harcama okuma (tutarlar iki kez okunur, şüpheliler onaya sunulur, tekrarlar ayıklanır)
+- Ekstre yükleme, tek satırla hızlı giriş, sabit ödemeler ve kredi takibi; ekran görüntüsünden gelen kayıtlar ekstreyle eşleşir
+- Riskli harcama uyarıları: banka kesintileri, abonelik ve fatura artışı, çift çekim, tanınmayan işlem
 - Anahtar sözcük ve marka tabanlı otomatik kategori tahmini
 - Dönem karşılaştırması, kategori limitleri, gelecek dönem yükümlülükleri
 - Harcama görünümleri: baloncuk, halka, kutular, takvim, akış, şehir, kavanoz; seçilebilir kısa bilgiler
@@ -19,5 +21,7 @@ Kredi kartı ekstrelerini (Türkiye'de sık kullanılan bankaların PDF ekstrele
 Tüm veriler kullanıcının cihazında saklanır. Bu depo kişisel veri içermez; yedek dosyaları ve ekstreler depoya eklenmemelidir.
 
 Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gramhane](https://api.gramhane.com). Bu servislere yalnızca fiyat isteği gönderilir, kullanıcı verisi gönderilmez.
+
+Görsel okuma: [Tesseract.js](https://github.com/naptha/tesseract.js) ve Türkçe dil verisi (Apache 2.0), `ocr/` klasöründe; yalnızca ilk kullanımda iner.
 
 PDF okuma: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0).

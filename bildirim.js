@@ -2,17 +2,18 @@
 // Hepsi cihazdaki kayıtlardan hesaplanır, dışarıya veri gönderilmez.
 window.Bildirim = (c) => {
   'use strict';
-  const {h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki} = c;
+  const {RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki} = c;
   // tür: [ad, açıklama, simge]
   const TUR = {
+    risk: ['Riskli harcamalar', 'Banka kesintisi, abonelik ve fatura artışı, çift çekim, tanınmayan işlem', 'uyari'],
     odeme: ['Ödeme günleri', 'Kart son ödeme ve kredi taksit tarihleri', 'takvim'],
     limit: ['Limit ve gelir', 'Kategori limiti ya da gelir dolmaya yaklaşınca', 'limit'],
     artis: ['Ortalama üstü harcama', 'Son üç ay ortalamasını belirgin aşan alanlar', 'gelis'],
-    kontrol: ['Gözden geçirilecekler', 'Çift çekim olasılığı, zam, faiz ve ücretler', 'uyari'],
+    kontrol: ['Kategoriler', 'Kategorisi belirsiz kalan işyerleri', 'kategori'],
     birikim: ['Birikim ve fiyat', 'Fiyat alarmı, sert günlük değişim ve hedef', 'piyasa'],
     hatirlat: ['Hatırlatmalar', 'Yeni ekstre, ay özeti ve yedekleme', 'zil'],
   };
-  const IKN = {takvim: IK.gun, limit: IK.limit || IK.gelis, gelis: 'M4 18l6-7 4 4 6-9M15 6h5v5', uyari: 'M12 4l9 16H3L12 4zM12 10v4M12 17h.01', piyasa: IK.piyasa, zil: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4'};
+  const IKN = {kategori: 'M4 5h10l6 7-6 7H4V5zM8.500 12h.01', takvim: IK.gun, limit: IK.limit || IK.gelis, gelis: 'M4 18l6-7 4 4 6-9M15 6h5v5', uyari: 'M12 4l9 16H3L12 4zM12 10v4M12 17h.01', piyasa: IK.piyasa, zil: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4'};
   const ayar = () => ({kapali: [], gun: 5, ...(ayarlar().bildirim || {})}), yaz = (o) => ayarYaz({bildirim: {...ayar(), ...o}});
   let dr = {ilk: {}, oku: [], sil: [], gor: []}; try { dr = {...dr, ...JSON.parse(yerel.al('cuzdan-bildirim') || '{}')}; } catch { /* boş başla */ }
   const sakla = () => yerel.yaz('cuzdan-bildirim', JSON.stringify(dr));
@@ -45,15 +46,13 @@ window.Bildirim = (c) => {
         if (v.maas) { const o = v.toplam / v.maas; if (o >= 0.8) ek('limit', o > 1 ? 3 : 2, `gl-${son}-${o > 1 ? 1 : 0}`, o > 1 ? 'Harcamanız gelirinizi aştı' : `Gelirinizin ${yuz(o)} kadarı harcandı`, o > 1 ? `${ayAd(son)}: ${tl(v.toplam - v.maas)} TL aşım.` : `${ayAd(son)}: geriye ${tl(v.maas - v.toplam)} TL kaldı.`, ozeteGit()); }
         // Ortalama üstü
         const k = AN.kiyas(son + '|kat');
-        if (k.n) {
+        if (k.n > 1) {
           const f = k.toplam - k.ort; if (k.ort > 0 && Math.abs(f) / k.ort >= 0.1) ek('artis', 2, `or-${son}-${f > 0 ? 1 : 0}`, f > 0 ? `Ortalamanızdan ${yuz(f / k.ort)} fazla harcadınız` : `Ortalamanızdan ${yuz(-f / k.ort)} az harcadınız`, `${AN.donemYazi(k)} ${tl(k.ort)} TL, bu dönem ${tl(k.toplam)} TL.`, ozeteGit(() => AN.tumu(son)), 'Karşılaştır');
           k.l.filter((x) => x.f >= Math.max(500, k.ort * 0.05) && (x.o < 1 || x.f / x.o >= 0.3) && !['kredi', 'belirsiz'].includes(x.kat) && !l.some((y) => y.id === `lm-${son}-${x.kat}-1`)).slice(0, 2).forEach((x) => ek('artis', 2, `ak-${son}-${x.kat}`, `${ad(x.kat)}: ${tl(x.f)} TL fazla`, AN.cumle(x), ozeteGit(() => katAc(x.kat)), 'İncele'));
         }
-        // Gözden geçirilecekler
-        const cift = grupla(v.r.filter((x) => x.tur === 'alis' && !x.el && !(x.say > 1) && x.tutar >= 100 && x.kat !== 'ulasim'), (x) => `${x.tarih}|${x.firma}|${x.tutar}|${x.bnk || ''}`).filter((g) => g.r.length === 2);
-        cift.slice(0, 3).forEach((g) => ek('kontrol', 2, `cf-${g.ad}`, `${g.r[0].firma}: aynı tutar iki kez`, `${gunAd(g.r[0].tarih)} günü ${tl(g.r[0].tutar, 2)} TL iki kez çekilmiş. Bilginiz dışındaysa bankanıza danışın.`, () => listeAc('Aynı tutarlı işlemler', g.r), 'İşlemleri gör'));
-        AN.duzenli().filter((x) => x.donem === son && x.f >= 5 && x.f / x.once >= 0.05 && !['market', 'yeme', 'yakit'].includes(x.kat)).slice(0, 3).forEach((x) => ek('kontrol', 2, `zm-${son}-${x.ad}`, `${x.ad}: ${yuz(x.f / x.once)} artış`, `Önceki ödeme ${tl(x.once, 2)} TL, son ödeme ${tl(x.t, 2)} TL.`, ozeteGit(() => firmaAc(x.ad)), 'Geçmişi gör'));
-        const uc = v.r.filter((x) => x.tur === 'ucret' && x.tutar > 0); if (uc.length) ek('kontrol', 2, `uc-${son}`, 'Faiz ve ücret ödediniz', `${ayAd(son)} döneminde ${tl(top_(uc), 2)} TL faiz, vergi ya da kart ücreti yansıdı.`, () => listeAc('Faiz ve ücretler', uc), 'İşlemleri gör');
+        // Riskli harcamalar
+        const rs = RS.acik(son); rs.slice(0, 4).forEach((x) => ek('risk', x.onem, 'rs-' + x.id, x.baslik, x.metin, () => RS.ac(son), 'Kontrol et'));
+        if (rs.length > 4) ek('risk', 2, `rs-${son}-${rs.length}`, `${rs.length - 4} harcama daha kontrol bekliyor`, `Toplam ${tl(top_(rs.slice(4)), 2)} TL.`, () => RS.ac(son), 'Kontrol et');
         const bl = grupla(v.r.filter((x) => x.kat === 'belirsiz'), (x) => x.firma); if (bl.length) ek('kontrol', 1, `bl-${son}-${bl.length}`, `${bl.length} işyerinin kategorisi belirsiz`, 'Seçim yaptığınızda dağılım ve karşılaştırmalar daha doğru olur.', () => tanit(bl), 'Kategori seç');
         const bt = v.r.filter((x) => x.say > 1 && x.no === x.say && x.tutar > 0); if (bt.length) ek('odeme', 1, `tb-${son}`, `${bt.length} taksit bu dönem bitti`, `Gelecek dönem kart yükünüz ${tl(top_(bt))} TL azalıyor.`, () => listeAc('Son taksiti ödenenler', bt, (x) => `${x.no}/${x.say} taksit`), 'Listeyi gör');
         if (v.e && kalanGun(v.bitis) >= -25) ek('hatirlat', 1, `oz-${son}`, `${AYLAR[+son.slice(5) - 1]} özetiniz hazır`, on ? `Toplam ${tl(v.toplam)} TL. Önceki döneme göre ${tl(Math.abs(v.toplam - on.toplam))} TL ${v.toplam >= on.toplam ? 'fazla' : 'az'}.` : `Toplam ${tl(v.toplam)} TL.`, () => AN.hikaye(son), 'Özeti aç');
@@ -97,7 +96,7 @@ window.Bildirim = (c) => {
   function duyur() {
     if (document.querySelector('dialog[open]') || $('#acilis')) { clearTimeout(bekSure); bekSure = setTimeout(() => { if (yeniler().some((x) => x.onem > 1 && !dr.gor.includes(x.id))) duyur(); }, 1500); return; }
     const l = yeniler().filter((x) => x.onem > 1 && !dr.gor.includes(x.id)); if (!l.length) return; dr.gor.push(...l.map((x) => x.id)); sakla();
-    if (document.hidden) { cihaza(l); return; } goster_(l);
+    cihaza(l.filter(telefona)); if (!document.hidden) goster_(l);
   }
   function goster_(l) {
     const x = l[0], e = $('#duy'), kap_ = duyKapa; let y0 = null;
@@ -105,24 +104,26 @@ window.Bildirim = (c) => {
     e.onpointerdown = (o) => { y0 = o.clientY; }; e.onpointermove = (o) => { if (y0 != null && o.clientY - y0 < -18) kap_(); }; e.onpointerup = e.onpointercancel = () => { y0 = null; };
     void e.offsetWidth; e.classList.add('ac'); clearTimeout(duySure); duySure = setTimeout(kap_, 6000);
   }
-  // Uygulama arka planda açıkken (bilgisayar, Android) işletim sistemi bildirimi gösterilir.
+  // Seçilen önemdeki bildirimler telefonun bildirim paneline de düşer. Uygulama tamamen kapalıyken gönderim için sunucu gerekir.
+  const telefona = (x) => ayar().telefon === 'hepsi' || x.onem === 3;
   async function cihaza(l) {
     if (!dr.cihaz || !('Notification' in window) || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
-    try { const r = await navigator.serviceWorker.ready; for (const x of l.slice(0, 3)) await r.showNotification(x.baslik, {body: x.metin, tag: x.id, icon: 'ikon-192.png', lang: 'tr'}); } catch { /* izin geri alınmış olabilir */ }
+    try { const r = await navigator.serviceWorker.ready; for (const x of l.slice(0, 5)) await r.showNotification(x.baslik, {body: x.metin, tag: x.id, icon: 'ikon-192.png', lang: 'tr'}); return l.length > 0; } catch { return false; /* izin geri alınmış olabilir */ }
   }
-  const simge = (x) => h('i', {class: 'bsm', st: {'--k': renk(['yeme', 'alisveris', 'yakit', 'market', 'fatura', 'kuyum'][Object.keys(TUR).indexOf(x.tur)])}, 'aria-hidden': 'true'}, ik(IKN[TUR[x.tur][2]]));
+  const simge = (x) => h('i', {class: 'bsm', st: {'--k': renk(['saglik', 'yeme', 'alisveris', 'yakit', 'ulasim', 'fatura', 'kuyum'][Object.keys(TUR).indexOf(x.tur)])}, 'aria-hidden': 'true'}, ik(IKN[TUR[x.tur][2]]));
   function calis(x) { if (!dr.oku.includes(x.id)) dr.oku.push(x.id); sakla(); rozet(); if (!x.git) return; const ac = $('#dlg').open; if (ac) kapat(); setTimeout(x.git, ac ? 260 : 0); }
   const nezaman = (x) => { const k = -kalanGun(dr.ilk[x.id] || bugun()); return k <= 0 ? 'bugün' : k === 1 ? 'dün' : k < 30 ? `${k} gün önce` : gunAd(dr.ilk[x.id]); };
 
   // ---------- Bildirim merkezi ----------
-  let yeniK = null; // pencere açıkken "yeni" ayrımı korunur
+  let digerAc = false, yeniK = null; // pencere açıkken "yeni" ayrımı korunur
   function merkez(sakin) {
     if (!sakin) { hesapla0(); yeniK = new Set(yeniler().map((x) => x.id)); } duyKapa(); const l = gorunen(), eskiK = sakin && $('#dlg .dg') ? $('#dlg .dg').scrollTop : 0;
     const kart = (x) => h('div', {class: 'bdk' + (yeniK.has(x.id) ? ' yeni' : '') + (x.onem === 3 ? ' acl' : '')}, simge(x), h('div', {}, h('b', {}, x.baslik), h('p', {}, x.metin), h('div', {class: 'bda'}, h('span', {class: 'mut'}, `${TUR[x.tur][0]}, ${nezaman(x)}`), x.git && h('button', {type: 'button', onclick: () => calis(x)}, x.dugme || 'Aç'))), h('button', {type: 'button', class: 'yu', 'aria-label': `Bildirimi kaldır: ${x.baslik}`, onclick: () => { dr.sil.push(x.id); sakla(); rozet(); merkez(true); tost('Bildirim kaldırıldı.', () => { dr.sil = dr.sil.filter((y) => y !== x.id); sakla(); rozet(); if ($('#dlg').open) merkez(true); }); }}, ik(IK.kapa)));
-    const y = l.filter((x) => yeniK.has(x.id)), e = l.filter((x) => !yeniK.has(x.id)), blk = (b, z) => z.length > 0 && h('section', {class: 'bol'}, h('h3', {}, b), h('div', {class: 'bdl'}, z.map(kart)));
-    pencere([h('h2', {}, 'Bildirimler'), h('span', {}, l.length ? y.length ? `${y.length} yeni, toplam ${l.length}` : `${l.length} bildirim` : 'Yeni bildirim yok')], [
+    const n_ = l.filter((x) => yeniK.has(x.id)).length, y = l.filter((x) => x.onem === 3), e = l.filter((x) => x.onem !== 3), blk = (b, z) => z.length > 0 && h('section', {class: 'bol'}, h('h3', {}, b), h('div', {class: 'bdl'}, z.map(kart)));
+    pencere([h('h2', {}, 'Bildirimler'), h('span', {}, l.length ? n_ ? `${n_} yeni, toplam ${l.length}` : `${l.length} bildirim` : 'Yeni bildirim yok')], [
       !l.length && h('div', {class: 'bos_'}, ik(IKN.zil), h('b', {}, 'Şu an ilgilenmeniz gereken bir şey yok'), h('p', {class: 'mut'}, 'Ödeme günü yaklaştığında, limit dolduğunda ya da harcamanız ortalamanızı aştığında burada görürsünüz.')),
-      blk('Yeni', y), blk(y.length ? 'Daha önce' : 'Bildirimler', e),
+      blk('Önemli', y), y.length && e.length > 2 ? h('details', {class: 'dty bdt', open: digerAc, ontoggle: (o) => { digerAc = o.target.open; }}, h('summary', {}, `Diğer ${e.length} bildirim`), h('div', {class: 'bdl'}, e.map(kart))) : blk(y.length ? 'Diğer' : 'Bildirimler', e),
+      !dr.cihaz && 'Notification' in window && Notification.permission !== 'denied' && h('div', {class: 'kutu'}, h('b', {}, 'Önemli olanlar telefonunuzda da görünsün'), h('p', {class: 'mut kk'}, 'Banka kesintisi ya da ödeme günü gibi uyarılar bildirim panelinize düşer.'), h('button', {class: 'dug', type: 'button', onclick: () => cihazIzni(true, () => merkez(true))}, 'Telefon bildirimini aç')),
       h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: takvimAc}, ik(IK.gun), 'Takvim'), h('button', {class: 'dug sa', onclick: () => ayarlari(merkez)}, ik(IK.ayar), 'Ayarlar')), l.length > 1 && h('button', {class: 'dug teh', onclick: () => { const once = [...dr.sil]; dr.sil.push(...l.map((x) => x.id)); sakla(); rozet(); merkez(true); tost('Bildirimler temizlendi.', () => { dr.sil = once; sakla(); rozet(); if ($('#dlg').open) merkez(true); }); }}, 'Tümünü temizle')]);
     $('#dlg .dg').scrollTop = eskiK; dr.oku = [...new Set([...dr.oku, ...l.map((x) => x.id)])]; dr.gor = [...new Set([...dr.gor, ...l.map((x) => x.id)])]; sakla(); rozet();
   }
@@ -132,20 +133,23 @@ window.Bildirim = (c) => {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), evde = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   function ayarlari(geri = ayarAc) {
     const a = ayar(), eski = $('#dlg .bay') ? $('#dlg .dg').scrollTop : 0, yeni = () => { ayarlari(geri); tazele(); };
+    const tel = !!dr.cihaz && 'Notification' in window && Notification.permission === 'granted', sw_ = anahtarA('zil', 'Telefonda göster', 'Bildirim paneline düşer, simgede sayı görünür', tel, (x) => cihazIzni(x, yeni)); sw_.id = 'telB';
     pencere([h('h2', {}, 'Bildirim ayarları')], h('div', {class: 'gkw bay'},
+      grup('Telefon bildirimi', sw_, tel && h('div', {class: 'tls'}, h('div', {class: 'hap duz iki gnk'}, [['onemli', 'Yalnızca önemli'], ['hepsi', 'Tümü']].map(([k, b]) => h('button', {type: 'button', 'aria-pressed': String((a.telefon || 'onemli') === k), onclick: () => { yaz({telefon: k}); yeni(); }}, b))), h('p', {class: 'mut kk'}, 'Önemli olanlar: ödeme günü, banka kesintisi, çift çekim, tanınmayan yüksek tutar, büyük artış, aşılan limit ve fiyat alarmı.'), h('button', {type: 'button', class: 'dug sa', onclick: deneme}, 'Deneme bildirimi gönder'))),
       grup('Ne zaman haber verilsin?', ...Object.entries(TUR).map(([k, [b, m, i]]) => { const e = anahtarA('zil', b, m, !a.kapali.includes(k), (x) => { yaz({kapali: x ? ayar().kapali.filter((y) => y !== k) : [...ayar().kapali, k]}); tazele(); }); e.querySelector('.ai').replaceChildren(ik(IKN[i])); return e; })),
       h('section', {class: 'grp'}, h('h3', {}, 'Ödeme gününden kaç gün önce?'), h('div', {class: 'hap duz bes gnk'}, [1, 3, 5, 7, 10].map((n) => h('button', {type: 'button', 'aria-pressed': String(a.gun === n), onclick: () => { yaz({gun: n}); yeni(); }}, `${n} gün`)))),
       h('section', {class: 'grp'}, h('h3', {}, 'Fiyat alarmları'), h('div', {}, alarmlar().map((x) => h('div', {class: 'lims alr'}, h('span', {class: 'fis vs', st: {'--k': B.V[x.v][3]}}, h('b', {}, B.V[x.v][2])), h('span', {}, B.V[x.v][0], h('small', {}, `Alış ${fyt(x.f)} TL ${x.yon === 'ust' ? 've üstü' : 've altı'}`)), h('button', {type: 'button', class: 'yu', 'aria-label': `${B.V[x.v][0]} alarmını sil`, onclick: () => { ayarYaz({alarm: alarmlar().filter((y) => y.id !== x.id)}); yeni(); tost('Alarm silindi.', () => { ayarYaz({alarm: [...alarmlar(), x]}); if ($('#dlg .bay')) yeni(); }); }}, ik(IK.cop)))), satirA('piyasa', 'Fiyat alarmı ekle', '', () => alarmAc(geri)))),
-      grup('Uygulama kapalıyken', satirA('gun', 'Takvim hatırlatıcısı oluştur', '', () => takvimAc(() => ayarlari(geri))), anahtarA('zil', 'Simge rozeti ve cihaz bildirimi', 'Yeni bildirim sayısı uygulama simgesinde görünür', !!dr.cihaz && 'Notification' in window && Notification.permission === 'granted', cihazIzni)),
-      h('p', {class: 'mut kk'}, 'Bildirimler uygulamayı açtığınızda güncellenir. Verileriniz hiçbir sunucuya gönderilmediği için uygulama kapalıyken telefonunuza kendiliğinden bildirim gelmez. Ödeme günlerini kaçırmamak için takvim hatırlatıcısını kullanın; onu telefonunuzun takvimi çalar.')), null, geri === merkez ? () => merkez() : geri);
+      grup('Uygulama kapalıyken', satirA('gun', 'Takvim hatırlatıcısı oluştur', '', () => takvimAc(() => ayarlari(geri)))),
+      h('p', {class: 'mut kk'}, 'Bildirimler uygulamayı açtığınızda ve yeni harcama eklediğinizde hesaplanır. Verileriniz hiçbir sunucuya gönderilmediği için uygulama kapalıyken kendiliğinden bildirim gelmez. Ödeme günleri için takvim hatırlatıcısını kullanın; onu telefonunuzun takvimi çalar.')), null, geri === merkez ? () => merkez() : geri);
     $('#dlg .dg').scrollTop = eski;
   }
-  async function cihazIzni(ac) {
-    const don = (m) => { dr.cihaz = false; sakla(); try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch { /* yok */ } const b = [...document.querySelectorAll('#dlg [role=switch]')].pop(); if (b) b.setAttribute('aria-checked', 'false'); if (m) tost(m); };
-    if (!ac) { don(); return; }
+  async function deneme() { tost(await cihaza([{baslik: 'Cüzdan', metin: 'Deneme bildirimi. Önemli uyarılar burada görünecek.', id: 'deneme-' + Date.now()}]) ? 'Gönderildi. Bildirim panelinize bakın.' : 'Gönderilemedi. Cihaz ayarlarından bildirim iznini denetleyin.'); }
+  async function cihazIzni(ac, sonra = () => {}) {
+    const don = (m) => { dr.cihaz = false; sakla(); try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch { /* yok */ } const b = $('#telB'); if (b) b.setAttribute('aria-checked', 'false'); if (m) tost(m); };
+    if (!ac) { don(); sonra(); return; }
     if (!('Notification' in window)) { don(ios && !evde() ? 'Önce uygulamayı ana ekrana ekleyin.' : 'Bu tarayıcı bildirimleri desteklemiyor.'); return; }
     const s = await Notification.requestPermission().catch(() => 'denied'); if (s !== 'granted') { don('Bildirim izni verilmedi. Cihaz ayarlarından açabilirsiniz.'); return; }
-    dr.cihaz = true; sakla(); sonAn = ''; rozet(); tost('Simge rozeti açıldı.');
+    dr.cihaz = true; sakla(); sonAn = ''; rozet(); sonra(); tost('Önemli bildirimler telefonunuzda da görünecek.');
   }
   function alarmAc(geri) {
     if (!Fiyat.al('gram')) { fiyatIste(true); addEventListener('fiyat', () => { if ($('#dlg .fbk')) alarmAc(geri); }, {once: true}); }
