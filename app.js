@@ -610,7 +610,7 @@ function pencere(ust, govde, k, geri) {
   x.addEventListener('pointerup', (e) => { e.preventDefault(); kapat(); });
   const bas = h('div', {class: 'db' + (k ? ' renk' : '') + (geri ? ' ger' : ''), st: k ? {'--k': renk(k)} : {}}, h('i', {class: 'tut_', 'aria-hidden': 'true'}), geri && h('button', {class: 'yu gr', type: 'button', 'aria-label': 'Geri', onclick: geri}, ik(IK.sol)), x, ust);
   surukle(bas); dlg.replaceChildren(bas, h('div', {class: 'dg'}, govde));
-  if (!dlg.open) { kilit(true); dlg.showModal(); } else kilit(); requestAnimationFrame(klavye);
+  if (!dlg.open) { kilit(true); dlg.showModal(); dlg.focus({preventScroll: true}); } else kilit(); requestAnimationFrame(klavye);
 }
 function kapat() {
   if (!dlg.open || dlg.classList.contains('kap')) return;
@@ -832,7 +832,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '7.2';
+const SURUM = '7.3';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -950,7 +950,7 @@ const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR
   ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 AN = window.Analiz({h, ik, IK, $, G, AZ, tl, kisa, yuz, ad, renk, sim, fis, gunAd, gunK, ayAd, AYLAR, GUNLER, ekleGun, ekleAy, bugun, top_, grupla, kez, donemler, ayVeri, bellekli, satir, pencere, kapat, firmaAc, katAc, ekleAc, kilit, B, Tema});
 HK = window.Hikaye({h, ik, IK, $, AZ, tl, ham, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, ekleGun, bugun, top_, grupla, kez, ayVeri, donemler, kilit, yerel, ciz: () => ciz(), AN, RS: {acik: (d) => RS.acik(d)}, B, Tema, sutunlar: AN.sutunlar}); AN.hikaye = HK.ac;
-GN = window.Gundem({h, ik, IK, D, tl, yuz, gunAd, bugun, yerel, pencere, B, Fiyat, ciz: () => { if (G.mod === 'birikim') sakin(() => ciz()); }, Tema});
+GN = window.Gundem({h, s, ik, IK, D, tl, yuz, gunAd, bugun, yerel, pencere, B, Fiyat, ciz: () => { if (G.mod === 'birikim') sakin(() => ciz()); }, Tema});
 RS = window.Risk({h, ik, IK, G, D, tl, yuz, ham, ad, fis, renk, gunAd, ayAd, top_, grupla, bugun, donemler, ayVeri, bellekli, ayarlar, ayarYaz: (o) => ayarYaz(o), pencere, kapat, tost, firmaAc, listeAc, Sinif, Goruntu});
 YK = window.Yukle({h, ik, IK, $, D, G, KAT, ad, sim, renk, fis, tl, ham, gunAd, ayAd, ekleAy, bugun, yerel, bankaSimge, Ekstre, BKOD, ayarlar, kaydet, kategoriYaz, pencere, kapat, ciz: (x) => ciz(x), tost, sor, para, hataP, goster, ayarAc: () => ayarAc(), ekleAc, yukleForm, kartDonem, kural, tahmin, kartSatirlari, hamEl, sabitler, topluSil,
   sonDonem: (id) => eller().filter((x) => id.includes(x.belge)).map((x) => x.donem).sort().pop()});
@@ -960,16 +960,28 @@ function modSec(m) {
   if (scrollY > 0) scrollTo(0, 0); ciz(true); if (m === 'birikim') setTimeout(() => B.gerek(), 60);
 }
 
-// Yatay kaydırma bölüm değiştirir. Baloncuk, grafik, yatay kayan liste ve giriş alanlarında çalışmaz; oralarda parmak hareketinin kendi işlevi var.
+// Yatay kaydırma, hangi sekmede olunursa olsun ve iki yöne de Harcama ile Birikim arasında geçirir.
+// Yalnız parmağın kendi işi olan yerlerde çalışmaz: sürüklenen baloncuk, grafik üzerinde gezme, giriş alanı ve sonuna gelmemiş yatay liste.
 {
-  const KAPALI = '#sahne,#favori,#nav,#duy,#tost,.gor,.kar,.sut,.tkv,.tak,.kst,#cizgi,input,select,textarea,dialog'; let b = null;
-  const kayar = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) if (x.scrollWidth > x.clientWidth + 6 && /auto|scroll/.test(getComputedStyle(x).overflowX)) return true; return false; };
+  const KAPALI = '.b,#cizgi,.gez_,#duy,#tost,input,select,textarea,dialog'; let b = null;
+  const kayar = (e) => { const l = []; for (let x = e; x && x !== document.body; x = x.parentElement) if (x.scrollWidth > x.clientWidth + 6 && /auto|scroll/.test(getComputedStyle(x).overflowX)) l.push(x); return l; };
+  const sonda = (l, dx) => l.every((x) => dx < 0 ? x.scrollLeft >= x.scrollWidth - x.clientWidth - 2 : x.scrollLeft <= 2);
   const bitir = () => { b = null; const p = $('#ic'); if (p.style.transform) { p.style.transition = 'transform .18s'; p.style.transform = ''; setTimeout(() => { p.style.transition = ''; }, 200); } };
-  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; b = e.touches.length === 1 && kilitY == null && !$('#acilis') && D.hazir && t.clientX > 22 && t.clientX < eW - 22 && !e.target.closest(KAPALI) && !kayar(e.target) ? {x: t.clientX, y: t.clientY, z: performance.now(), y_: null} : null; }, {passive: true});
-  document.addEventListener('touchmove', (e) => { if (!b) return; if (e.touches.length > 1) { bitir(); return; } const t = e.touches[0], dx = t.clientX - b.x, dy = t.clientY - b.y; if (!b.y_ && Math.hypot(dx, dy) > 10) b.y_ = Math.abs(dx) > Math.abs(dy) * 1.6 ? 'yatay' : 'dikey'; if (b.y_ === 'dikey') { b = null; return; } if (b.y_ && !AZ) { const git = (dx < 0) === (G.mod === 'harcama'); $('#ic').style.transform = `translateX(${dx * (git ? 0.4 : 0.08)}px)`; } b.dx = dx; }, {passive: true});
-  document.addEventListener('touchend', () => { if (!b) return; const {dx = 0, y_, z} = b, hiz = Math.abs(dx) / Math.max(1, performance.now() - z), y = dx < 0 ? 'birikim' : 'harcama'; const git = y_ === 'yatay' && (Math.abs(dx) > 80 || Math.abs(dx) > 40 && hiz > 0.45) && G.mod !== y; bitir(); if (!git) return; $('#ic').style.transition = $('#ic').style.transform = ''; modSec(y); const p = $('#ic'); p.classList.remove('gir', 'ksol', 'ksag'); void p.offsetWidth; p.classList.add(dx < 0 ? 'ksol' : 'ksag'); setTimeout(() => p.classList.remove('ksol', 'ksag'), 320); }, {passive: true});
-  document.addEventListener('touchcancel', () => { if (b) bitir(); }, {passive: true});
+  const bas = (e) => { const t = e.touches[0], k = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 0 : 20; b = e.touches.length === 1 && kilitY == null && !$('#acilis') && t.clientX >= k && t.clientX <= eW - k && !e.target.closest(KAPALI) ? {x: t.clientX, y: t.clientY, z: performance.now(), yon: null, dx: 0, kay: kayar(e.target)} : null; };
+  const git_ = (e) => {
+    if (!b) return; if (e.touches.length > 1) { bitir(); return; } const t = e.touches[0], dx = t.clientX - b.x, dy = t.clientY - b.y;
+    if (!b.yon && Math.hypot(dx, dy) > 9) { if (Math.abs(dx) > Math.abs(dy) * 1.15 && sonda(b.kay, dx)) b.yon = 'yatay'; else { b = null; return; } }
+    if (b.yon) { b.dx = dx; if (!AZ) $('#ic').style.transform = `translateX(${dx * 0.4}px)`; }
+  };
+  const birak = () => {
+    if (!b) return; const {dx, yon, z} = b, hiz = Math.abs(dx) / Math.max(1, performance.now() - z); bitir(); if (!yon || !(Math.abs(dx) > 56 || Math.abs(dx) > 28 && hiz > 0.35)) return;
+    const p = $('#ic'); p.style.transition = p.style.transform = ''; modSec(G.mod === 'harcama' ? 'birikim' : 'harcama'); p.classList.remove('gir', 'ksol', 'ksag'); void p.offsetWidth; p.classList.add(dx < 0 ? 'ksol' : 'ksag'); setTimeout(() => p.classList.remove('ksol', 'ksag'), 320);
+  };
+  document.addEventListener('touchstart', bas, {passive: true}); document.addEventListener('touchmove', git_, {passive: true}); document.addEventListener('touchend', birak, {passive: true}); document.addEventListener('touchcancel', () => { if (b) bitir(); }, {passive: true});
 }
+// Uygulama ekranı sayfa gibi büyüyüp küçülmesin: iki parmakla ve çift dokunuşla yakınlaştırma kapalı (Safari için olaylar da durdurulur).
+for (const o of ['gesturestart', 'gesturechange']) document.addEventListener(o, (e) => { if (!e.target.closest || !e.target.closest('.syf')) e.preventDefault(); }, {passive: false});
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable && !e.target.closest('.syf')) e.preventDefault(); }, {passive: false});
 // ---------- Çizim ----------
 function sekme(k) {
   // Ölçüler çizimden önce okunur, kaydırma beklemeden yapılır: içerik dokunur dokunmaz görünür.

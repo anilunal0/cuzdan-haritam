@@ -1,15 +1,25 @@
 {
- "t": "2026-12-23 11:30",
+ "t": "2026-12-23 11:45",
+ "kur": {
+  "simdi": 51.46,
+  "on2": 61.89
+ },
  "grup": {
   "altin": {
    "ad": "Altın",
-   "ozet": "Fed'in faiz artışları ve güçlü dolar ons altını baskılıyor. Merkez bankası alımları ve TL'nin değer kaybı gram altını destekliyor.",
+   "birim": "Gram altın",
+   "ozet": "ABD faizi yükseldikçe altına ilgi azalıyor. Devletlerin alımı ve TL'nin değer kaybı ise gram altını destekliyor.",
    "etken": [
     {
      "y": -1,
      "g": 3,
-     "b": "Fed faizi %4,00-4,25'e çıkardı, 2027 için yeni artışlar öngörüyor",
-     "a": "Faiz yükselince getirisi olmayan altının cazibesi azalır.",
+     "b": "ABD'de faiz yükseldi",
+     "z": [
+      "ABD faizi arttı",
+      "Para faize yöneliyor",
+      "Altına ilgi azalıyor"
+     ],
+     "a": "ABD Merkez Bankası faizi %4,00-4,25'e çıkardı ve 2027'de yeni artışlar bekliyor. Altın faiz getirmediği için böyle dönemlerde daha az tercih edilir.",
      "t": "2026-12-09",
      "k": {
       "ad": "Forbes",
@@ -19,8 +29,13 @@
     {
      "y": -1,
      "g": 2,
-     "b": "Dolar endeksi 106,2'ye yükseldi",
-     "a": "Ons altın dolarla fiyatlanır, dolar güçlenince genellikle geriler.",
+     "b": "Dolar dünyada güçlendi",
+     "z": [
+      "Dolar değerleniyor",
+      "Altın diğer ülkelere pahalı geliyor",
+      "Alıcı azalıyor"
+     ],
+     "a": "Doların diğer büyük paralara karşı değerini ölçen endeks 106,2'ye çıktı.",
      "t": "2026-12-22",
      "k": {
       "ad": "Posta",
@@ -30,8 +45,13 @@
     {
      "y": -1,
      "g": 1,
-     "b": "Altın fonlarından kasımda 1,6 milyar dolar çıktı",
-     "a": "Dört aylık giriş dönemi sona erdi.",
+     "b": "Yatırımcılar altın sattı",
+     "z": [
+      "Fonlardan para çıktı",
+      "Satıcı arttı",
+      "Fiyat baskılanıyor"
+     ],
+     "a": "Altın fonlarından kasımda 1,6 milyar dolar çıktı, dört aylık giriş dönemi bitti.",
      "t": "2026-11-30",
      "k": {
       "ad": "Dünya Altın Konseyi",
@@ -41,8 +61,13 @@
     {
      "y": 1,
      "g": 2,
-     "b": "Merkez bankaları üçüncü çeyrekte 321 ton altın aldı",
-     "a": "Resmî alımlar talebi ayakta tutuyor.",
+     "b": "Devletler altın alıyor",
+     "z": [
+      "Merkez bankaları alıyor",
+      "Alıcı arttı",
+      "Fiyat destekleniyor"
+     ],
+     "a": "Merkez bankaları temmuz-eylül döneminde 321 ton altın aldı.",
      "t": "2026-11-03",
      "k": {
       "ad": "Dünya Altın Konseyi",
@@ -52,8 +77,13 @@
     {
      "y": 1,
      "g": 2,
-     "b": "Ankete göre dolar 12 ay sonra 61,89 TL",
-     "a": "Kur yükseldikçe gram altının TL fiyatı da artar.",
+     "b": "Doların TL karşısında artması bekleniyor",
+     "z": [
+      "Dolar/TL yükseliyor",
+      "Altın dolarla fiyatlanıyor",
+      "Gram altın TL'de artıyor"
+     ],
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor.",
      "t": "2026-12-11",
      "k": {
       "ad": "TCMB anketi, Forbes Türkiye",
@@ -63,8 +93,13 @@
     {
      "y": 0,
      "g": 1,
-     "b": "İran savaşı iki yönde etkiliyor",
-     "a": "Güvenli liman talebini artırırken petrol ve enflasyon üzerinden faiz artışı beklentisini de güçlendiriyor.",
+     "b": "İran savaşı iki yöne de itiyor",
+     "z": [
+      "Savaş ve belirsizlik",
+      "Güvenli diye altın alınıyor",
+      "Petrol pahalanıp faizi de yükseltiyor"
+     ],
+     "a": "Belirsizlik altına ilgiyi artırıyor, ama pahalanan petrol enflasyonu ve faiz beklentisini de yükseltiyor.",
      "t": "2026-11-17",
      "k": {
       "ad": "Euronews",
@@ -103,13 +138,19 @@
   },
   "gumus": {
    "ad": "Gümüş",
-   "ozet": "Altını baskılayan etkenler gümüşte daha sert hissediliyor. Bankalar tahminlerini düşürdü, ama hâlâ bugünün üstünde.",
+   "birim": "Gram gümüş",
+   "ozet": "Altını aşağı çeken nedenler gümüşü daha sert etkiliyor. Gümüş, altına göre çok daha oynak.",
    "etken": [
     {
      "y": -1,
      "g": 3,
-     "b": "Fed faizi %4,00-4,25'e çıkardı, 2027 için yeni artışlar öngörüyor",
-     "a": "Yüksek faiz ve güçlü dolar değerli metalleri baskılar.",
+     "b": "ABD'de faiz yükseldi",
+     "z": [
+      "ABD faizi arttı",
+      "Para faize yöneliyor",
+      "Gümüşe ilgi azalıyor"
+     ],
+     "a": "ABD Merkez Bankası faizi %4,00-4,25'e çıkardı ve 2027'de yeni artışlar bekliyor.",
      "t": "2026-12-09",
      "k": {
       "ad": "Forbes",
@@ -119,8 +160,13 @@
     {
      "y": -1,
      "g": 2,
-     "b": "Dört büyük banka 2027 gümüş tahminini düşürdü",
-     "a": "Arz fazlası ve güneş enerjisi sektöründe azalan talep gerekçe gösterildi.",
+     "b": "Bankalar gümüş tahminini düşürdü",
+     "z": [
+      "Güneş paneli talebi azaldı",
+      "Piyasada gümüş bollaştı",
+      "Beklenti düştü"
+     ],
+     "a": "Commerzbank, ING, JPMorgan ve Bank of America 2027 tahminlerini aralıkta indirdi. Yeni tahminler yine de bugünkü fiyatın üstünde.",
      "t": "2026-12-22",
      "k": {
       "ad": "aktiencheck",
@@ -130,8 +176,13 @@
     {
      "y": 1,
      "g": 2,
-     "b": "Ankete göre dolar 12 ay sonra 61,89 TL",
-     "a": "Kur yükseldikçe gram gümüşün TL fiyatı da artar.",
+     "b": "Doların TL karşısında artması bekleniyor",
+     "z": [
+      "Dolar/TL yükseliyor",
+      "Gümüş dolarla fiyatlanıyor",
+      "Gram gümüş TL'de artıyor"
+     ],
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor.",
      "t": "2026-12-11",
      "k": {
       "ad": "TCMB anketi, Forbes Türkiye",
@@ -163,13 +214,19 @@
   },
   "usd": {
    "ad": "ABD doları",
-   "ozet": "Ankete katılanlar kurun yıl boyunca yükselmesini bekliyor. Yüksek TL faizi artışın hızını sınırlıyor.",
+   "birim": "Dolar",
+   "ozet": "Uzmanlar doların yıl boyunca yavaş yavaş artmasını bekliyor. Yüksek TL faizi artışı frenliyor.",
    "etken": [
     {
      "y": 1,
      "g": 3,
-     "b": "Ankette 12 ay sonrası dolar beklentisi 61,89 TL'ye çıktı",
-     "a": "67 katılımcının beklentisi önceki ay 60,77 TL idi.",
+     "b": "Uzmanlar artış bekliyor",
+     "z": [
+      "Enflasyon sürüyor",
+      "TL alım gücü kaybediyor",
+      "Dolar TL'de artıyor"
+     ],
+     "a": "Merkez Bankası anketinde 12 ay sonrası dolar beklentisi 61,89 TL. Önceki ay 60,77 TL idi.",
      "t": "2026-12-11",
      "k": {
       "ad": "TCMB anketi, Forbes Türkiye",
@@ -179,8 +236,13 @@
     {
      "y": 1,
      "g": 1,
-     "b": "Fed faizi %4,00-4,25'e çıkardı",
-     "a": "ABD faizinin yükselmesi doları dünya genelinde güçlendirir.",
+     "b": "ABD'de faiz yükseldi",
+     "z": [
+      "ABD faizi arttı",
+      "Dolar daha çok kazandırıyor",
+      "Dolara ilgi artıyor"
+     ],
+     "a": "ABD Merkez Bankası faizi %4,00-4,25'e çıkardı.",
      "t": "2026-12-09",
      "k": {
       "ad": "Forbes",
@@ -190,8 +252,13 @@
     {
      "y": -1,
      "g": 2,
-     "b": "TCMB politika faizini %36'da tuttu",
-     "a": "Yüksek TL faizi döviz talebini azaltır, kur artışını yavaşlatır.",
+     "b": "Türkiye'de faiz yüksek",
+     "z": [
+      "TL faizi %36",
+      "Parası olan TL'de kalıyor",
+      "Dolar yavaş artıyor"
+     ],
+     "a": "TCMB 10 Aralık'ta politika faizini %36'da tuttu.",
      "t": "2026-12-10",
      "k": {
       "ad": "Forbes Türkiye",
@@ -215,13 +282,19 @@
   },
   "eur": {
    "ad": "Euro",
-   "ozet": "Euro dolar karşısında zayıf, TL karşısında ise kur beklentisi destekliyor.",
+   "birim": "Euro",
+   "ozet": "Euro dolara karşı zayıf, ama TL değer kaybettikçe TL fiyatı artıyor.",
    "etken": [
     {
      "y": 1,
      "g": 2,
-     "b": "Ankete göre TL'nin değer kaybı sürecek",
-     "a": "12 ay sonrası dolar beklentisi 61,89 TL; bu, euronun TL fiyatını da yukarı iter.",
+     "b": "TL'nin değer kaybetmesi bekleniyor",
+     "z": [
+      "Enflasyon sürüyor",
+      "TL alım gücü kaybediyor",
+      "Euro TL'de artıyor"
+     ],
+     "a": "Merkez Bankası anketinde 12 ay sonrası dolar beklentisi 61,89 TL. TL zayıfladıkça euro da TL'de artar.",
      "t": "2026-12-11",
      "k": {
       "ad": "TCMB anketi, Forbes Türkiye",
@@ -231,8 +304,13 @@
     {
      "y": 1,
      "g": 1,
-     "b": "Avrupa Merkez Bankası faizi %2,75'e çıkardı",
-     "a": "Faiz artışı euroyu destekler.",
+     "b": "Avrupa'da faiz yükseldi",
+     "z": [
+      "Euro faizi arttı",
+      "Euro daha çok kazandırıyor",
+      "Euro destekleniyor"
+     ],
+     "a": "Avrupa Merkez Bankası faizi %2,75'e çıkardı.",
      "t": "2026-12-17",
      "k": {
       "ad": "Exchange Rates UK",
@@ -242,8 +320,13 @@
     {
      "y": -1,
      "g": 2,
-     "b": "ING ocakta euro/dolarda 1,05-1,07 aralığını olası görüyor",
-     "a": "ABD faizinin daha yüksek olması euroyu dolar karşısında zayıflatıyor.",
+     "b": "Dolar eurodan daha güçlü",
+     "z": [
+      "ABD faizi daha yüksek",
+      "Para dolara gidiyor",
+      "Euro zayıf kalıyor"
+     ],
+     "a": "ING, ocakta euronun 1,05-1,07 dolara inebileceğini söylüyor.",
      "t": "2026-12-19",
      "k": {
       "ad": "Exchange Rates UK",

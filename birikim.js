@@ -192,29 +192,35 @@ window.Birikim = (c) => {
     const es = v.is.map((x) => [x.id, D.belgeler.get(x.id)]); kapat(); for (const [id] of es) await kaydet(id, id.startsWith('brk-') ? {tip: 'birikimyok'} : null); tost(`${v.ad} silindi.`, async () => { for (const [id, b] of es) await kaydet(id, b); });
   }
   // Her alımın bugünkü değeriyle karşılaştırması
-  let kzSira = 'tarih', kzTum = false;
+  let kzSira = 'tarih';
+  const kzVeri = (p, sira) => p.tum.flatMap((v) => v.is.filter((x) => x.yon === 'al' && x.varlik !== 'tl').map((x) => { const g = v.f ? x.miktar * v.f : null; return {x, v, g, z: g == null ? null : g - x.tutar, satis: v.is.some((y) => y.yon === 'sat')}; })).sort((a, b) => sira === 'kar' ? (b.z ?? -1e15) - (a.z ?? -1e15) : a.x.tarih < b.x.tarih ? 1 : -1);
+  const kzAcik = new Set(); // fiyat gelince ekran yeniden çizilir, açılan satır kapanmasın
+  const kzSatir = ({x, v, g, z}, geri) => h('details', {class: 'kzd', open: kzAcik.has(x.id), ontoggle: (e) => { if (e.target.open) kzAcik.add(x.id); else kzAcik.delete(x.id); }}, h('summary', {}, simge(x.varlik), h('span', {}, h('b', {}, ad(x.varlik, x.ad, x.ayar)), h('span', {class: 'mut kk'}, `${x.tarih.slice(0, 4) === bugun().slice(0, 4) ? gunAd(x.tarih) : tarihYil(x.tarih)}, ${mik(x.miktar)} ${bir(x.varlik, x.ayar)}`)), z == null ? h('span', {class: 'mut kk'}, 'Fiyat yok') : h('b', {class: yon(z)}, `${z >= 0 ? '+' : '−'}${tl(Math.abs(z))}`), ik('M6 9l6 6 6-6')),
+        h('dl', {class: 'bil'}, [['Maliyet', `${tl(x.tutar)} TL (${tl(x.tutar / x.miktar, 2)} / ${bir(x.varlik, x.ayar)})`], ['Bugünkü değer', g == null ? '–' : `${tl(g)} TL (${tl(v.f, 2)} / ${bir(x.varlik, x.ayar)})`], z != null && [z >= 0 ? 'Kâr' : 'Zarar', `${tl(Math.abs(z))} TL (${yuz(Math.abs(z / x.tutar))})`]].filter(Boolean).map(([a, y]) => h('div', {}, h('dt', {}, a), h('dd', {}, y)))),
+        h('div', {class: 'cift'}, h('button', {type: 'button', class: 'dug sa', onclick: () => ekleAc(null, x)}, ik(IK.kalem), 'Düzenle'), h('button', {type: 'button', class: 'dug teh silk', onclick: () => islemSil(x, geri)}, ik(IK.cop), 'Sil')));
+  // Portföy ekranında yalnızca son üç alım durur, tümü düğmeyle açılır.
+  function kzOzet(p) {
+    const l = kzVeri(p, 'tarih'); if (!l.length) return null;
+    return h('section', {class: 'bol'}, h('h2', {}, l.length > 3 ? 'Son alımlar' : 'Alımlar'), h('div', {class: 'kzl'}, l.slice(0, 3).map((y) => kzSatir(y, null))), l.length > 3 && h('button', {class: 'dug sa', type: 'button', onclick: kzAc}, `Tüm alımları gör (${l.length})`));
+  }
   function kzListe(p) {
-    const l = p.tum.flatMap((v) => v.is.filter((x) => x.yon === 'al' && x.varlik !== 'tl').map((x) => { const g = v.f ? x.miktar * v.f : null; return {x, v, g, z: g == null ? null : g - x.tutar, satis: v.is.some((y) => y.yon === 'sat')}; }));
-    if (!l.length) return null; l.sort((a, b) => kzSira === 'kar' ? (b.z ?? -1e15) - (a.z ?? -1e15) : a.x.tarih < b.x.tarih ? 1 : -1);
+    const l = kzVeri(p, kzSira); if (!l.length) return null;
     const o = l.filter((y) => y.z != null), tm = o.reduce((a, y) => a + y.x.tutar, 0), tg = o.reduce((a, y) => a + y.g, 0);
     return h('section', {class: 'bol'}, h('div', {class: 'hap duz'}, [['tarih', 'Yeniden eskiye'], ['kar', 'Kâra göre']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(kzSira === k), onclick: () => { kzSira = k; kzAc(); }}, a))),
-      h('div', {class: 'kzl'}, l.slice(0, kzTum ? 999 : 8).map(({x, v, g, z}) => h('details', {class: 'kzd'}, h('summary', {}, simge(x.varlik), h('span', {}, h('b', {}, ad(x.varlik, x.ad, x.ayar)), h('span', {class: 'mut kk'}, `${x.tarih.slice(0, 4) === bugun().slice(0, 4) ? gunAd(x.tarih) : tarihYil(x.tarih)}, ${mik(x.miktar)} ${bir(x.varlik, x.ayar)}`)), z == null ? h('span', {class: 'mut kk'}, 'Fiyat yok') : h('b', {class: yon(z)}, `${z >= 0 ? '+' : '−'}${tl(Math.abs(z))}`), ik('M6 9l6 6 6-6')),
-        h('dl', {class: 'bil'}, [['Maliyet', `${tl(x.tutar)} TL (${tl(x.tutar / x.miktar, 2)} / ${bir(x.varlik, x.ayar)})`], ['Bugünkü değer', g == null ? '–' : `${tl(g)} TL (${tl(v.f, 2)} / ${bir(x.varlik, x.ayar)})`], z != null && [z >= 0 ? 'Kâr' : 'Zarar', `${tl(Math.abs(z))} TL (${yuz(Math.abs(z / x.tutar))})`]].filter(Boolean).map(([a, y]) => h('div', {}, h('dt', {}, a), h('dd', {}, y)))),
-        h('div', {class: 'cift'}, h('button', {type: 'button', class: 'dug sa', onclick: () => ekleAc(null, x)}, ik(IK.kalem), 'Düzenle'), h('button', {type: 'button', class: 'dug teh silk', onclick: () => islemSil(x, kzAc)}, ik(IK.cop), 'Sil'))))),
-      l.length > 8 && !kzTum && h('button', {class: 'dug sa', type: 'button', onclick: () => { kzTum = true; kzAc(); }}, `Daha eski ${l.length - 8} alımı göster`),
+      h('div', {class: 'kzl'}, l.map((y) => kzSatir(y, kzAc))),
       o.length > 1 && l.some((y) => y.satis) && h('div', {class: 'kutu kzt'}, h('span', {}, 'Alımların toplamı'), h('span', {}, `${tl(tm)} → ${tl(tg)} TL`), h('b', {class: yon(tg - tm)}, fark(tg - tm, (tg - tm) / tm))),
       l.some((y) => y.satis) && h('p', {class: 'mut kk'}, 'Bu listede alımlar, sonradan yapılan satışlar düşülmeden karşılaştırılır.'));
   }
-  const al_ = (p) => p.tum.reduce((a, v) => a + v.is.filter((x) => x.yon === 'al' && x.varlik !== 'tl').length, 0);
   function kzAc() { const p = portfoy(), g = kzListe(p); if (!g) { kapat(); return; } pencere([h('h2', {}, 'Alımlar, kâr ve zarar'), h('span', {}, 'Ayrıntı için alıma dokunun')], g); }
   function portfoyB() {
     const p = portfoy(); if (bosMu(p)) return [oneri(p), baslat()];
     return [
       oneri(p),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
+      kzOzet(p),
       c.gundem(p),
       hedefKart(p),
-      h('section', {class: 'grp ayt'}, h('h2', {}, 'Ayrıntılar'), h('div', {}, al_(p) > 0 && c.satirA('liste', 'Alımlar, kâr ve zarar', `${al_(p)} alım`, () => { kzTum = false; kzAc(); }), c.satirA('gelis', 'Portföy gelişimi', '', () => c.sekme('aylar')), p.oran != null && c.satirA('ogren', 'Değer nasıl hesaplanır?', '', () => pencere([h('h2', {}, 'Değer nasıl hesaplanır?')], [h('p', {}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır.'), h('p', {}, 'Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.')])))),
+      p.oran != null && h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.'),
     ];
   }
   function islemB() {

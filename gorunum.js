@@ -105,7 +105,7 @@ window.Gorunum = (c) => {
     yaz(n, false); let bas = false; const yer = (e) => { const k = svg.getBoundingClientRect(); yaz(Math.round((e.clientX - k.left - sol) / (sag - sol) * (N - 1)), true); };
     svg.addEventListener('pointerdown', (e) => { bas = true; yer(e); }); svg.addEventListener('pointermove', (e) => { if (bas || e.pointerType === 'mouse') yer(e); });
     svg.addEventListener('pointerup', () => { bas = false; }); svg.addEventListener('pointercancel', () => { bas = false; }); svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') yaz(n, false); });
-    svg.setAttribute('tabindex', 0); svg.setAttribute('aria-label', `Birikimli harcama. Dönem toplamı ${tl(A.d[n])} TL${B_ ? `, ${ayAd(d.once.donem)} ${tl(B_.d[B_.d.length - 1])} TL` : ''}. Ok tuşlarıyla günler arasında gezinin.`);
+    svg.classList.add('gez_'); svg.setAttribute('tabindex', 0); svg.setAttribute('aria-label', `Birikimli harcama. Dönem toplamı ${tl(A.d[n])} TL${B_ ? `, ${ayAd(d.once.donem)} ${tl(B_.d[B_.d.length - 1])} TL` : ''}. Ok tuşlarıyla günler arasında gezinin.`);
     svg.addEventListener('keydown', (e) => { const y = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (y) { e.preventDefault(); yaz(sec + y, true); } });
     return svg;
   }

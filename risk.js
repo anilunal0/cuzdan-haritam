@@ -67,13 +67,20 @@ window.Risk = (c) => {
   }
   const itiraz = (x) => x.tur === 'cift' || x.tur === 'yeni' || x.tur === 'kesinti' && !/^Faiz|Nakit|Gecikme/.test(x.baslik);
   async function kopyala(x) { const m = dilek(x); try { await navigator.clipboard.writeText(m); tost('Metin kopyalandı. Bankanızın mesaj bölümüne yapıştırabilirsiniz.'); } catch { pencere([h('h2', {}, 'Bankaya gönderilecek metin')], h('p', {class: 'kutu', st: {'user-select': 'text', '-webkit-user-select': 'text'}}, m), null, () => ac()); } }
-  const gor = (x, geri) => x.r.length > 1 && new Set(x.r.map((y) => y.firma)).size > 1 ? listeAc(x.baslik.split(':')[0], x.r, null, geri) : firmaAc(x.r[0].firma, geri);
+  // "İşlemi gör": ekstredeki satır, kartın içinde açılır. İşyerinin bütün geçmişine oradan geçilir.
+  const TUR = {iade: 'İade', eski: 'Taksit', ucret: 'Faiz ve ücret', kredi: 'Kredi', sabit: 'Sabit ödeme'};
+  function dokum(x, geri) {
+    const f = [...new Set(x.r.map((y) => y.firma))];
+    return h('div', {class: 'rsi_'}, x.r.map((y) => h('dl', {class: 'bil'}, [['Ekstredeki adı', y.ham || y.firma], ['Tarih', `${gunAd(y.tarih)} ${y.tarih.slice(0, 4)}`], ['Tutar', `${tl(y.tutar, 2)} TL`], y.say > 1 && ['Taksit', `${y.no || 1}/${y.say}`], ['Kategori', ad(y.kat)], TUR[y.tur] && ['Türü', TUR[y.tur]], y.bnk && ['Kart', y.bnk]].filter(Boolean).map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, b))))),
+      f.map((a) => h('button', {type: 'button', class: 'dug sa', onclick: () => firmaAc(a, geri)}, f.length > 1 ? `${a}: tüm işlemler` : 'Bu işyerinin tüm işlemleri', ik(IK.sag))));
+  }
   const YAZ = {kesinti: 'Banka kesintisi', cift: 'Çift çekim', artis: 'Fiyat artışı', yuksek: 'Alışılmadık tutar', yeni: 'İlk kez görülen'};
   // Kart, "Bilgim var" denince yerinde kısalır: geri alma ve o işyeri için uyarıyı kapatma seçenekleri kalır.
   function kart(x, geri, yalin) {
     const k = h('div', {class: 'rsk' + (x.onem === 3 ? ' ony_' : '')});
+    let gorulen = null; const gorB = !yalin && h('button', {type: 'button', class: 'rsg', 'aria-expanded': 'false', onclick: () => { if (gorulen) { gorulen.remove(); gorulen = null; } else { gorulen = dokum(x, geri); k.querySelector('.rsd').after(gorulen); } gorB.setAttribute('aria-expanded', String(!!gorulen)); gorB.replaceChildren(gorulen ? 'İşlemi gizle' : 'İşlemi gör', ik('M6 9l6 6 6-6')); }}, 'İşlemi gör', ik('M6 9l6 6 6-6'));
     const acikK = () => k.replaceChildren(...[h('div', {class: 'rsb'}, h('i', {class: 'rsi', 'aria-hidden': 'true'}, ik(IS)), h('span', {}, h('small', {}, YAZ[x.tur]), h('b', {}, x.baslik))), h('p', {}, x.metin),
-      h('div', {class: 'rsd' + (yalin ? ' tek_' : '')}, h('button', {type: 'button', class: 'rsv', onclick: tamam}, ik(IK.tamam), 'Bilgim var'), !yalin && h('button', {type: 'button', class: 'rsg', onclick: () => gor(x, geri)}, 'İşlemi gör', ik(IK.sag))),
+      h('div', {class: 'rsd' + (yalin ? ' tek_' : '')}, h('button', {type: 'button', class: 'rsv', onclick: tamam}, ik(IK.tamam), 'Bilgim var'), gorB),
       itiraz(x) && h('button', {type: 'button', class: 'rsm', onclick: () => kopyala(x)}, ik('M9 9h10v11H9V9zM5 15V4h10'), 'Bankaya yazılacak metni kopyala')].filter(Boolean));
     function tamam() {
       const e = bil([x]); let sus = false; k.classList.add('bit_');
