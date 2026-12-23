@@ -3,7 +3,7 @@
 window.Tema = (() => {
   'use strict';
   const K = 'cuzdan-tema', kok = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
-  // hero/act: Harcama, hero2/act2: Birikim bölümünün rengi. mod: oto | acik | koyu, duzen: cok (kategori renkleri) | uyum (ana rengin tonları) | gri | yilbasi, efekt: yok | kar | yagmur
+  // hero/act: Harcama, hero2/act2: Birikim bölümünün rengi. mod: oto | acik | koyu, duzen: cok (kategori renkleri) | uyum (ana rengin tonları) | gri | yilbasi | kilim, efekt: yok | kar | yagmur | turk
   const HAZIR = [
     {id: 'renkli', ad: 'Renkli', grup: 'Temel', mod: 'oto', hero: '#141b45', hero2: '#0f3f3b', act: '#ff8552', act2: '#ffc93c', duzen: 'cok'},
     {id: 'siyah', ad: 'Siyah ve gri', grup: 'Temel', mod: 'koyu', hero: '#1d1d20', hero2: '#46464d', act: '#e8e8ec', act2: '#c9c9d1', duzen: 'gri'},
@@ -16,6 +16,7 @@ window.Tema = (() => {
     {id: 'kahve', ad: 'Kahve', grup: 'Renkler', mod: 'oto', hero: '#3f2c22', hero2: '#2c4130', act: '#e6b987', act2: '#bcd39b', duzen: 'uyum'},
     {id: 'yilbasi', ad: 'Yılbaşı', grup: 'Özel', mod: 'oto', hero: '#7a1322', hero2: '#10412f', act: '#ffd15e', act2: '#ff8f84', duzen: 'yilbasi', efekt: 'kar'},
     {id: 'yagmur', ad: 'Yağmur', grup: 'Özel', mod: 'oto', hero: '#213c50', hero2: '#3b3868', act: '#86d3f2', act2: '#bdb6ff', duzen: 'uyum', efekt: 'yagmur'},
+    {id: 'turk', ad: 'TÜRK', grup: 'Özel', mod: 'oto', hero: '#b3101d', hero2: '#7a0c18', act: '#f6c65b', act2: '#5fcfc8', duzen: 'kilim', efekt: 'turk'},
   ];
 
   // ---------- Renk yardımcıları ----------
@@ -40,6 +41,8 @@ window.Tema = (() => {
   // ---------- Türetme ----------
   const PAR = [80, 66, 87, 59, 75, 92, 63, 84, 70, 57, 89, 73, 61, 78, 68, 86, 64]; // komşu kategoriler ayrışsın
   const NOEL = ['#ffd15e', '#ff8a80', '#8fd6a0', '#f4f1e6', '#7cc3a6', '#ffb35c', '#ffc4bd', '#cfe8b5', '#e7c27d', '#9adbd2', '#f7a08f', '#dfe9e4', '#b9dc8c', '#ffe3a3', '#f2b8c0', '#a9d0bf', '#e9d9c0'];
+  // Kilim ve çini boyaları: altın sarısı, turkuaz, krem, kiremit, çini mavisi, zeytin.
+  const KILIM = ['#f6c65b', '#ffb3a7', '#6fd0ca', '#fbeedb', '#f0a35e', '#9cc8f0', '#ff9b8e', '#c4d88a', '#e8cfa6', '#8fd9c0', '#ffd9a0', '#d8e6f2', '#f4b6c0', '#b9cfa0', '#efd9b8', '#a9d6e5', '#f7d488'];
   // Birikim rengi verilmemişse ana renge yakın ama belirgin biçimde farklı bir renk seçilir.
   function ikinciRenk(t) { const [a, b, l] = hsl(t.hero); if (t.duzen === 'gri' || b < 12) return den(a, b, l > 45 ? l - 20 : l + 15); const y = (a + 42) % 360; return den(y > 46 && y < 82 ? a - 42 : y, b * 0.95, l); }
   const birikimi = (t) => { const x = t.hero2 || ikinciRenk(t); return {...t, hero: x, hero2: x, act: t.act2 || t.act, ikinci: true}; };
@@ -52,8 +55,8 @@ window.Tema = (() => {
     const v = {'--kar': yeter(acik2 ? '#0b6e3d' : '#7fe3a6', kz_), '--zarar': yeter(acik2 ? '#a3211a' : '#ffb0a6', kz_), '--kzm': yeter(kar(oku(hero2, koyu), kz_, 0.2), kz_), '--on2': oku(hero2, koyu), '--hero': t.hero, '--hero2': hero2, '--on': on, '--onmut': yeter(kar(on, t.hero, 0.24), t.hero), '--onmut2': yeter(kar(oku(hero2, koyu), hero2, 0.24), hero2), '--cam': on === '#ffffff' ? 'rgba(255,255,255,.15)' : 'rgba(0,0,0,.09)', '--act': t.act, '--actk': oku(t.act, koyu), '--navy': koyu, '--nav': nav, '--navm': kar('#ffffff', nav, 0.3), '--vurgu': vurgu, '--vurk': oku(vurgu, koyu)};
     if (t.id !== 'renkli' || t.ikinci) Object.assign(v, {'--bg': bg, '--soft': soft, '--ink': karan ? den(hh, ns, 95) : koyu, '--mut': yeter(den(hh, ns * 0.6, karan ? 70 : 42), soft), '--line': karan ? den(hh, ns, 22) : den(hh, ns, 89)});
     const dus = acikHero ? 13 : 0, isi = Math.max(38, Math.min(78, hs + 8));
-    const ton = (i) => { const p = PAR[i % PAR.length] - dus; return t.duzen === 'yilbasi' ? NOEL[i % NOEL.length] : yeter(gri ? den(240, 3, p) : den(hh + [0, 16, -14, 26, -24, 8][i % 6], isi, p), koyu, 5); };
-    return {...t, v, koyu, karan, on, kat: (i, ozgun) => t.duzen === 'cok' ? ozgun : ton(i), varlik: (i, ozgun) => gri ? ton(i + 3) : ozgun, grafik: t.duzen === 'cok' ? '#3ccab8' : t.duzen === 'yilbasi' ? '#6fbf94' : gri ? '#8e8e95' : den(hh, isi, 62)};
+    const ton = (i) => { const p = PAR[i % PAR.length] - dus; return t.duzen === 'yilbasi' ? NOEL[i % NOEL.length] : t.duzen === 'kilim' ? KILIM[i % KILIM.length] : yeter(gri ? den(240, 3, p) : den(hh + [0, 16, -14, 26, -24, 8][i % 6], isi, p), koyu, 5); };
+    return {...t, v, koyu, karan, on, kat: (i, ozgun) => t.duzen === 'cok' ? ozgun : ton(i), varlik: (i, ozgun) => gri ? ton(i + 3) : ozgun, grafik: t.duzen === 'cok' ? '#3ccab8' : t.duzen === 'yilbasi' ? '#6fbf94' : t.duzen === 'kilim' ? '#4fb8b2' : gri ? '#8e8e95' : den(hh, isi, 62)};
   }
 
   // ---------- Uygulama ----------

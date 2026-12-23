@@ -182,7 +182,7 @@ window.Bildirim = (c) => {
   async function cihazIzni(ac, sonra = () => {}) {
     const don = (m) => { dr.cihaz = false; sakla(); try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch { /* yok */ } const b = $('#telB'); if (b) b.setAttribute('aria-checked', 'false'); if (m) tost(m); };
     if (!ac) { don(); sonra(); return; }
-    if (!('Notification' in window)) { don(ios && !evde() ? 'Önce uygulamayı ana ekrana ekleyin.' : 'Bu tarayıcı bildirimleri desteklemiyor.'); return; }
+    if (!('Notification' in window)) { don(ios && !evde() ? 'Önce Ayarlar’daki “Telefonunuza ekleyin” adımlarını izleyin.' : 'Bu tarayıcı bildirimleri desteklemiyor.'); return; }
     const s = await Notification.requestPermission().catch(() => 'denied'); if (s !== 'granted') { don('Bildirim izni verilmedi. Cihaz ayarlarından açabilirsiniz.'); return; }
     dr.cihaz = true; sakla(); sonAn = ''; rozet(); sonra(); tost('Önemli bildirimler telefonunuzda da görünecek.');
   }
@@ -218,5 +218,5 @@ window.Bildirim = (c) => {
       h('p', {class: 'mut kk'}, ios ? 'İndirilen dosyayı açın, “Tümünü Ekle”ye dokunup bir takvim seçin. Dosya kendiliğinden açılmazsa Dosyalar uygulamasındaki İndirilenler klasöründen açın.' : 'İndirilen dosyayı açıp takviminize ekleyin.', ' Dosyada tutar yer almaz. Yeni ekstre yüklediğinizde dosyayı yeniden oluşturabilirsiniz.')), null, geri);
   }
   setInterval(() => { if (!D.hazir) return; if (!document.hidden) fiyatIste(); if (Object.values(dr.hat).some((x) => !x.geldi && x.t <= an_())) hesapla(); }, 20000); setInterval(() => { if (D.hazir) hesapla(); }, 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); }); addEventListener('fiyat', tazele);
-  return {tazele, merkez, ayarlari, takvimAc, icsIndir, olaylar, ics, sayi: () => yeniler().filter((x) => x.onem > 1).length, liste: () => gorunen(), sifirla: () => { dr = {ilk: {}, oku: [], sil: [], gor: [], yap: {}, son: {}, hat: {}}; sakla(); liste = []; sonAn = ''; rozet(); }, ios, evde};
+  return {cihazIzni, tazele, merkez, ayarlari, takvimAc, icsIndir, olaylar, ics, sayi: () => yeniler().filter((x) => x.onem > 1).length, liste: () => gorunen(), sifirla: () => { dr = {ilk: {}, oku: [], sil: [], gor: [], yap: {}, son: {}, hat: {}}; sakla(); liste = []; sonAn = ''; rozet(); }, ios, evde};
 };

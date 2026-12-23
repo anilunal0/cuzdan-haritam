@@ -10,9 +10,12 @@ Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, m
 - Harcama görünümleri: baloncuk, halka, kutular, takvim, akış, şehir, kavanoz; seçilebilir kısa bilgiler
 - Son üç ay ortalamasıyla kategori ve işyeri karşılaştırması, düzenli ödemeler, ay özeti
 - Bildirimler: ödeme günü, limit, ortalama üstü harcama, çift çekim, zam, fiyat alarmı; takvim (.ics) hatırlatıcısı
-- Çevrimdışı çalışma, CSV dışa aktarma
+- Çevrimdışı çalışma
+- Excel tablosu (.xlsx): önce ekranda önizleme, sonra kaydedilecek yeri seçerek kaydetme ya da paylaşma
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
 - Görünüm: varlıkları etkileyen gelişmeler sade bir neden zinciriyle, bugünkü fiyata göre yüzde değişim grafiği (1 ay, 3 ay, 1 yıl), kurum beklentileri (`gundem.json`, 8 günden eskiyse yön gösterilmez). Altın ve gümüşte aralık piyasa oynaklık göstergesinden, orta çizgi TCMB anketindeki dolar beklentisinden hesaplanır. Yatırım tavsiyesi değildir
+- TÜRK teması: dantel, kilim motifleri, Boğaz ve çay, Anıtkabir ve bozkurt
+- Telefona ekleme ve bildirim açma için adım adım anlatım
 - Ay özeti: yeni dönem yüklendiğinde ana ekranda açılan, okunduktan birkaç gün sonra ayrıntılara taşınan kartlı özet
 - Fatura ve abonelik değişimleri, saat seçerek Hatırlat, işlem yapılmayan önemli bildirimlerin yinelenmesi, eski hatırlatmaların kendiliğinden silinmesi
 - Harcama ve Birikim arasında sağa sola kaydırarak geçiş

@@ -378,7 +378,7 @@ function ozet(v) {
   return [
     onde && HK.giris(v),
     (rs.length > 0 || bel.length > 0 || ftr.ar.length > 0) && h('div', {class: 'dkk'}, rs.length > 0 && dik('acl_', ik(RS.IS), rs.length > 1 ? `${rs.length} harcamayı kontrol edin` : rs[0].baslik, rs.length > 1 ? [...new Set(rs.map((x) => x.firma))].slice(0, 3).join(', ') : rs[0].metin.split('. ')[0], () => RS.ac(v.donem)), ftr.ar.length > 0 && dik('ftr_', ik('M4 17l6-6 4 4 6-8M15 7h5v5'), ftr.ar.length > 1 ? `${ftr.ar.length} faturanız arttı` : `${ftr.ar[0].ad} arttı`, ftr.ar.slice(0, 2).map((x) => `${x.ad} +${yuz(x.oran)}`).join(', '), () => { RS.ac(v.donem); requestAnimationFrame(() => { const e = $('#ftrB'), g = dlg.querySelector('.dg'); if (e) g.scrollTop = e.offsetTop - g.offsetTop - 12; }); }), bel.length > 0 && dik('', '?', 'Kategori seçimi gerekli', `${bel.length} işyeri, ${tl(top_(bel.flatMap((b) => b.r)))} TL`, () => tanit(bel))),
-    borcBolum(v), gelecekKart(v), AN.bolum(v),
+    kurOneri(), borcBolum(v), gelecekKart(v), AN.bolum(v),
     h('section', {class: 'bol'}, h('h2', {}, 'Kategori dağılımı'), h('div', {}, kis.map((g) => {
       const l = lim.get(g.ad), firma = new Set(g.r.map((x) => x.firma)).size, a = art.get(g.ad);
       return satir({kat: g.ad, ad: ad(g.ad), alt: l ? (g.t > l ? `Limit ${tl(g.t - l)} TL aşıldı` : `Kalan limit ${tl(l - g.t)} TL`) : a ? h('span', {class: 'artk'}, `Ortalamadan ${yuz(a.f / a.o)} fazla`) : g.ad === 'kredi' ? `${firma} kredi` : `${firma} işyeri${g.k ? `, ${g.k} işlem` : ''}`, t: g.t, yan: yuz(g.t / (v.toplam || 1)), oran: l ? g.t / l : g.t / enb, git: () => katAc(g.ad)});
@@ -832,7 +832,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '7.3';
+const SURUM = '7.4';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -849,12 +849,12 @@ function temaEsitle() {
 function ayarAc() {
   const a = ayarlar(), son = a.yedek ? gunAd(a.yedek) : 'Hiç alınmadı', acilis = {son: 'Son kullanılan', harcama: 'Harcama', birikim: 'Birikim'}[a.acilis || 'son'];
   pencere([h('h2', {}, 'Ayarlar')], [
-    grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('gozk', 'Tutarları gizle', 'Ekrandaki tutarlar nokta olarak gösterilir', gizli, gizle), satirA('ozet', 'Harcama görünümleri', GR.TUR[gorSec()][0], gorunumAc), anahtarA('efekt', 'Hareketli efektler', 'Kar ve yağmur animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
+    grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('gozk', 'Tutarları gizle', 'Ekrandaki tutarlar nokta olarak gösterilir', gizli, gizle), satirA('ozet', 'Harcama görünümleri', GR.TUR[gorSec()][0], gorunumAc), anahtarA('efekt', 'Hareketli efektler', 'Kar, yağmur ve TÜRK teması animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
     grup('Bildirimler', satirA('zil', 'Bildirim ayarları', '', () => BL.ayarlari(ayarAc)), satirA('gun', 'Takvim hatırlatıcısı', '', () => BL.takvimAc(ayarAc))),
     grup('Harcama', satirA('gelir', 'Aylık gelir', a.maas ? tl(a.maas) + ' TL' : 'Girilmedi', gelirAc), satirA('yenile', 'Sabit ödemeler', YK.acikS().length ? String(YK.acikS().length) : 'Yok', () => YK.sabitAc()), satirA('yildiz', 'Favori kategoriler', String(favKat().length), favAc), satirA('limit', 'Kategori limitleri', (a.limitler || []).length ? String(a.limitler.length) : 'Yok', limitAc), satirA('kural', 'Kategori kuralları', (a.kurallar || []).length ? String(a.kurallar.length) : 'Yok', kuralAc)),
     grup('Birikim', satirA('yildiz', 'Favori fiyatlar', String(B.favF().length), () => B.favFiyatAc(ayarAc)), satirA('hedef', 'Birikim hedefi', a.hedef ? tl(a.hedef.tutar) + ' TL' : 'Belirlenmedi', () => B.hedefAc(ayarAc)), B.yoksay().length > 0 && satirA('kuyumA', 'Yok sayılan kart alımları', String(B.yoksay().length), B.yoksayAc)),
-    grup('Yardım', satirA('ogren', 'Öğreticiyi göster', '', () => { kapat(); setTimeout(ogretici, 240); }), !BL.evde() && satirA('ev', 'Ana ekrana ekle', '', evAc)),
-    grup('Veri ve yedekleme', satirA('indir', 'Yedek indir', son, yedekAl), donemler().length > 0 && satirA('belge', 'Excel’e aktar', 'CSV', csvAl), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
+    grup('Yardım', satirA('ogren', 'Öğreticiyi göster', '', () => { kapat(); setTimeout(ogretici, 240); }), !BL.evde() && satirA('ev', 'Telefonunuza ekleyin', '', () => evAc())),
+    grup('Veri ve yedekleme', satirA('indir', 'Yedek al', son, yedekAl), donemler().length > 0 && satirA('belge', 'Excel tablosu', '', () => excelAc()), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
     h('p', {class: 'mut kk alt_'}, 'Veriler ve ayarlar yalnızca bu cihazda saklanır. Uygulama veya tarayıcı verileri silinirse kayıtlar da silinir; düzenli yedek almanız önerilir. Yedek dosyası PDF’leri içermez.', h('br'), h('br'), `Cüzdan, sürüm ${SURUM}`),
   ]);
 }
@@ -869,20 +869,48 @@ function gorunumAc() {
   dlg.querySelector('.dg').scrollTop = eski;
 }
 function gizle(x) { gizli = typeof x === 'boolean' ? x : !gizli; yerel.yaz('gizli', gizli ? '1' : '0'); $('#goz').replaceChildren(ik(gizli ? IK.gozk : IK.goz)); $('#goz').setAttribute('aria-pressed', String(gizli)); sahneAnahtar = ''; B.sifirla(); ciz(); }
-function yedekAl() {
-  const u = URL.createObjectURL(new Blob([window.Depo.ver()], {type: 'application/json'})), l = h('a', {href: u, download: `cuzdan-yedek-${bugun()}.json`}); document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
-  ayarYaz({yedek: bugun()}); ayarAc(); tost('Yedek dosyası hazırlandı.');
+const KAYIT = {paylas: 'Kaydedeceğiniz yeri açılan menüden seçtiniz.', sec: 'Dosya seçtiğiniz yere kaydedildi.', indir: 'Dosya tarayıcınızın İndirilenler klasörüne kaydedildi.'};
+async function yedekAl() {
+  const s = await window.Tablo.ver(new Blob([window.Depo.ver()], {type: 'application/json'}), `cuzdan-yedek-${bugun()}.json`); if (!s) { tost('Yedek alınmadı.'); return; }
+  const ac = $('#dlg h2')?.textContent === 'Ayarlar'; ayarYaz({yedek: bugun()}); if (ac) ayarAc(); tost(s === 'paylas' ? 'Yedek dosyası hazır.' : KAYIT[s]);
 }
-// Tüm dönemlerin işlemleri, Türkçe Excel'in doğrudan açtığı noktalı virgüllü tablo olarak
-function csvAl() {
-  const g = (x) => { let t = String(x ?? ''); if (/^[=+\-@\t]/.test(t) && !/^-?\d+(,\d+)?$/.test(t)) t = "'" + t; return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }, l = [['Dönem', 'Tarih', 'İşyeri', 'Kategori', 'Tutar (TL)', 'Taksit', 'Tür', 'Kaynak', 'Not']];
-  for (const d of donemler()) { const v = ayVeri(d); for (const x of [...v.r].sort((a, b) => a.tarih < b.tarih ? -1 : 1)) l.push([ayAd(d), x.tarih.split('-').reverse().join('.'), x.firma, ad(x.kat), x.tutar.toFixed(2).replace('.', ','), x.say ? `${x.no}/${x.say} taksit` : x.kno ? `${x.kno}/${x.ksay} taksit` : '', {iade: 'İade', eski: 'Taksit', ucret: 'Faiz ve ücret', kredi: 'Kredi'}[x.tur] || 'Harcama', x.el ? 'Elle eklendi' : x.tur === 'kredi' ? 'Kredi' : x.birikim ? 'Birikim' : x.bnk || (v.es[0] ? bankaAd(v.es[0]) : ''), x.not || '']); }
-  const u = URL.createObjectURL(new Blob(['\ufeff' + l.map((r) => r.map(g).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'})), a = h('a', {href: u, download: `cuzdan-harcamalar-${bugun()}.csv`}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); tost(`${l.length - 1} işlem dışa aktarıldı.`);
+// Excel tablosu: önce ekranda gösterilir, kaydedip kaydetmeyeceğine ve nereye kaydedeceğine kullanıcı karar verir.
+let excD = null;
+function excelAc(don) {
+  const dl = [...donemler()].reverse(); if (don !== undefined) excD = don; if (excD && !dl.includes(excD)) excD = null; const sec = excD ? [excD] : [...dl].reverse(), KN = {iade: 'İade', eski: 'Taksit', ucret: 'Faiz ve ücret', kredi: 'Kredi', sabit: 'Sabit ödeme'};
+  const sat = sec.flatMap((d) => { const v = ayVeri(d); return [...v.r].sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({d, x, k: [ayAd(d), x.tarih, x.firma, ad(x.kat), Math.round(x.tutar * 100) / 100, x.say ? `${x.no}/${x.say}` : x.kno ? `${x.kno}/${x.ksay}` : '', KN[x.tur] || 'Harcama', x.el ? 'Elle eklendi' : x.birikim ? 'Birikim' : x.bnk || (['kredi', 'sabit'].includes(x.tur) ? '' : v.es[0] ? bankaAd(v.es[0]) : ''), x.not || '']})); });
+  const top = top_(sat.map((y) => y.x)), kt = grupla(sat.map((y) => y.x), (x) => x.kat).map((g) => [ad(g.ad), g.r.length, Math.round(g.t * 100) / 100]), dosyaAd = `Cüzdan harcamalar ${excD ? ayAd(excD) : bugun().split('-').reverse().join('.')}.xlsx`;
+  const blob = () => window.Tablo.xlsx([{ad: 'İşlemler', basliklar: ['Dönem', 'Tarih', 'İşyeri', 'Kategori', 'Tutar (TL)', 'Taksit', 'Tür', 'Kaynak', 'Not'], tur: ['m', 't', 'm', 'm', 'p', 'm', 'm', 'm', 'm'], en: [15, 12, 30, 22, 14, 10, 15, 16, 24], satirlar: sat.map((y) => y.k)}, {ad: 'Kategoriler', basliklar: ['Kategori', 'İşlem', 'Toplam (TL)'], tur: ['m', 's', 'p'], en: [26, 10, 16], satirlar: kt.map((x) => x)}]);
+  const yol = window.Tablo.yolu(blob(), dosyaAd), son = [...sat].reverse();
+  pencere([h('h2', {}, 'Excel tablosu'), h('span', {}, `${sat.length} işlem, ${tl(top, 2)} TL`)], [
+    h('p', {}, 'Harcamalarınızı Excel, Numbers ya da Google E-Tablolar ile açılan bir dosyaya dönüştürür. Bilgisayarda incelemek veya biriyle paylaşmak için kullanabilirsiniz.'),
+    h('div', {class: 'hap duz'}, [[null, 'Tüm dönemler'], ...dl.slice(0, 5).map((d) => [d, ayAd(d)])].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(excD === k), onclick: () => excelAc(k)}, a))),
+    h('section', {class: 'bol'}, h('h3', {}, 'Önizleme'), h('div', {class: 'exc'}, h('table', {}, h('thead', {}, h('tr', {}, ['Tarih', 'İşyeri', 'Kategori', 'Tutar'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, son.slice(0, 8).map(({x}) => h('tr', {}, h('td', {}, `${+x.tarih.slice(8)} ${AYLAR[+x.tarih.slice(5, 7) - 1].slice(0, 3)}`), h('td', {}, x.firma), h('td', {}, ad(x.kat)), h('td', {}, tl(x.tutar, 2))))))), h('p', {class: 'mut kk'}, `${sat.length > 8 ? `Son 8 işlem gösteriliyor, dosyada ${sat.length} işlemin tümü yer alır. ` : ''}Dosyada dönem, taksit, tür, kaynak ve not sütunları ile kategori toplamları da bulunur.`)),
+    h('button', {class: 'dug', type: 'button', onclick: async () => { const s = await window.Tablo.ver(blob(), dosyaAd); tost(s ? s === 'paylas' ? 'Tablo hazır.' : KAYIT[s] : 'Tablo kaydedilmedi.'); }}, ik(IK.indir), yol === 'paylas' ? 'Yer seçip kaydet ya da paylaş' : yol === 'sec' ? 'Yer seçip kaydet' : 'Dosyayı indir'),
+    h('p', {class: 'mut kk'}, yol === 'paylas' ? BL.ios ? 'Açılan menüde “Dosyalar’a Kaydet”i seçerseniz klasörü siz belirlersiniz. Aynı menüden e-posta ya da mesajla da gönderebilirsiniz.' : 'Açılan menüden dosyayı kaydedeceğiniz ya da göndereceğiniz uygulamayı seçin.' : yol === 'sec' ? 'Açılan pencerede klasörü ve dosya adını siz belirlersiniz.' : 'Tarayıcınız yer sormazsa dosya İndirilenler klasörüne kaydedilir.')], null, ayarAc);
 }
-function evAc() {
-  const m = BL.ios ? ['Safari’de alttaki ya da üstteki paylaş düğmesine dokunun.', '“Ana Ekrana Ekle” seçeneğini seçin.', '“Web Uygulaması Olarak Aç” seçeneği görünüyorsa açık bırakın ve “Ekle”ye dokunun.'] : ['Tarayıcınızın menüsünü açın.', '“Ana ekrana ekle” ya da “Uygulamayı yükle” seçeneğini seçin.'];
-  pencere([h('h2', {}, 'Ana ekrana ekle')], [h('p', {}, 'Cüzdan kendi simgesiyle, tam ekran açılır ve internet olmadan da çalışır.'), h('ol', {class: 'adm'}, m.map((x) => h('li', {}, x))), D.belgeler.size > 0 && h('div', {class: 'kutu'}, h('b', {}, 'Önce yedek alın'), h('p', {class: 'mut kk'}, 'Ana ekrandaki uygulama kayıtlarını ayrı tutabilir ve boş açılabilir. Böyle olursa Ayarlar bölümündeki “Yedekten geri yükle” ile kayıtlarınızı taşıyın. PDF dosyaları yedeğe dahil değildir.'), h('button', {class: 'dug sa', onclick: yedekAl}, ik(IK.indir), 'Yedek indir'))], null, ayarAc);
+// ---------- Telefona kurma ----------
+let kurIstem = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurIstem = e; if (D.hazir) ciz(); }); addEventListener('appinstalled', () => { kurIstem = null; tost('Cüzdan ana ekranınıza eklendi.'); });
+const mobil = () => BL.ios || /Android/.test(navigator.userAgent);
+function evAc(geri = ayarAc) {
+  const ua = navigator.userAgent, gomulu = BL.ios && !/Safari\//.test(ua) || /Instagram|FBAN|FBAV|WhatsApp/.test(ua), P = {nokta: 'M5 12h.01M12 12h.01M19 12h.01', paylas: 'M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1', ekle: 'M4 4h16v16H4zM12 8v8M8 12h8', tik: 'M5 13l4 4L19 7'};
+  const ad_ = (n, im, b, m) => h('li', {}, h('i', {class: 'kra', 'aria-hidden': 'true'}, im), h('div', {}, h('b', {}, `${n}. ${b}`), h('p', {class: 'mut kk'}, m))), anahtar = h('span', {class: 'krt'}), simge = h('img', {src: 'ikon-192.png', alt: '', width: 48, height: 48}), zil = [ik(IK.zil || P.tik)];
+  const bild = (n) => ad_(n, zil, '“Bildirimleri aç”a dokunun', 'Bu düğme, uygulamayı simgesinden açtığınızda ana ekranda çıkar. Telefonunuz sorunca izin verin.');
+  const l = BL.ios ? [ad_(1, [ik(P.nokta), ik(P.paylas)], 'Paylaş menüsünü açın', 'Safari’de adres çubuğunun yanındaki üç noktaya, ardından “Paylaş”a dokunun. Bazı iPhone’larda paylaş düğmesi doğrudan ekranın altında durur.'), ad_(2, ik(P.ekle), '“Ana Ekrana Ekle”yi seçin', 'Görünmüyorsa listeyi aşağı kaydırın.'), ad_(3, anahtar, '“Ekle”ye dokunun', '“Web Uygulaması Olarak Aç” seçeneği varsa açık kalsın. Bildirimler ancak böyle çalışır.'), ad_(4, simge, 'Cüzdan’ı bu simgeden açın', 'Artık tarayıcıya gerek yok, uygulama tam ekran açılır.'), bild(5)]
+    : kurIstem ? [ad_(1, ik(P.ekle), 'Aşağıdaki düğmeye dokunun', 'Telefonunuz sorunca “Yükle”yi seçin.'), ad_(2, simge, 'Cüzdan’ı bu simgeden açın', 'Uygulama tam ekran açılır.'), bild(3)]
+    : [ad_(1, ik(P.nokta), 'Tarayıcının menüsünü açın', 'Chrome’da sağ üstteki üç nokta.'), ad_(2, ik(P.ekle), '“Ana ekrana ekle”yi seçin', '“Uygulamayı yükle” olarak da görünebilir.'), ad_(3, simge, 'Cüzdan’ı bu simgeden açın', 'Uygulama tam ekran açılır.'), bild(4)];
+  pencere([h('h2', {}, 'Telefonunuza ekleyin'), h('span', {}, 'Bir dakika sürer')], [
+    gomulu && h('div', {class: 'kutu'}, h('b', {}, BL.ios ? 'Önce Safari’de açın' : 'Önce Chrome’da açın'), h('p', {class: 'mut kk'}, 'Şu an başka bir uygulamanın içindesiniz, buradan eklenemez.'), h('button', {type: 'button', class: 'dug sa', onclick: async () => { try { await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]); tost('Bağlantı kopyalandı. Tarayıcınıza yapıştırın.'); } catch { tost('Bağlantı kopyalanamadı.'); } }}, 'Bağlantıyı kopyala')),
+    h('ol', {class: 'krl'}, l), kurIstem && h('button', {type: 'button', class: 'dug', onclick: async () => { const i = kurIstem; kurIstem = null; i.prompt(); await i.userChoice.catch(() => {}); kapat(); }}, ik(P.ekle), 'Uygulamayı yükle'),
+    BL.ios && D.belgeler.size > 0 && h('div', {class: 'kutu'}, h('b', {}, 'Kayıtlarınızı da taşıyın'), h('p', {class: 'mut kk'}, 'iPhone, ana ekrandaki uygulamanın kayıtlarını Safari’den ayrı tutar ve uygulama ilk açılışta boş görünebilir. Önce yedek alın, sonra yeni uygulamada “Yedekten geri yükle”ye dokunup bu dosyayı seçin.'), h('button', {type: 'button', class: 'dug sa', onclick: yedekAl}, ik(IK.indir), 'Yedek al'))], null, geri);
 }
+// Ana ekranda tek satırlık öneri: önce telefona ekleme, eklendiyse bildirim izni. Kapatılınca yeniden çıkmaz.
+function kurOneri() {
+  const kap = (yerel.al('cuzdan-kur') || '').split(','), k = !BL.evde() ? mobil() ? 'ev' : null : 'Notification' in window && Notification.permission === 'default' ? 'zil' : null; if (!k || kap.includes(k)) return null;
+  return h('div', {class: 'kro'}, h('button', {type: 'button', onclick: () => k === 'ev' ? evAc(null) : BL.cihazIzni(true, () => ciz())}, h('i', {'aria-hidden': 'true'}, ik(k === 'ev' ? 'M7 2h10v20H7zM12 8v6M9 11h6' : IK.zil)), h('span', {}, h('b', {}, k === 'ev' ? 'Telefonunuza ekleyin' : 'Bildirimleri aç'), h('span', {class: 'mut kk'}, k === 'ev' ? 'Simgesinden açılır, bildirim gönderebilir' : 'Ödeme günü ve önemli uyarılar telefonunuza düşer'))),
+    h('button', {type: 'button', class: 'yu', 'aria-label': 'Öneriyi kapat', onclick: () => { yerel.yaz('cuzdan-kur', [...kap, k].filter(Boolean).join()); ciz(); }}, ik(IK.kapa)));
+}
+const yedekGir = () => h('label', {class: 'dug sa yks'}, ik(IK.yukle), 'Yedekten geri yükle', h('input', {type: 'file', accept: '.json,application/json', onchange: yedekVer}));
 async function yedekVer(ev) {
   const f = ev.target.files[0]; if (!f) return; if (!await sor('Yedek geri yüklensin mi?', 'Mevcut kayıtların ve ayarların tümü yedektekilerle değiştirilir.', 'Geri yükle')) { ev.target.value = ''; return; }
   try { window.Depo.al(await f.text()); G.ay = null; kapat(); tost('Yedek geri yüklendi.'); } catch { tost('Geçersiz yedek dosyası.'); }
@@ -916,7 +944,7 @@ function kuralAc() {
 }
 
 // ---------- Temalar ----------
-const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]].map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
+const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), t.efekt === 'turk' && h('span', {class: 'ontr'}), [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]].map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
 // Tema seçilince pencere kapanır, sayfa yeni görünümüyle açılır.
 function temaSecildi(t) { kapat(); temaKoy({id: t.id}); scrollTo(0, 0); sahneAnahtar = ''; B.sifirla(); ciz(true); tost(`${t.ad} teması uygulandı.`); }
 function temaAc() {
@@ -1013,7 +1041,7 @@ function ciz_(gecis) {
   const ic = $('#ic'), odak = document.activeElement?.id === 'ara'; if (odak && !gecis) return;
   ic.classList.toggle('gir', !!gecis);
   const uyari = D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata);
-  if (!v) { sahneAnahtar = ''; if (D.hazir) $('#sahne').replaceChildren(...bosSekiller()); ic.replaceChildren(...[uyari, D.hazir && h('section', {class: 'bol', st: {gap: '16px'}}, h('h2', {}, 'Harcama takibine başlayın'), h('p', {class: 'mut'}, 'Bankanızdaki hareketlerin ekran görüntüsünü seçin, ekstrenizi yükleyin ya da yazarak ekleyin.'), h('button', {class: 'dug', onclick: () => ekleAc()}, ik(IK.arti), 'İlk harcamaları ekle'), h('button', {class: 'dug sa', onclick: () => YK.kurulum()}, ik(IK.gelir), 'Gelir ve sabit ödemelerle başla'))].filter(Boolean)); return; }
+  if (!v) { sahneAnahtar = ''; if (D.hazir) $('#sahne').replaceChildren(...bosSekiller()); ic.replaceChildren(...[uyari, D.hazir && h('section', {class: 'bol', st: {gap: '16px'}}, h('h2', {}, 'Harcama takibine başlayın'), h('p', {class: 'mut'}, 'Bankanızdaki hareketlerin ekran görüntüsünü seçin, ekstrenizi yükleyin ya da yazarak ekleyin.'), h('button', {class: 'dug', onclick: () => ekleAc()}, ik(IK.arti), 'İlk harcamaları ekle'), h('button', {class: 'dug sa', onclick: () => YK.kurulum()}, ik(IK.gelir), 'Gelir ve sabit ödemelerle başla'), yedekGir()), kurOneri()].filter(Boolean)); return; }
   ic.replaceChildren(...[uyari, ...{ozet, gun: gunler, firma: firmalar, aylar}[G.sekme](v)].flat().filter(Boolean));
 }
 const bosSekiller = () => ['yeme', 'market', 'kuyum', 'yakit', 'alisveris'].map((k, i) => h('i', {class: 'iske', st: {background: renk(k), left: [8, 48, 28, 72, 60][i] + '%', top: [50, 20, 170, 110, 220][i] + 'px', width: [120, 90, 100, 84, 64][i] + 'px', height: [120, 90, 100, 84, 64][i] + 'px', 'animation-delay': i * 0.2 + 's'}}));
