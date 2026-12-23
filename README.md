@@ -32,3 +32,7 @@ Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gram
 Görsel okuma: [Tesseract.js](https://github.com/naptha/tesseract.js) ve Türkçe dil verisi (Apache 2.0), `ocr/` klasöründe; yalnızca ilk kullanımda iner.
 
 PDF okuma: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0).
+
+## Çizimler
+
+TÜRK temasındaki uluyan kurt silueti: Lorc, [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Renklendirildi, yele ve sahne eklendi. Diğer çizimler bu uygulama için yapıldı.

@@ -832,7 +832,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '7.5';
+const SURUM = '7.6';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1087,22 +1087,27 @@ function acilisBit() {
   sonTutar = 0; sahneAnahtar = ''; B.sifirla(); if (D.hazir) ciz(true); // giriş animasyonları kullanıcı görürken oynasın
   acE.classList.add('git'); setTimeout(() => { acE.remove(); if (D.hazir && !D.belgeler.size && !yerel.al('tanitim')) ogretici(); }, AZ ? 0 : 480);
 }
-setTimeout(acilisBit, Math.max(0, 3000 - performance.now())); acE.addEventListener('click', acilisBit); acE.addEventListener('touchmove', (e) => e.preventDefault(), {passive: false});
+setTimeout(acilisBit, Math.max(0, 900 - performance.now())); // içerik hazır; yalnızca simge çizimi tamamlansın acE.addEventListener('click', acilisBit); acE.addEventListener('touchmove', (e) => e.preventDefault(), {passive: false});
 
 // Sayfa yenilenirse aynı ay ve sekme açılır.
 const sicak = window.claude && window.claude.hot;
 if (sicak && sicak.snapshot) sicak.snapshot(() => ({ay: G.ay, sekme: G.sekme, kat: G.kat}));
 // Uygulama boştayken tüm dönemlerin ve portföyün hesabı önceden yapılır; ilk geçiş de beklemez.
 const isin = () => { if (!D.hazir) { setTimeout(isin, 400); return; } const l = [...donemler()], a = () => { const d = l.pop(); if (d) { ayVeri(d); setTimeout(a, 30); } else B.portfoy(); }; a(); };
-setTimeout(isin, 900);
+setTimeout(isin, 2200);
 const basla = (d) => { if (d && d.sekme) Object.assign(G, {ay: d.ay, sekme: d.sekme}); ciz(); baglan(); pdfTara(); if (G.mod === 'birikim') Fiyat.yenile(); };
 // Çevrimdışı kullanım ve yeni sürüm denetimi. Açık kalan sayfa, yeni sürüm yayınlanınca yenilemeyi önerir.
 const YAYIN = (document.querySelector('script[src^="app.js"]').src.match(/v=(\d+)/) || [])[1];
-if ('serviceWorker' in navigator && YAYIN) setTimeout(() => navigator.serviceWorker.register('sw.js?v=' + YAYIN).catch(() => {}), 2500);
-let sonBak = Date.now();
-document.addEventListener('visibilitychange', async () => {
-  if (document.hidden || Date.now() - sonBak < 20 * 60000) return; sonBak = Date.now();
-  try { const t = await (await fetch('index.html?t=' + sonBak, {cache: 'no-store'})).text(), y = (t.match(/app\.js\?v=(\d+)/) || [])[1]; if (y && +y > +YAYIN) tost('Yeni sürüm hazır.', () => location.reload(), 'Yenile'); } catch { /* bağlantı yok */ }
-});
+let sonBak = 0, sorulan = '';
+async function surumBak() {
+  sonBak = Date.now(); let y = null; try { y = ((await (await fetch('index.html?t=' + sonBak, {cache: 'no-store'})).text()).match(/app\.js\?v=(\d+)/) || [])[1]; } catch { /* bağlantı yok */ }
+  const yeni = y && +y > +YAYIN, sor_ = () => { if (sorulan === y) return; sorulan = y; tost('Yeni sürüm hazır.', () => location.reload(), 'Yenile'); };
+  if (!('serviceWorker' in navigator)) { if (yeni) sor_(); return; }
+  try {
+    const r = await navigator.serviceWorker.register('sw.js?v=' + (yeni ? y : YAYIN)); if (!yeni) return;
+    const w = r.installing || r.waiting || r.active; if (w.state === 'activated') sor_(); else w.addEventListener('statechange', () => { if (w.state === 'activated') sor_(); });
+  } catch { /* sonraki açılışta yeniden denenir */ }
+}
+if (YAYIN) { setTimeout(surumBak, 2500); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - sonBak > 20 * 60000) surumBak(); }); }
 if (sicak && sicak.ready) sicak.ready(basla); else basla(sicak && sicak.data);
 }

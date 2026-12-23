@@ -16,7 +16,7 @@ window.Tema = (() => {
     {id: 'kahve', ad: 'Kahve', grup: 'Renkler', mod: 'oto', hero: '#3f2c22', hero2: '#2c4130', act: '#e6b987', act2: '#bcd39b', duzen: 'uyum'},
     {id: 'yilbasi', ad: 'Yılbaşı', grup: 'Özel', mod: 'oto', hero: '#7a1322', hero2: '#10412f', act: '#ffd15e', act2: '#ff8f84', duzen: 'yilbasi', efekt: 'kar'},
     {id: 'yagmur', ad: 'Yağmur', grup: 'Özel', mod: 'oto', hero: '#213c50', hero2: '#3b3868', act: '#86d3f2', act2: '#bdb6ff', duzen: 'uyum', efekt: 'yagmur'},
-    {id: 'turk', ad: 'TÜRK', grup: 'Özel', mod: 'oto', hero: '#b3101d', hero2: '#7a0c18', act: '#f6c65b', act2: '#5fcfc8', duzen: 'kilim', efekt: 'turk'},
+    {id: 'turk', ad: 'TÜRK', grup: 'Özel', mod: 'oto', hero: '#8a2530', hero2: '#5c1622', act: '#efc164', act2: '#5fcfc8', duzen: 'kilim', efekt: 'turk'},
   ];
 
   // ---------- Renk yardımcıları ----------
