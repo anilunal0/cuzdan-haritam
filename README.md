@@ -33,3 +33,9 @@ Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gram
 Görsel okuma: [Tesseract.js](https://github.com/naptha/tesseract.js) ve Türkçe dil verisi (Apache 2.0), `ocr/` klasöründe; yalnızca ilk kullanımda iner.
 
 PDF okuma: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0).
+
+Yazı tipi: [Red Hat Display](https://github.com/RedHatOfficial/RedHatFont) (SIL Open Font License 1.1), `yazi/` klasöründe.
+
+## Kaynak ve yayın dosyaları
+
+Kod `kaynak/` klasöründedir. `node kaynak/yapi.mjs <sürüm>` komutu bunları tek dosyada (`app.js`) birleştirir ve `index.html` sayfasını üretir. Kökteki `app.js` ile `index.html` elle değiştirilmez.

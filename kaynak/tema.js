@@ -83,7 +83,5 @@ window.Tema = (() => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && secim.id === 'oto' && simdi.id !== mevsim()) uygula(secim, false); });
   mq.addEventListener('change', () => { if (simdi.mod === 'oto') uygula(secim, false); });
   uygula(secim, false);
-  // Yazı tipi sayfanın açılmasını bekletmesin diye sonradan eklenir.
-  const yt = document.createElement('link'); yt.rel = 'stylesheet'; yt.href = 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&display=swap'; document.head.append(yt);
   return {HAZIR, kar, kont, oku, yeter, coz, birikimi, bolumSec, mevsim, uygula, secim: () => secim, get s() { return simdi; }};
 })();
