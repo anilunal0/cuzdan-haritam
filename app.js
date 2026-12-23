@@ -351,7 +351,7 @@ const BILGI = {
 function altCiz(v) {
   const e = $('#alt'); if (!v) { e.replaceChildren(); return; }
   const {acik, bilgi} = gorAyar(), g0 = gorSec(), b = G.kat ? [] : bilgi.map((k) => BILGI[k] && [BILGI[k][0], BILGI[k][2](v)]).filter((x) => x && x[1]);
-  e.replaceChildren(...[acik.length > 1 && h('div', {class: 'gor', role: 'group', 'aria-label': 'Görünüm'}, acik.map((g) => h('button', {'aria-label': GR.TUR[g][0] + ' görünümü', 'aria-pressed': String(g === g0), onclick: () => gorKoy(g)}, ik(GR.TUR[g][1])))),
+  e.replaceChildren(...[acik.length > 1 && h('div', {class: 'gor', role: 'group', 'aria-label': 'Görünüm'}, acik.map((g) => h('button', {'aria-label': GR.TUR[g][0] + ' görünümü', 'aria-pressed': String(g === g0), onclick: () => gorKoy(g)}, GR.gorSimge(g)))),
     h('p', {class: 'ipu'}, h('b', {}, GR.TUR[g0][0]), ' ', G.kat && g0 === 'kavanoz' ? 'Limit varsa boş kısım limitten kalandır.' : GR.TUR[g0][3]),
     b.length > 0 && h('div', {class: 'blg', st: {'--s': b.length}}, b.map(([a, [d, y, f]]) => h('button', {type: 'button', onclick: f}, h('small', {}, a), h('b', {}, d), h('span', {}, y))))].filter(Boolean));
 }
@@ -832,7 +832,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '7.4';
+const SURUM = '7.5';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };

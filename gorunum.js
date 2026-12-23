@@ -13,6 +13,18 @@ window.Gorunum = (c) => {
     sehir: ['Şehir', 'M3 21h18M5 21V10h5v11M10 21V4h5v17M15 21v-8h4v8M12.5 8h.01M12.5 12h.01M7.500 14h.01', 'Binalar tutar, pencereler işlem', 'Yanan pencereler işlem sayısıdır.'],
     kavanoz: ['Kavanoz', 'M8 3h8M9 3v3M15 3v3M7 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM5 13h14', 'Gelirden geriye kalan', 'Boş kısım gelirinizden kalandır.'],
   };
+  // Görünüm simgeleri: dolu, iki tonlu. Açık ton aynı rengin saydamıdır, böylece her temada uyumlu kalır.
+  const yari = {fill: 'currentColor', opacity: 0.45}, tam = {fill: 'currentColor'}, k4 = (x, y, w, h_, r, o = tam) => ['rect', {x, y, width: w, height: h_, rx: r, ...o}], yv = (cx, cy, r, o = tam) => ['circle', {cx, cy, r, ...o}], cz = (d, w, o = {}) => ['path', {d, fill: 'none', stroke: 'currentColor', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...o}];
+  const SIMGE = {
+    balon: [yv(9.200, 9.200, 6.700), yv(17.700, 16.700, 4.300, yari), yv(8, 19.600, 2.400, yari)],
+    halka: [cz('M12 5a7 7 0 1 1-6.060 10.500', 4.600, {opacity: 0.45, 'stroke-linecap': 'butt'}), cz('M4.990 12.600A7 7 0 0 1 10.200 5.230', 4.600, {'stroke-linecap': 'butt'})],
+    kutu: [k4(2.500, 3, 10.500, 18, 3), k4(15, 3, 6.500, 10, 2.500, yari), k4(15, 15, 6.500, 6, 2.500, yari)],
+    takvim: [k4(3, 4.500, 18, 17, 4.500, yari), ['path', {d: 'M7.500 4.500h9A4.500 4.500 0 0 1 21 9v.5H3V9a4.500 4.500 0 0 1 4.500-4.500z', ...tam}], cz('M8 2.600v3M16 2.600v3', 2.200), k4(12.800, 13.200, 4.700, 4.700, 1.500)],
+    akis: [['path', {d: 'M3 16.500L8.500 11l4 3L21 5.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', ...yari}], cz('M3 15.500L8.500 10l4 3L21 4.500', 2.600)],
+    sehir: [k4(2.500, 11, 6, 10.500, 1.600, yari), k4(9.500, 2.500, 6, 19, 1.600), k4(16.500, 8, 5.500, 13.500, 1.600, yari)],
+    kavanoz: [k4(6.500, 2, 11, 3.400, 1.500), k4(4, 7, 16, 15, 4.500, yari), ['path', {d: 'M4 14.500q4-2.200 8 0t8 0v3a4.500 4.500 0 0 1-4.500 4.500h-7A4.500 4.500 0 0 1 4 17.500z', ...tam}]],
+  };
+  const gorSimge = (g) => s('svg', {class: 'gik', viewBox: '0 0 24 24', 'aria-hidden': 'true'}, ...SIMGE[g].map(([t, o]) => s(t, o)));
   const SIRA = Object.keys(TUR);
   let no = 0; // clipPath adları tekrar etmesin
   const yazi = (z) => Tema.yeter(Tema.oku(z, Tema.s.koyu), z);
@@ -167,5 +179,5 @@ window.Gorunum = (c) => {
     if (t === 'sehir') return o(s('circle', {cx: 120, cy: 16, r: 7, fill: on, opacity: 0.8}), [[14, 34], [38, 50], [62, 62], [86, 42], [110, 26]].map(([x, b], i) => [q(x, 74 - b, 20, b, R[(i + 3) % 6], 2), Array.from({length: Math.floor(b / 11) * 2}, (_, n) => q(x + 4 + n % 2 * 7, 79 - b + Math.floor(n / 2) * 10, 4.5, 5.5, n % 3 ? '#fff3b8' : '#14141c', 1, n % 3 ? 1 : 0.25))]), s('path', {d: 'M8 75H134', stroke: on, 'stroke-width': 2.5, opacity: 0.6}));
     return o(q(26, 6, 34, 7, act, 3), q(20, 16, 46, 62, on, 11, 0.14), q(22, 58, 42, 18, R[0], 8), q(22, 48, 42, 16, R[1], 0), q(22, 40, 42, 9, R[2], 0), s('rect', {x: 20, y: 16, width: 46, height: 62, rx: 11, fill: 'none', stroke: on, 'stroke-width': 2.5}), [0, 1, 2].map((i) => [q(78, 26 + i * 16, 8, 8, R[i], 2), q(90, 27 + i * 16, 36 - i * 8, 6, on, 3, 0.7)]));
   }
-  return {TUR, SIRA, cizer: {kutu, takvim, akis, sehir, kavanoz}, onizle, seri};
+  return {gorSimge, TUR, SIRA, cizer: {kutu, takvim, akis, sehir, kavanoz}, onizle, seri};
 };

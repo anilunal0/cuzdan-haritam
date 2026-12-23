@@ -61,7 +61,7 @@ window.Gundem = (c) => {
       const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, class: 'ggr', role: 'img', 'aria-label': `${x.birim} bugüne göre ${tek ? isa(son[1]) : `${isa(son[0])} ile ${isa(son[2])} arasında`} olabilir`},
         s('defs', {}, s('clipPath', {id: 'gust'}, s('rect', {x: 0, y: 0, width: W, height: Math.max(0, y0)})), s('clipPath', {id: 'galt'}, s('rect', {x: 0, y: y0, width: W, height: Math.max(0, H - y0)}))),
         ...izg.map((n) => s('g', {class: n ? 'giz' : 'giz sfr'}, s('line', {x1: 6, x2: W - SAG, y1: Y(1 + n / 100), y2: Y(1 + n / 100)}), s('text', {x: W - SAG + 8, y: Y(1 + n / 100) + 4}, n ? isa(1 + n / 100) : 'Bugün'))),
-        !tek && s('path', {d: bant, class: 'gyk', 'clip-path': 'url(#gust)'}), !tek && s('path', {d: bant, class: 'gas', 'clip-path': 'url(#galt)'}), s('path', {d: yol(1), class: tek ? 'gor tk' : 'gor'}),
+        !tek && s('path', {d: bant, class: 'gyk', 'clip-path': 'url(#gust)'}), !tek && s('path', {d: bant, class: 'gas', 'clip-path': 'url(#galt)'}), s('path', {d: yol(1), class: tek ? 'gorta kalin' : 'gorta'}),
         bk && s('line', {x1: X(N) - 4, x2: X(N) - 4, y1: Y(bk[0]), y2: Y(bk[1]), class: 'gbn'}),
         s('text', {x: 6, y: H - 6, class: 'gtr'}, 'Bugün'), s('text', {x: W - SAG, y: H - 6, class: 'gtr', 'text-anchor': 'end'}, VADE.find((y) => y[0] === vade)[1] + ' sonra'), im);
       const tut = (e) => { const r = svg.getBoundingClientRect(), i = Math.round(((e.clientX - r.left) / r.width * W - 6) / (W - SAG - 6) * N); yaz(Math.max(0, Math.min(N, i))); };
