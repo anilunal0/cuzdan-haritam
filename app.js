@@ -831,7 +831,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '7.0';
+const SURUM = '7.1';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -944,14 +944,15 @@ addEventListener('tema', () => { sahneAnahtar = ''; B.sifirla(); if (D.hazir) ci
 
 // ---------- Birikim ----------
 const GR = window.Gorunum({h, s, ik, AZ, tl, kisa, yuz, gunAd, gunK, ayAd, ekleGun, bugun, boy, top_, grupla, sim, renk});
-let AN = null, BL = null, RS = null, YK = null; // çözümleme ve bildirim modülleri, aşağıda kurulur
-const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, bellekli, boy, sakin, ham, satirA, ayarAc: () => ayarAc(), kisa, kartSatirlari, kartDonem,
+let AN = null, BL = null, RS = null, YK = null, GN = null; // çözümleme ve bildirim modülleri, aşağıda kurulur
+const B = window.Birikim({h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, bellekli, boy, sakin, ham, satirA, ayarAc: () => ayarAc(), kisa, gundem: (p) => GN && GN.kart(p), kartSatirlari, kartDonem,
   ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 AN = window.Analiz({h, ik, IK, $, G, AZ, tl, kisa, yuz, ad, renk, sim, fis, gunAd, gunK, ayAd, AYLAR, GUNLER, ekleGun, ekleAy, bugun, top_, grupla, kez, donemler, ayVeri, bellekli, satir, pencere, kapat, firmaAc, katAc, ekleAc, kilit, B, Tema});
+GN = window.Gundem({h, ik, IK, D, tl, yuz, gunAd, bugun, yerel, pencere, B, Fiyat, ciz: () => { if (G.mod === 'birikim') sakin(() => ciz()); }, Tema});
 RS = window.Risk({h, ik, IK, G, D, tl, yuz, ham, ad, fis, renk, gunAd, ayAd, top_, grupla, bugun, donemler, ayVeri, bellekli, ayarlar, ayarYaz: (o) => ayarYaz(o), pencere, kapat, tost, firmaAc, listeAc, Sinif, Goruntu});
 YK = window.Yukle({h, ik, IK, $, D, G, KAT, ad, sim, renk, fis, tl, ham, gunAd, ayAd, ekleAy, bugun, yerel, bankaSimge, Ekstre, BKOD, ayarlar, kaydet, kategoriYaz, pencere, kapat, ciz: (x) => ciz(x), tost, sor, para, hataP, goster, ayarAc: () => ayarAc(), ekleAc, yukleForm, kartDonem, kural, tahmin, kartSatirlari, hamEl, sabitler, topluSil,
   sonDonem: (id) => eller().filter((x) => id.includes(x.belge)).map((x) => x.donem).sort().pop()});
-BL = window.Bildirim({RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki});
+BL = window.Bildirim({GN, RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki});
 function modSec(m) {
   if (G.mod === m) return; G.mod = m; yerel.yaz('mod', m); G.sekme = 'ozet'; G.kat = null; sahneAnahtar = ''; B.sifirla(); $('#sahne').replaceChildren();
   if (scrollY > 0) scrollTo(0, 0); ciz(true); if (m === 'birikim') setTimeout(() => B.gerek(), 60);

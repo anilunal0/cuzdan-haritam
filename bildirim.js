@@ -2,7 +2,7 @@
 // Hepsi cihazdaki kayıtlardan hesaplanır, dışarıya veri gönderilmez.
 window.Bildirim = (c) => {
   'use strict';
-  const {RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki} = c;
+  const {GN, RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki} = c;
   // tür: [ad, açıklama, simge]
   const TUR = {
     risk: ['Riskli harcamalar', 'Banka kesintisi, abonelik ve fatura artışı, çift çekim, tanınmayan işlem', 'uyari'],
@@ -10,7 +10,7 @@ window.Bildirim = (c) => {
     limit: ['Limit ve gelir', 'Kategori limiti ya da gelir dolmaya yaklaşınca', 'limit'],
     artis: ['Ortalama üstü harcama', 'Son üç ay ortalamasını belirgin aşan alanlar', 'gelis'],
     kontrol: ['Kategoriler', 'Kategorisi belirsiz kalan işyerleri', 'kategori'],
-    birikim: ['Birikim ve fiyat', 'Fiyat alarmı, sert günlük değişim ve hedef', 'piyasa'],
+    birikim: ['Birikim ve fiyat', 'Fiyat alarmı, sert günlük değişim, görünüm ve hedef', 'piyasa'],
     hatirlat: ['Hatırlatmalar', 'Yeni ekstre, ay özeti ve yedekleme', 'zil'],
   };
   const IKN = {kategori: 'M4 5h10l6 7-6 7H4V5zM8.500 12h.01', takvim: IK.gun, limit: IK.limit || IK.gelis, gelis: 'M4 18l6-7 4 4 6-9M15 6h5v5', uyari: 'M12 4l9 16H3L12 4zM12 10v4M12 17h.01', piyasa: IK.piyasa, zil: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4'};
@@ -64,6 +64,7 @@ window.Bildirim = (c) => {
     const p = B.portfoy(), fy = Fiyat.durum().son;
     for (const a of alarmlar()) { const f = Fiyat.al(a.v); if (f && B.V[a.v] && (a.yon === 'ust' ? f.al >= a.f : f.al <= a.f)) ek('birikim', 3, `al-${a.id}`, `Fiyat alarmı: ${B.V[a.v][0]}`, `Alış fiyatı ${fyt(f.al)} TL. Belirlediğiniz ${fyt(a.f)} TL seviyesinin ${a.yon === 'ust' ? 'üstünde' : 'altında'}.`, () => { modSec('birikim'); sekme('firma'); }, 'Piyasayı aç'); }
     if (fy && fy.t.slice(0, 10) === b) { const g = new Map(); for (const v of p.acik) { const f = Fiyat.al(v.k); if (f && f.deg != null && Math.abs(f.deg) >= 2) g.set(B.ALTIN.has(v.k) ? 'Altın' : v.ad, f.deg); } for (const [a, dg] of g) ek('birikim', 2, `gd-${b}-${a}-${dg > 0 ? 1 : 0}`, `${a} bugün ${yuz(Math.abs(dg) / 100)} ${dg > 0 ? 'yükseldi' : 'düştü'}`, `Birikiminizin güncel değeri ${tl(p.deger)} TL.`, () => modSec('birikim'), 'Portföyü aç'); }
+    for (const x of GN.degisen(p)) ek('birikim', 2, `gn-${x.t}-${x.g}`, `${x.ad} görünümü değişti`, `${x.yon > 0 ? 'Artık yükseltici etkenler ağır basıyor' : x.yon < 0 ? 'Artık düşürücü etkenler ağır basıyor' : 'Etkenler artık karışık'}. ${x.ozet}`, () => { modSec('birikim'); GN.ac(x.g); }, 'Nedenleri gör');
     const hd = ayarlar().hedef; if (hd && hd.tutar > 0 && p.deger > 0) { const o = p.deger / hd.tutar, s = [1, 0.75, 0.5, 0.25].find((x) => o >= x); if (s) ek('birikim', s === 1 ? 2 : 1, `hd-${hd.tutar}-${s}`, s === 1 ? 'Birikim hedefinize ulaştınız' : `Birikim hedefinizin ${yuz(s)} kadarı tamam`, `${tl(p.deger)} TL / ${tl(hd.tutar)} TL`, () => modSec('birikim'), 'Portföyü aç'); }
     // Yedek
     if (D.belgeler.size > 2) { const y = ayarlar().yedek; if (!y || kalanGun(y) < -30) ek('hatirlat', 1, `yd-${b.slice(0, 7)}`, y ? 'Son yedeğin üzerinden bir ay geçti' : 'Henüz yedek almadınız', 'Kayıtlar yalnızca bu cihazda durur. Telefon değişirse ya da tarayıcı verileri silinirse yedek olmadan geri getirilemez.', yedekAl, 'Yedek indir'); }

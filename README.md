@@ -12,6 +12,7 @@ Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, m
 - Bildirimler: ödeme günü, limit, ortalama üstü harcama, çift çekim, zam, fiyat alarmı; takvim (.ics) hatırlatıcısı
 - Çevrimdışı çalışma, CSV dışa aktarma
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
+- Görünüm: varlıkları etkileyen gelişmeler, kurum beklentileri ve olası oynama aralığı (`gundem.json`, 8 günden eskiyse yön gösterilmez). Yatırım tavsiyesi değildir
 - Hazır temalar, kullanıcı teması oluşturma, yılbaşı ve yağmur efektleri
 - Öğretici, tutar gizleme, tarihe göre değişen varsayılan tema (15 Aralık - 6 Ocak: Yılbaşı)
 - Kuyumcu fiyatı (Altınkaynak düzeyine oranlanır, `kuyumcu.json`) ya da serbest piyasa seçeneği

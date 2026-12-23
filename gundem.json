@@ -1,0 +1,298 @@
+{
+ "t": "2026-12-23 11:30",
+ "grup": {
+  "altin": {
+   "ad": "Altın",
+   "ozet": "Fed'in faiz artışları ve güçlü dolar ons altını baskılıyor. Merkez bankası alımları ve TL'nin değer kaybı gram altını destekliyor.",
+   "etken": [
+    {
+     "y": -1,
+     "g": 3,
+     "b": "Fed faizi %4,00-4,25'e çıkardı, 2027 için yeni artışlar öngörüyor",
+     "a": "Faiz yükselince getirisi olmayan altının cazibesi azalır.",
+     "t": "2026-12-09",
+     "k": {
+      "ad": "Forbes",
+      "u": "https://www.forbes.com/sites/conormurray/2026/12/09/fed-dashes-hopes-of-gold-rally-after-signaling-more-interest-rate-hikes/"
+     }
+    },
+    {
+     "y": -1,
+     "g": 2,
+     "b": "Dolar endeksi 106,2'ye yükseldi",
+     "a": "Ons altın dolarla fiyatlanır, dolar güçlenince genellikle geriler.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Posta",
+      "u": "https://www.posta.com.tr/galeri/altin-neden-dusuyor-altin-daha-fazla-dusecek-mi-yukselecek-mi-gram-altinda-kritik-esik-asildi-3078738"
+     }
+    },
+    {
+     "y": -1,
+     "g": 1,
+     "b": "Altın fonlarından kasımda 1,6 milyar dolar çıktı",
+     "a": "Dört aylık giriş dönemi sona erdi.",
+     "t": "2026-11-30",
+     "k": {
+      "ad": "Dünya Altın Konseyi",
+      "u": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12"
+     }
+    },
+    {
+     "y": 1,
+     "g": 2,
+     "b": "Merkez bankaları üçüncü çeyrekte 321 ton altın aldı",
+     "a": "Resmî alımlar talebi ayakta tutuyor.",
+     "t": "2026-11-03",
+     "k": {
+      "ad": "Dünya Altın Konseyi",
+      "u": "https://www.gold.org/"
+     }
+    },
+    {
+     "y": 1,
+     "g": 2,
+     "b": "Ankete göre dolar 12 ay sonra 61,89 TL",
+     "a": "Kur yükseldikçe gram altının TL fiyatı da artar.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "TCMB anketi, Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi"
+     }
+    },
+    {
+     "y": 0,
+     "g": 1,
+     "b": "İran savaşı iki yönde etkiliyor",
+     "a": "Güvenli liman talebini artırırken petrol ve enflasyon üzerinden faiz artışı beklentisini de güçlendiriyor.",
+     "t": "2026-11-17",
+     "k": {
+      "ad": "Euronews",
+      "u": "https://tr.euronews.com/2026/11/17/altin-ve-gumus-fiyatlari-guclu-dolar-ve-faiz-beklentileriyle-bir-yili-askin-surenin-dibind"
+     }
+    }
+   ],
+   "beklenti": {
+    "b": "Ons altın, 2027 sonu",
+    "br": "$",
+    "simdi": 3620,
+    "alt": 4500,
+    "ust": 5000,
+    "m": "Goldman Sachs 4.650, UBS 5.000 dolar bekliyor.",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "investingLive",
+     "u": "https://investinglive.com/commodities/gold-price-forecasts-for-2027-big-banks-see-4-500-to-5-000-by-the-end-of-the-year/"
+    }
+   },
+   "karne": {
+    "m": "Goldman Sachs 2026 sonu için yaklaşık 4.900 dolar öngörmüştü. Ons altın 22 Aralık'ta 3.620 dolar dolayındaydı.",
+    "k": {
+     "ad": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/news/goldman-sachs-quietly-revamps-gold-173300541.html"
+    }
+   },
+   "oynak": {
+    "v": 27.12,
+    "m": "Cboe altın oynaklık endeksi, 18 Aralık",
+    "k": {
+     "ad": "Cboe",
+     "u": "https://www.cboe.com/us/indices/dashboard/gvz/"
+    }
+   }
+  },
+  "gumus": {
+   "ad": "Gümüş",
+   "ozet": "Altını baskılayan etkenler gümüşte daha sert hissediliyor. Bankalar tahminlerini düşürdü, ama hâlâ bugünün üstünde.",
+   "etken": [
+    {
+     "y": -1,
+     "g": 3,
+     "b": "Fed faizi %4,00-4,25'e çıkardı, 2027 için yeni artışlar öngörüyor",
+     "a": "Yüksek faiz ve güçlü dolar değerli metalleri baskılar.",
+     "t": "2026-12-09",
+     "k": {
+      "ad": "Forbes",
+      "u": "https://www.forbes.com/sites/conormurray/2026/12/09/fed-dashes-hopes-of-gold-rally-after-signaling-more-interest-rate-hikes/"
+     }
+    },
+    {
+     "y": -1,
+     "g": 2,
+     "b": "Dört büyük banka 2027 gümüş tahminini düşürdü",
+     "a": "Arz fazlası ve güneş enerjisi sektöründe azalan talep gerekçe gösterildi.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "aktiencheck",
+      "u": "https://aktiencheck.de/en/artikel/silberpreis-prognose-2027-22-12-2026"
+     }
+    },
+    {
+     "y": 1,
+     "g": 2,
+     "b": "Ankete göre dolar 12 ay sonra 61,89 TL",
+     "a": "Kur yükseldikçe gram gümüşün TL fiyatı da artar.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "TCMB anketi, Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi"
+     }
+    }
+   ],
+   "beklenti": {
+    "b": "Ons gümüş, 2027 sonu",
+    "br": "$",
+    "simdi": 41.74,
+    "alt": 50,
+    "ust": 90,
+    "m": "En düşük Commerzbank, en yüksek UBS. Aralığın genişliği belirsizliği gösterir.",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "aktiencheck",
+     "u": "https://aktiencheck.de/en/artikel/silberpreis-prognose-2027"
+    }
+   },
+   "oynak": {
+    "v": 49.36,
+    "m": "Cboe gümüş oynaklık endeksi, 18 Aralık",
+    "k": {
+     "ad": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/%5EGVZ/"
+    }
+   }
+  },
+  "usd": {
+   "ad": "ABD doları",
+   "ozet": "Ankete katılanlar kurun yıl boyunca yükselmesini bekliyor. Yüksek TL faizi artışın hızını sınırlıyor.",
+   "etken": [
+    {
+     "y": 1,
+     "g": 3,
+     "b": "Ankette 12 ay sonrası dolar beklentisi 61,89 TL'ye çıktı",
+     "a": "67 katılımcının beklentisi önceki ay 60,77 TL idi.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "TCMB anketi, Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi"
+     }
+    },
+    {
+     "y": 1,
+     "g": 1,
+     "b": "Fed faizi %4,00-4,25'e çıkardı",
+     "a": "ABD faizinin yükselmesi doları dünya genelinde güçlendirir.",
+     "t": "2026-12-09",
+     "k": {
+      "ad": "Forbes",
+      "u": "https://www.forbes.com/sites/conormurray/2026/12/09/fed-dashes-hopes-of-gold-rally-after-signaling-more-interest-rate-hikes/"
+     }
+    },
+    {
+     "y": -1,
+     "g": 2,
+     "b": "TCMB politika faizini %36'da tuttu",
+     "a": "Yüksek TL faizi döviz talebini azaltır, kur artışını yavaşlatır.",
+     "t": "2026-12-10",
+     "k": {
+      "ad": "Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/merkez-bankasi-yilin-son-toplantisinda-politika-faizini-yuzde-36-da-sabit-tuttu"
+     }
+    }
+   ],
+   "beklenti": {
+    "b": "Dolar/TL, 12 ay sonra",
+    "br": "TL",
+    "simdi": 51.46,
+    "alt": 61.89,
+    "ust": 61.89,
+    "m": "Beklenen artış yaklaşık %20. Aynı ankette 12 aylık enflasyon beklentisi %24,11.",
+    "t": "2026-12-11",
+    "k": {
+     "ad": "TCMB anketi, Forbes Türkiye",
+     "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi"
+    }
+   }
+  },
+  "eur": {
+   "ad": "Euro",
+   "ozet": "Euro dolar karşısında zayıf, TL karşısında ise kur beklentisi destekliyor.",
+   "etken": [
+    {
+     "y": 1,
+     "g": 2,
+     "b": "Ankete göre TL'nin değer kaybı sürecek",
+     "a": "12 ay sonrası dolar beklentisi 61,89 TL; bu, euronun TL fiyatını da yukarı iter.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "TCMB anketi, Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi"
+     }
+    },
+    {
+     "y": 1,
+     "g": 1,
+     "b": "Avrupa Merkez Bankası faizi %2,75'e çıkardı",
+     "a": "Faiz artışı euroyu destekler.",
+     "t": "2026-12-17",
+     "k": {
+      "ad": "Exchange Rates UK",
+      "u": "https://www.exchangerates.org.uk/news/48010/2026-12-19-euro-forecast-ecb-rate-hike-may-not-stop-further-euro-losses-says-ing.html"
+     }
+    },
+    {
+     "y": -1,
+     "g": 2,
+     "b": "ING ocakta euro/dolarda 1,05-1,07 aralığını olası görüyor",
+     "a": "ABD faizinin daha yüksek olması euroyu dolar karşısında zayıflatıyor.",
+     "t": "2026-12-19",
+     "k": {
+      "ad": "Exchange Rates UK",
+      "u": "https://www.exchangerates.org.uk/news/48010/2026-12-19-euro-forecast-ecb-rate-hike-may-not-stop-further-euro-losses-says-ing.html"
+     }
+    }
+   ],
+   "beklenti": {
+    "b": "Euro/dolar, 2027 sonu",
+    "br": "$",
+    "simdi": 1.0684,
+    "alt": 1.05,
+    "ust": 1.25,
+    "m": "17 bankanın ortanca beklentisi 1,15 dolar.",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "aktiencheck",
+     "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+    }
+   }
+  }
+ },
+ "olay": [
+  {
+   "t": "2027-01-21",
+   "b": "TCMB faiz kararı",
+   "e": [
+    "usd",
+    "eur",
+    "altin",
+    "gumus"
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "b": "Fed faiz kararı",
+   "e": [
+    "altin",
+    "gumus",
+    "usd",
+    "eur"
+   ]
+  },
+  {
+   "t": "2027-02-04",
+   "b": "Avrupa Merkez Bankası faiz kararı",
+   "e": [
+    "eur"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: uygulama dosyaları cihazda saklanır. Sayfanın kendisi her zaman önce ağdan istenir, böylece yeni sürüm hemen gelir.
 const V = new URL(self.location).searchParams.get('v') || '0', AD = 'cuzdan-' + V;
-const DOSYA = ['tema', 'depo', 'siniflandir', 'ekstre', 'goruntu', 'fiyat', 'birikim', 'efekt', 'gorunum', 'analiz', 'risk', 'bildirim', 'yukle', 'app'].map((x) => `${x}.js?v=${V}`), SABIT = ['pdf.min.js', 'pdf.worker.min.js', 'ikon.svg', 'ikon-192.png', 'ikon-180.png', 'manifest.webmanifest'];
+const DOSYA = ['tema', 'depo', 'siniflandir', 'ekstre', 'goruntu', 'fiyat', 'birikim', 'efekt', 'gorunum', 'analiz', 'risk', 'gundem', 'bildirim', 'yukle', 'app'].map((x) => `${x}.js?v=${V}`), SABIT = ['pdf.min.js', 'pdf.worker.min.js', 'ikon.svg', 'ikon-192.png', 'ikon-180.png', 'manifest.webmanifest'];
 const kok = new URL('./', self.location).href, bilinen = new Set([...DOSYA, ...SABIT].map((x) => kok + x));
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(AD).then((c) => c.addAll(['./', ...DOSYA, ...SABIT].map((x) => new Request(x, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((x) => x.startsWith('cuzdan-') && x !== AD).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
