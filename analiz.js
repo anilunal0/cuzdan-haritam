@@ -71,31 +71,6 @@ window.Analiz = (c) => {
     return h('section', {class: 'bol', id: 'dznB'}, h('p', {class: 'mut'}, `Her ay yinelenen ${l.length} ödeme, ayda ${tl(t)} TL, yılda yaklaşık ${tl(t * 12)} TL.`), h('div', {}, l.slice(0, 12).map((x) => satir({kat: x.kat, ad: x.ad, alt: x.sonraki ? `Sıradaki ${gunAd(x.sonraki)} dolayında` : `Ayın ${x.gun}. günü dolayında`, t: x.t, yan: Math.abs(x.f) >= 1 && Math.abs(x.f) / x.once >= 0.02 ? `${artiEksi(x.f)} TL` : 'aynı', git: () => firmaAc(x.ad)}))));
   }
 
-  // ---------- Ay özeti ----------
-  function hikaye(donem) {
-    const v = ayVeri(donem), k = kiyas(donem + '|kat'), d = $('#ogr'), al = v.r.filter((x) => x.tur === 'alis'), kt = grupla(v.r, (x) => x.kat)[0], sik = [...grupla(al, (x) => x.firma)].sort((a, b) => b.k - a.k || b.t - a.t)[0], gun = grupla(v.r.filter((x) => x.tarih >= v.bas && x.tarih <= v.gunSon), (x) => x.tarih)[0], art = k.n ? k.l.filter((x) => onemli(x) && x.f > 0)[0] : null, aza = k.n ? k.l.filter((x) => onemli(x) && x.f < 0)[0] : null, hs = al.filter((x) => [0, 6].includes(new Date(x.tarih + 'T00:00:00Z').getUTCDay())), kalan = v.maas - v.toplam, p = B.portfoy();
-    if (!al.length) return; let i = 0;
-    const buyuk = (m, r) => h('strong', {class: 'hkb', st: r ? {color: r} : {}}, m), sembol = (x) => h('i', {class: 'hks', st: {'--k': renk(x)}}, sim(x)), hz = (n) => Tema.yeter(n > 0 ? '#ffb0a6' : '#7fe3a6', Tema.s.hero, 4);
-    const S_ = [
-      [`${ayAd(donem)} özeti`, () => [h('p', {}, 'Bu dönem toplam'), buyuk(`${tl(v.toplam)} TL`), h('p', {}, `${kez(v.r)} işlemde harcadınız${v.maas ? `, gelirinizin ${yuz(v.toplam / v.maas)} kadarı` : ''}.`), h('div', {class: 'hkc'}, grupla(v.r, (x) => x.kat).filter((x) => x.t > 0).map((x, n) => h('i', {st: {background: renk(x.ad), flex: `${x.t} 0 0`, '--n': n}})))]],
-      k.n && ['Ortalamanıza göre', () => { const f = k.toplam - k.ort; return [h('p', {}, `${donemYazi(k)} ${tl(k.ort)} TL harcadınız. Bu dönem`), buyuk(Math.abs(f) < 1 ? 'aynı düzeyde' : `${tl(Math.abs(f))} TL ${f > 0 ? 'fazla' : 'az'}`, hz(f)), sutunlar(k)]; }],
-      kt && ['En çok harcanan alan', () => [sembol(kt.ad), buyuk(ad(kt.ad)), h('p', {}, `${tl(kt.t)} TL ile toplam harcamanızın ${yuz(kt.t / (v.toplam || 1))} kadarı.`)]],
-      sik && sik.k > 1 && ['En sık uğradığınız yer', () => [sembol(sik.kat), buyuk(sik.ad), h('p', {}, `${sik.k} işlem, toplam ${tl(sik.t)} TL. İşlem başına ${tl(sik.t / sik.k)} TL.`)]],
-      gun && gun.t > 0 && ['En yoğun gününüz', () => [buyuk(gunAd(gun.ad)), h('p', {}, `${GUNLER[new Date(gun.ad + 'T00:00:00Z').getUTCDay()]} günü ${tl(gun.t)} TL harcadınız.`), hs.length > 0 && h('p', {}, `Harcamalarınızın ${yuz(top_(hs) / (top_(al) || 1))} kadarı hafta sonuna denk geldi.`)]],
-      (art || aza) && ['Değişenler', () => [art && h('div', {class: 'hkd'}, sembol(art.kat), h('p', {}, h('b', {}, `${ad(art.kat)}: ${tl(art.f)} TL fazla`), cumle(art))), aza && h('div', {class: 'hkd'}, sembol(aza.kat), h('p', {}, h('b', {}, `${ad(aza.kat)}: ${tl(-aza.f)} TL az`), cumle(aza)))]],
-      [kalan > 0 && v.maas ? 'Geriye kalan' : 'Dönem tamamlandı', () => [v.maas > 0 && buyuk(kalan >= 0 ? `${tl(kalan)} TL` : `${tl(-kalan)} TL aşım`, hz(-kalan)), h('p', {}, v.maas ? kalan >= 0 ? `Gelirinizin ${yuz(kalan / v.maas)} kadarı harcanmadı.` : 'Harcamanız gelirinizi aştı. Karşılaştırma bölümünden artan alanlara bakabilirsiniz.' : 'Aylık gelirinizi Ayarlar bölümünden eklerseniz geriye ne kaldığını da görürsünüz.'), p && p.deger > 0 && h('p', {}, `Birikiminizin güncel değeri ${tl(p.deger)} TL.`)]],
-    ].filter(Boolean);
-    const bit = () => { d.close(); d.classList.remove('hky'); d.setAttribute('aria-label', 'Öğretici'); kilit(); }, git = (n) => { const y = i + n; if (y >= S_.length) { bit(); return; } if (y >= 0) { i = y; yaz(); } };
-    function yaz() {
-      const [b, f] = S_[i]; for (const [a, x] of Object.entries(Tema.s.v)) d.style.setProperty(a, x);
-      d.replaceChildren(h('div', {class: 'ous'}, h('div', {class: 'hkp', role: 'img', 'aria-label': `${i + 1} / ${S_.length}`}, S_.map((_, n) => h('i', {class: n <= i ? 'ac' : ''}))), h('button', {type: 'button', class: 'yu', 'aria-label': 'Özeti kapat', onclick: bit}, ik(IK.kapa))),
-        h('div', {class: 'ogv hkv', onclick: (e) => git(e.clientX < innerWidth * 0.3 ? -1 : 1)}, h('h2', {}, b), f()),
-        h('div', {class: 'oal'}, h('div', {class: 'cift iki'}, i > 0 ? h('button', {type: 'button', class: 'dug osa', onclick: () => git(-1)}, 'Geri') : null, h('button', {type: 'button', class: 'dug', onclick: () => git(1)}, i === S_.length - 1 ? 'Bitir' : 'Devam'))));
-    }
-    d.onpointerdown = d.onpointerup = null; d.oncancel = (e) => { e.preventDefault(); bit(); }; d.onclose = () => kilit(); d.classList.add('hky'); d.setAttribute('aria-label', 'Ay özeti'); d.onkeydown = (e) => { const y = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (y && d.classList.contains('hky')) git(y); };
-    yaz(); if (!d.open) { kilit(true); d.tabIndex = -1; d.showModal(); d.focus(); }
-  }
-  const hikayeDug = (v) => kez(v.r) > 0 && h('button', {type: 'button', class: 'hkg', onclick: () => hikaye(v.donem)}, h('span', {class: 'hko'}, grupla(v.r, (x) => x.kat).filter((x) => x.t > 0).slice(0, 3).map((x) => h('i', {st: {background: renk(x.ad)}}, sim(x.ad)))), h('span', {}, h('b', {}, `${kisaAy(v.donem)} özetiniz`), h('span', {class: 'mut kk'}, 'Dönemi birkaç ekranda gözden geçirin')), ik(IK.sag));
   const katCumle = (v, kat) => { const k = kiyas(v.donem + '|kat'); if (!k.n) return null; const x = k.l.find((y) => y.ad === kat); if (!x) return null; const f = x.f; return h('p', {}, h('b', {}, Math.abs(f) < 1 ? 'Ortalamanızla aynı.' : `Ortalamanızdan ${tl(Math.abs(f))} TL ${f > 0 ? 'fazla' : 'az'}.`), ` ${k.n > 1 ? `Son ${k.n} ayda ` : ''}${k.n > 1 ? cumle(x).replace(/^Ortalama/, 'ortalama').replace(/^Önceki aylarda/, 'bu kategoride') : cumle(x)}`); };
-  return {kiyas, onemli, cumle, bolum, tumu, duzenli, duzenliBolum, hikaye, hikayeDug, katCumle, donemYazi};
+  return {kiyas, onemli, cumle, bolum, tumu, duzenli, duzenliBolum, sutunlar, katCumle, donemYazi};
 };
