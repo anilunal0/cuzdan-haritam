@@ -27,12 +27,12 @@
     }
     return g;
   }
-  // ---------- TÜRK teması: Harcama'da Boğaz ve çay, Birikim'de Anıtkabir ve bozkurt ----------
+  // ---------- TÜRK teması: Harcama'da Boğaz ve çay, Birikim'de Anıtkabir ve ay yıldız ----------
   const yol = (d, f, o = {}) => s('path', {d, fill: f, ...o}), cizgi = (d, r_, w = 1.2, o = {}) => s('path', {d, fill: 'none', stroke: r_, 'stroke-width': w, 'stroke-linecap': 'round', ...o});
   // Hazır çizimler turk.js içindedir. Renk geçişleri ayrı ve gizlenmeyen bir svg'de durur, yoksa bazı tarayıcılar uygulamaz.
   const cizim = (sinif, kutu, ad, hiza = 'xMidYMax meet') => { const x = new DOMParser().parseFromString(`<svg xmlns="${NS}" class="${sinif}" viewBox="${kutu}" preserveAspectRatio="${hiza}" aria-hidden="true">${window.TurkCizim[ad]}</svg>`, 'image/svg+xml').documentElement; return document.importNode(x, true); };
   const tanimlar = () => cizim('tnm', '0 0 1 1', 'tanim');
-  // Sayfanın sonundaki bozkurt sahnesi
+  // Sayfanın sonundaki ay yıldızlı gece
   function altSahne() { const p = document.getElementById('panel'), e = p.querySelector('.ksh'); if (tur !== 'turk') { if (e) e.remove(); } else if (!e) p.append(cizim('ksh', '0 0 390 280', 'sahne', 'xMidYMid slice')); }
   function bogaz() {
     const KO = '#4d121b', KO2 = '#702029', KR = '#fdeedb', g = s('svg', {class: 'mnz hrc', viewBox: '0 0 390 150', preserveAspectRatio: 'xMidYMax slice'});
@@ -71,7 +71,7 @@
   function kur() {
     tur = document.documentElement.dataset.efekt; W = hero.clientWidth; H = Math.max(hero.clientHeight, W === kW ? kH : 0); kW = W; kH = H; const o = Math.min(1.5, devicePixelRatio || 1), var_ = tuvalli();
     tuval.hidden = !var_; tuval.width = var_ ? W * o : 1; tuval.height = var_ ? H * o : 1; tuval.style.height = H + 'px'; c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, W, H);
-    sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk krk', '0 0 512 512', 'kurt')] : []));
+    sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk ayk', '0 0 268 200', 'ayy')] : []));
     const n = Math.min(60, Math.round(W * H / 5200)); p = tur === 'kar' ? Array.from({length: n}, () => kar(r(0, H))) : tur === 'yagmur' ? Array.from({length: n}, () => damla(r(0, H))) : []; cam = tur === 'yagmur' ? Array.from({length: 20}, camD) : [];
     altSahne();
     if (tuvalli()) { ciz(0); basla(); }

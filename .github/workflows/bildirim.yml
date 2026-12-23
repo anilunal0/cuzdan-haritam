@@ -1,0 +1,23 @@
+# Günde bir kez, uygulamayı ekleyen telefona boş bir "uyan" sinyali gönderir.
+# Bildirimin içeriğini telefon kendi kayıtlarından hazırlar; burada harcama verisi bulunmaz ve gönderilmez.
+# Telefonun adresi, deponun gizli ayarlarında TELEFON adıyla durur.
+name: Günlük bildirim
+on:
+  schedule:
+    - cron: '47 16 * * *' # Türkiye saatiyle 19.47, bildirim 20.00 dolayında ulaşır
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: bildirim
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/gonder.mjs
+        env:
+          TELEFON: ${{ secrets.TELEFON }}
+          ELLE: ${{ github.event_name == 'workflow_dispatch' }}

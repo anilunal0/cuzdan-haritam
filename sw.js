@@ -23,3 +23,25 @@ self.addEventListener('fetch', (e) => {
   if (bilinen.has(r.url)) e.respondWith(caches.open(AD).then((c) => c.match(r).then((m) => m || fetch(r).then((y) => { if (y.ok) c.put(r, y.clone()); return y; }))));
 });
 self.addEventListener('notificationclick', (e) => { e.notification.close(); e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then((l) => l.length ? l[0].focus() : self.clients.openWindow('./'))); });
+// ---------- Günlük bildirim ----------
+// Dışarıdan yalnızca boş bir sinyal gelir. İçerik, uygulamanın son açılışında cihazda sakladığı özetten burada seçilir.
+const BV = 'bildirim-veri', gunNo = (t) => Math.round(Date.parse(t) / 864e5), iki = (n) => String(n).padStart(2, '0'), yerelGun = (d) => `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`;
+const AY = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
+const oku = async (c, k) => { try { return await (await c.match(k)).json(); } catch { return null; } };
+function sec(v, dr, simdi) {
+  const b = yerelGun(simdi), sn = yerelGun(new Date(+simdi + 36e5)) + 'T' + iki(new Date(+simdi + 36e5).getHours()) + ':' + iki(simdi.getMinutes()), l = [];
+  for (const x of v.hat || []) if (x.t <= sn && !dr[x.id]) l.push({...x, b: 'Hatırlatma: ' + x.b});
+  for (const x of v.ol || []) if (x.t === b && !dr[x.id]) l.push(x);
+  if (v.tekrar) for (const x of v.ac || []) if (!dr[x.id] || gunNo(b) - gunNo(dr[x.id]) >= v.tekrar) l.push(x);
+  if (l.length) return l.slice(0, 3);
+  const s = (v.tar || []).find((x) => x.t > b), k = s ? gunNo(s.t) - gunNo(b) : 0, eski = gunNo(b) - gunNo(v.y) > 35;
+  return [{id: 'gunluk', b: eski ? 'Yeni ekstrenizi ekleme zamanı' : 'Bugün ilgilenmeniz gereken bir şey yok', m: [s && `Sıradaki: ${s.b}, ${k === 1 ? 'yarın' : `${+s.t.slice(8)} ${AY[+s.t.slice(5, 7) - 1]}`}.`, eski ? 'Uygulamayı bir süredir açmadınız.' : v.oz].filter(Boolean).join(' ') || 'Cüzdan günlük denetimini yaptı.'}];
+}
+async function gunluk() {
+  const c = await caches.open(BV), v = await oku(c, './veri'), dr = await oku(c, './durum') || {}, simdi = new Date();
+  const l = v ? sec(v, dr, simdi) : [{id: 'gunluk', b: 'Cüzdan', m: 'Güncel özet için uygulamayı açın.'}];
+  await Promise.all(l.map((x) => self.registration.showNotification(x.b, {body: x.m || '', tag: x.id, renotify: true, icon: 'ikon-192.png', lang: 'tr'})));
+  const b = yerelGun(simdi); for (const x of l) if (x.id !== 'gunluk') dr[x.id] = b; for (const [k, t] of Object.entries(dr)) if (gunNo(b) - gunNo(t) > 120) delete dr[k];
+  await c.put('./durum', new Response(JSON.stringify(dr)));
+}
+self.addEventListener('push', (e) => { e.waitUntil(gunluk().catch(() => self.registration.showNotification('Cüzdan', {body: 'Güncel özet için uygulamayı açın.', tag: 'gunluk', icon: 'ikon-192.png', lang: 'tr'}))); });

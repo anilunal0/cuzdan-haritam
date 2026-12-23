@@ -14,8 +14,9 @@ Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, m
 - Excel tablosu (.xlsx): önce ekranda önizleme, sonra kaydedilecek yeri seçerek kaydetme ya da paylaşma
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
 - Görünüm: varlıkları etkileyen gelişmeler sade bir neden zinciriyle, bugünkü fiyata göre yüzde değişim grafiği (1 ay, 3 ay, 1 yıl), kurum beklentileri (`gundem.json`, 8 günden eskiyse yön gösterilmez). Altın ve gümüşte aralık piyasa oynaklık göstergesinden, orta çizgi TCMB anketindeki dolar beklentisinden hesaplanır. Yatırım tavsiyesi değildir
-- TÜRK teması: dantel, kilim motifleri, Boğaz ve çay, Anıtkabir ve bozkurt
+- TÜRK teması: dantel, kilim motifleri, Boğaz ve çay, Anıtkabir ve ay yıldız
 - Telefona ekleme ve bildirim açma için adım adım anlatım
+- Günlük bildirim: `.github/workflows/bildirim.yml` günde bir kez kayıtlı telefona içeriksiz bir sinyal gönderir, bildirimi telefon kendi kayıtlarından hazırlar. Telefonun adresi `TELEFON` adlı gizli ayardadır
 - Ay özeti: yeni dönem yüklendiğinde ana ekranda açılan, okunduktan birkaç gün sonra ayrıntılara taşınan kartlı özet
 - Fatura ve abonelik değişimleri, saat seçerek Hatırlat, işlem yapılmayan önemli bildirimlerin yinelenmesi, eski hatırlatmaların kendiliğinden silinmesi
 - Harcama ve Birikim arasında sağa sola kaydırarak geçiş
@@ -32,7 +33,3 @@ Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gram
 Görsel okuma: [Tesseract.js](https://github.com/naptha/tesseract.js) ve Türkçe dil verisi (Apache 2.0), `ocr/` klasöründe; yalnızca ilk kullanımda iner.
 
 PDF okuma: [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0).
-
-## Çizimler
-
-TÜRK temasındaki uluyan kurt silueti: Lorc, [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Renklendirildi, yele ve sahne eklendi. Diğer çizimler bu uygulama için yapıldı.
