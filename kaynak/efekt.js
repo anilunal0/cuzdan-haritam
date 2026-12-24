@@ -71,22 +71,6 @@
     const k = document.createElement('div'), d = document.createElement('div'), a = desen(['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9772b'], 0.4), b = desen(['#ffd98a', '#e9a94d', '#fff0cc', '#e8b04b'], 0.5);
     k.className = 'mhr'; a.className = 'mh1'; b.className = 'mh2'; d.append(a, b); k.append(d); yerles(k); return k;
   }
-  // Banknot temasında alt menü: ekleme düğmesinin çevresinde yuva açılan, içi banknot dalgalarıyla örülü bir şerit.
-  // Harcama'da ön yüzün mürekkepleri ve yuvarlak hatlar, Birikim'de petrol üstüne altın yaldız ve külçe köşeleri kullanılır.
-  function menu() {
-    const nav = document.getElementById('nav'); nav.querySelector('.nvd')?.remove(); if (tur !== 'muhur') return;
-    const w = nav.clientWidth, Y = nav.clientHeight, o = Math.min(3, devicePixelRatio || 1), m = w / 2, k = document.createElement('div'), z = tohum(); k.className = 'nvd'; k.setAttribute('aria-hidden', 'true'); z();
-    const p1 = 5 + Math.floor(z() * 4), p2 = 2 + Math.floor(z() * 2), f0 = z() * 6.28;
-    const yol = (x, q, r_) => { x.beginPath(); x.moveTo(r_ + q, q); x.lineTo(m - 47, q); x.bezierCurveTo(m - 38, q, m - 31 - q, q + 0.6, m - 33.6 - q, 8 + q); x.arc(m, 21, 36 + q, Math.PI + 0.369, -0.369, true); x.bezierCurveTo(m + 31 + q, q + 0.6, m + 38, q, m + 47, q); x.lineTo(w - r_ - q, q); x.arcTo(w - q, q, w - q, r_ + q, r_); x.lineTo(w - q, Y - r_ - q); x.arcTo(w - q, Y - q, w - r_ - q, Y - q, r_); x.lineTo(r_ + q, Y - q); x.arcTo(q, Y - q, q, Y - r_ - q, r_); x.lineTo(q, r_ + q); x.arcTo(q, q, r_ + q, q, r_); x.closePath(); };
-    const yuz = (sinif, zemin, murek, r_, koyuluk, cer) => {
-      const e = document.createElement('canvas'), x = e.getContext('2d'), gr = (l, a) => { const g = x.createLinearGradient(0, 0, w, a ? Y : 0); l.forEach((q, i) => g.addColorStop(i / (l.length - 1), q)); return g; }; e.className = sinif; e.width = w * o; e.height = Y * o; x.scale(o, o);
-      x.save(); yol(x, 0, r_); x.clip(); x.fillStyle = gr(zemin, true); x.fillRect(0, 0, w, Y); // Çizgiler ayrı katmanda çizilir, yazıların geçtiği yerde söner.
-      const e2 = document.createElement('canvas'), l = e2.getContext('2d'), sn = l.createLinearGradient(0, 0, 0, Y); e2.width = e.width; e2.height = e.height; l.scale(o, o); l.strokeStyle = gr(murek); l.lineWidth = 0.7; l.globalAlpha = koyuluk; [[0, 1], [0.45, 0.9], [0.56, 0.16], [0.8, 0.16], [0.95, 1]].forEach(([q, a]) => sn.addColorStop(q, `rgba(0,0,0,${a})`));
-      for (const [A, a1, a2, C, s_] of [[30, p1, p2, 18, 1], [17, p1 * 2, p2 + 1, 10, -1]]) for (let i = 0; i < C; i++) { l.beginPath(); for (let t = 0; t <= w; t += 2) { const u = t / w * 6.2832, y = Y / 2 + A * (0.62 + 0.38 * Math.cos(a2 * u + f0)) * Math.sin(a1 * u * s_ + i / C * 6.2832); l[t ? 'lineTo' : 'moveTo'](t, y); } l.stroke(); }
-      l.globalAlpha = 1; l.globalCompositeOperation = 'destination-in'; l.fillStyle = sn; l.fillRect(0, 0, w, Y); x.drawImage(e2, 0, 0, w, Y); x.restore(); yol(x, 1.25, r_ - 1); x.strokeStyle = cer; x.lineWidth = 1.5; x.stroke(); return e;
-    };
-    k.append(yuz('nv1', ['#a5dccd', '#abd0f1', '#c8b8f0', '#f0b6cb', '#f8c8a4'], ['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9772b'], 32, 0.3, 'rgba(255,255,255,.75)'), yuz('nv2', ['#0f4a56', '#0b3a44', '#082a33'], ['#e9a94d', '#ffe2a0', '#e9a94d', '#ffe2a0', '#e9a94d'], 20, 0.24, 'rgba(244,189,85,.6)')); nav.prepend(k);
-  }
   // Baloncuklara tema dokunuşu: yılbaşında top süsü, yağmurda damla parlaklığı.
   window.Efekt = {desen: (r, k) => desen(r, k), susle(ic, yr) {
     if (tur === 'yok' || yr < 16) return;
@@ -107,7 +91,7 @@
     tuval.hidden = !var_; tuval.width = var_ ? W * o : 1; tuval.height = var_ ? H * o : 1; tuval.style.height = H + 'px'; c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, W, H);
     sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk ayk', '0 0 268 200', 'ayy')] : tur === 'muhur' ? [muhur()] : []));
     const n = Math.min(60, Math.round(W * H / 5200)); p = tur === 'kar' ? Array.from({length: n}, () => kar(r(0, H))) : tur === 'yagmur' ? Array.from({length: n}, () => damla(r(0, H))) : []; cam = tur === 'yagmur' ? Array.from({length: 20}, camD) : [];
-    altSahne(); menu();
+    altSahne();
     if (tuvalli()) { ciz(0); basla(); }
   }
   function yildiz(q) { c.save(); c.translate(q.x, q.y); c.rotate(q.d); c.strokeStyle = `rgba(255,255,255,${q.a})`; c.lineWidth = 1.1; c.beginPath(); const b = q.b * 1.75; for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3, x = Math.cos(a) * b, y = Math.sin(a) * b; c.moveTo(-x, -y); c.lineTo(x, y); } c.stroke(); c.restore(); }

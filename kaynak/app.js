@@ -844,7 +844,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '9.6';
+const SURUM = '9.7';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1093,7 +1093,7 @@ const NAV = {harcama: [['ozet', 'Özet', 'ozet'], ['gun', 'Günler', 'gun'], ['f
 let navMod = '';
 function kabuk() {
   Tema.bolumSec(G.mod);
-  const br = G.mod === 'birikim'; $('#hero').classList.toggle('br', br); $('#nav').dataset.bolum = G.mod;
+  const br = G.mod === 'birikim'; $('#hero').classList.toggle('br', br);
   document.querySelectorAll('#mod [data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === G.mod)));
   if (navMod !== G.mod) { navMod = G.mod; const d = document.querySelectorAll('#nav [data-s]'); NAV[G.mod].forEach(([, a, i], n) => d[n].replaceChildren(ik(IK[i]), a)); $('#ekle').setAttribute('aria-label', br ? 'Birikim ekle' : 'Kayıt ekle'); }
   document.querySelectorAll('#nav [data-s]').forEach((b) => { if (b.dataset.s === G.sekme) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
