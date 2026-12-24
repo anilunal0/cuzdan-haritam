@@ -332,7 +332,8 @@ function onceki(v) { const dl = donemler(), o = dl[dl.indexOf(v.donem) - 1], y =
 // ---------- Orta alan görünümleri ve kısa bilgiler ----------
 const gorAyar = () => { const a = ayarlar().orta || {}, acik = GR.SIRA.filter((g) => !(a.kapali || []).includes(g)); return {acik: acik.length ? acik : ['balon'], bilgi: a.bilgi || ['fark', 'ortalama', 'zirve']}; };
 const gorSec = () => { const {acik} = gorAyar(); return acik.includes(G.gor) ? G.gor : acik[0]; };
-function gorKoy(g) { G.gor = g; yerel.yaz('gor', g); ciz(); }
+// Görünüm değişince yalnız üst alan çizilir; alttaki bölümler aynı kalır, yeniden canlanmaz.
+function gorKoy(g) { G.gor = g; yerel.yaz('gor', g); if (G.mod === 'harcama' && G.ay && donemler().includes(G.ay) && $('#ic').childNodes.length) ustCiz(ayVeri(G.ay)); else ciz(); }
 const gunAc = (t, v) => { const l = v.r.filter((x) => x.tarih === t && (!G.kat || x.kat === G.kat)), g = grupla(l, () => t)[0], [b, ...k] = gunDetay(t, g); pencere([b, G.kat && h('span', {}, ad(G.kat))], k); };
 const kalanAc = (o) => pencere([h('h2', {}, o.ad), h('span', {}, `Toplam ${tl(o.t)} TL`)], h('div', {}, o.kalan.map((x) => satir({kat: x.kat, ad: x.ad, alt: `${x.k} işlem`, t: x.t, yan: 'TL', git: () => { kapat(); if (G.kat) setTimeout(() => firmaAc(x.ad), 260); else katAc(x.kat); }}))));
 // ad, açıklama, (dönem) => [değer, alt yazı, dokununca] ya da null
@@ -843,7 +844,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '9.2';
+const SURUM = '9.3';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -858,15 +859,15 @@ function temaEsitle() {
   if (t.id !== s_.id || t.hareket !== s_.hareket || JSON.stringify(oz || null) !== JSON.stringify(s_.ozel || null)) Tema.uygula({...t, ozel: oz});
 }
 function ayarAc() {
-  const a = ayarlar(), son = a.yedek ? gunAd(a.yedek) : 'Hiç alınmadı', acilis = {son: 'Son kullanılan', harcama: 'Harcama', birikim: 'Birikim'}[a.acilis || 'son'];
+  const a = ayarlar(), son = yedekL[0] ? yedekZ(yedekL[0].z) : 'Hiç alınmadı', acilis = {son: 'Son kullanılan', harcama: 'Harcama', birikim: 'Birikim'}[a.acilis || 'son'];
   pencere([h('h2', {}, 'Ayarlar')], [
     grup('Görünüm', satirA('tema', 'Tema', temaBul(temaKayit().id).ad, temaAc), anahtarA('gozk', 'Tutarları gizle', 'Ekrandaki tutarlar nokta olarak gösterilir', gizli, gizle), satirA('ozet', 'Harcama görünümleri', GR.TUR[gorSec()][0], gorunumAc), anahtarA('efekt', 'Hareketli efektler', 'Kar, yağmur ve TÜRK teması animasyonları', temaKayit().hareket, (x) => temaKoy({hareket: x})), satirA('ev', 'Açılış bölümü', acilis, acilisAc)),
     grup('Bildirimler', satirA('zil', 'Bildirim ayarları', '', () => BL.ayarlari(ayarAc)), satirA('gun', 'Takvim hatırlatıcısı', '', () => BL.takvimAc(ayarAc))),
     grup('Harcama', satirA('gelir', 'Aylık gelir', a.maas ? tl(a.maas) + ' TL' : 'Girilmedi', gelirAc), satirA('yenile', 'Sabit ödemeler', YK.acikS().length ? String(YK.acikS().length) : 'Yok', () => YK.sabitAc()), satirA('yildiz', 'Favori kategoriler', String(favKat().length), favAc), satirA('limit', 'Kategori limitleri', (a.limitler || []).length ? String(a.limitler.length) : 'Yok', limitAc), satirA('kural', 'Kategori kuralları', (a.kurallar || []).length ? String(a.kurallar.length) : 'Yok', kuralAc)),
     grup('Birikim', satirA('yildiz', 'Favori fiyatlar', String(B.favF().length), () => B.favFiyatAc(ayarAc)), satirA('hedef', 'Birikim hedefi', a.hedef ? tl(a.hedef.tutar) + ' TL' : 'Belirlenmedi', () => B.hedefAc(ayarAc)), B.yoksay().length > 0 && satirA('kuyumA', 'Yok sayılan kart alımları', String(B.yoksay().length), B.yoksayAc)),
     grup('Yardım', satirA('ogren', 'Öğreticiyi göster', '', () => { kapat(); setTimeout(ogretici, 240); }), !BL.evde() && satirA('ev', 'Telefonunuza ekleyin', '', () => evAc())),
-    grup('Veri ve yedekleme', satirA('indir', 'Yedek al', son, yedekAl), donemler().length > 0 && satirA('belge', 'Excel tablosu', '', () => excelAc()), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
-    h('p', {class: 'mut kk alt_'}, 'Kayıtlarınız yalnızca bu telefonda durur. Uygulamayı silerseniz onlar da silinir, düzenli yedek alın. PDF’ler yedeğe girmez.', h('br'), h('br'), `Cüzdan, sürüm ${SURUM}`),
+    grup('Veri ve yedekleme', satirA('indir', 'Yedek al', son, yedekAl), satirA('kule', 'Yedekler', yedekL.length ? 'Haftalık' : '', yedekler), donemler().length > 0 && satirA('belge', 'Excel tablosu', '', () => excelAc()), h('label', {class: 'ayr'}, h('i', {class: 'ai'}, ik(IK.yukle)), h('span', {}, 'Yedekten geri yükle'), h('span', {class: 'dgr'}), ik(IK.sag), h('input', {type: 'file', id: 'geriYukle', accept: '.json,application/json', onchange: yedekVer})), satirA('cop', 'Tüm verileri sil', '', hepsiniSil, 'teh')),
+    h('p', {class: 'mut kk alt_'}, 'Kayıtlarınız yalnızca bu telefonda durur. Haftada bir kendiliğinden yedeklenir. Uygulamayı silerseniz yedekler de silinir, ara sıra Dosyalar’a bir kopya kaydedin.', h('br'), h('br'), `Cüzdan, sürüm ${SURUM}`),
   ]);
 }
 // Seçilen görünüm hemen uygulanır ve pencere kapanır; göz simgesi görünümü geçiş çubuğundan çıkarır.
@@ -881,9 +882,35 @@ function gorunumAc() {
 }
 function gizle(x) { gizli = typeof x === 'boolean' ? x : !gizli; yerel.yaz('gizli', gizli ? '1' : '0'); $('#goz').replaceChildren(ik(gizli ? IK.gozk : IK.goz)); $('#goz').setAttribute('aria-pressed', String(gizli)); sahneAnahtar = ''; B.sifirla(); ciz(); }
 const KAYIT = {paylas: 'Kaydedeceğiniz yeri açılan menüden seçtiniz.', sec: 'Dosya seçtiğiniz yere kaydedildi.', indir: 'Dosya tarayıcınızın İndirilenler klasörüne kaydedildi.'};
+// Telefonun Dosyalar bölümüne kopya. iPhone yeri kendisi sorar; web uygulaması klasör seçemez.
+async function yedekDisa() {
+  const m = window.Depo.ver(), s = await window.Tablo.ver(new Blob([m], {type: 'application/json'}), `cuzdan-yedek-${bugun()}.json`); if (!s) { tost('Dosya kaydedilmedi.'); return; }
+  const b = $('#dlg h2')?.textContent; ayarYaz({yedek: bugun()}); if (b === 'Ayarlar') ayarAc(); if (b === 'Yedekler') yedekler(); tost(s === 'paylas' ? 'Yedek dosyası hazır.' : KAYIT[s]);
+}
+// Uygulama içi yedek: "Yedek al" sorusuz kaydeder, haftada bir de kendiliğinden alınır.
+let yedekL = [];
+const HAFTA = 7 * 864e5, yedekOku = async () => { try { yedekL = await window.Yedek.liste(); } catch { yedekL = []; } return yedekL; }, yedekZ = (z) => { const t = new Date(z), g = new Date(z + 108e5).toISOString().slice(0, 10); return `${g === bugun() ? 'Bugün' : g === ekleGun(bugun(), -1) ? 'Dün' : gunAd(g)} ${t.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})}`; };
 async function yedekAl() {
-  const s = await window.Tablo.ver(new Blob([window.Depo.ver()], {type: 'application/json'}), `cuzdan-yedek-${bugun()}.json`); if (!s) { tost('Yedek alınmadı.'); return; }
-  const ac = $('#dlg h2')?.textContent === 'Ayarlar'; ayarYaz({yedek: bugun()}); if (ac) ayarAc(); tost(s === 'paylas' ? 'Yedek dosyası hazır.' : KAYIT[s]);
+  if (!D.belgeler.size) { tost('Yedeklenecek kayıt yok.'); return; } const b = $('#dlg h2')?.textContent;
+  try { await window.Yedek.al(false); } catch { tost('Yedek alınamadı. Telefonda yer kalmamış olabilir.'); return; }
+  await yedekOku(); if ($('#dlg').open && $('#dlg h2')?.textContent === b) { if (b === 'Ayarlar') ayarAc(); if (b === 'Yedekler') yedekler(); } tost('Yedek alındı.', () => yedekDisa(), 'Dosyalar’a da kaydet');
+}
+let yedekBak = 0;
+async function haftalikYedek() {
+  if (!D.hazir || !D.belgeler.size || Date.now() - yedekBak < 6e4) return; yedekBak = Date.now(); await yedekOku();
+  if (!yedekL[0] || Date.now() - yedekL[0].z >= HAFTA) { try { await window.Yedek.al(true); await yedekOku(); } catch { /* yer yoksa sonraki açılışta yeniden denenir */ } }
+}
+async function yedekler() {
+  await yedekOku(); const a = ayarlar();
+  pencere([Bilgi(h('h2', {}, 'Yedekler'), 'Son iki yedek saklanır, daha eskiler silinir. PDF’ler yedeğe girmez.')], [
+    h('button', {type: 'button', class: 'dug', onclick: yedekAl}, ik(IK.indir), 'Şimdi yedek al'),
+    yedekL.length ? h('div', {class: 'bol'}, yedekL.map((y, i) => h('section', {class: 'kutu ydk'}, h('div', {}, h('small', {class: 'mut'}, i ? 'Önceki yedek' : 'Son yedek'), h('b', {}, yedekZ(y.z)), h('span', {class: 'mut kk'}, `${y.n} kayıt, ${y.oto ? 'otomatik' : 'siz aldınız'}`)), h('button', {type: 'button', class: 'dug sa', onclick: () => yedekDon(y)}, 'Geri yükle')))) : h('p', {class: 'mut'}, 'Henüz yedek yok. İlk yedek birazdan kendiliğinden alınır.'),
+    yedekL[0] && h('p', {class: 'mut kk'}, `Sıradaki otomatik yedek ${gunAd(new Date(Math.max(yedekL[0].z + HAFTA, Date.now()) + 108e5).toISOString().slice(0, 10))} ve sonrasındaki ilk açılışta alınır.`),
+    h('section', {class: 'kutu'}, h('b', {}, 'Telefona da bir kopya kaydedin'), h('p', {class: 'mut kk'}, 'Bu yedekler uygulamanın içinde durur. Uygulama silinirse ya da telefon değişirse onlar da gider.'), h('p', {class: 'mut kk'}, a.yedek ? `Son kopya: ${gunAd(a.yedek)}` : 'Henüz kopya kaydetmediniz.'), h('button', {type: 'button', class: 'dug sa', onclick: () => yedekDisa()}, 'Dosyalar’a kaydet'))], null, ayarAc);
+}
+async function yedekDon(y) {
+  if (!await sor('Bu yedeğe dönülsün mü?', `${yedekZ(y.z)} tarihli ${y.n} kayıt geri gelir. Şu anki kayıtlarınız da yedek olarak saklanır.`, 'Geri yükle')) return;
+  try { const m = await window.Yedek.metin(y.z); await window.Yedek.al(false).catch(() => {}); window.Depo.al(m); G.ay = null; kapat(); tost('Yedek geri yüklendi.'); } catch { tost('Yedek okunamadı.'); }
 }
 // Excel tablosu: önce ekranda gösterilir, kaydedip kaydetmeyeceğine ve nereye kaydedeceğine kullanıcı karar verir.
 let excD = null;
@@ -912,7 +939,7 @@ function evAc(geri = ayarAc) {
   pencere([h('h2', {}, 'Telefonunuza ekleyin'), h('span', {}, 'Bir dakika sürer')], [
     gomulu && h('div', {class: 'kutu'}, h('b', {}, BL.ios ? 'Önce Safari’de açın' : 'Önce Chrome’da açın'), h('p', {class: 'mut kk'}, 'Şu an başka bir uygulamanın içindesiniz, buradan eklenemez.'), h('button', {type: 'button', class: 'dug sa', onclick: async () => { try { await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]); tost('Bağlantı kopyalandı. Tarayıcınıza yapıştırın.'); } catch { tost('Bağlantı kopyalanamadı.'); } }}, 'Bağlantıyı kopyala')),
     h('ol', {class: 'krl'}, l), kurIstem && h('button', {type: 'button', class: 'dug', onclick: async () => { const i = kurIstem; kurIstem = null; i.prompt(); await i.userChoice.catch(() => {}); kapat(); }}, ik(P.ekle), 'Uygulamayı yükle'),
-    BL.ios && D.belgeler.size > 0 && h('div', {class: 'kutu'}, h('b', {}, 'Kayıtlarınızı da taşıyın'), h('p', {class: 'mut kk'}, 'iPhone, ana ekrandaki uygulamanın kayıtlarını Safari’den ayrı tutar ve uygulama ilk açılışta boş görünebilir. Önce yedek alın, sonra yeni uygulamada “Yedekten geri yükle”ye dokunup bu dosyayı seçin.'), h('button', {type: 'button', class: 'dug sa', onclick: yedekAl}, ik(IK.indir), 'Yedek al'))], null, geri);
+    BL.ios && D.belgeler.size > 0 && h('div', {class: 'kutu'}, h('b', {}, 'Kayıtlarınızı da taşıyın'), h('p', {class: 'mut kk'}, 'iPhone, ana ekrandaki uygulamanın kayıtlarını Safari’den ayrı tutar ve uygulama ilk açılışta boş görünebilir. Önce yedek dosyasını kaydedin, sonra yeni uygulamada “Yedekten geri yükle”ye dokunup bu dosyayı seçin.'), h('button', {type: 'button', class: 'dug sa', onclick: () => yedekDisa()}, ik(IK.indir), 'Yedek dosyası kaydet'))], null, geri);
 }
 // Ana ekranda tek satırlık öneri: önce telefona ekleme, eklendiyse bildirim izni. Kapatılınca yeniden çıkmaz.
 function kurOneri() {
@@ -926,9 +953,9 @@ async function yedekVer(ev) {
   try { window.Depo.al(await f.text()); G.ay = null; kapat(); tost('Yedek geri yüklendi.'); } catch { tost('Geçersiz yedek dosyası.'); }
 }
 async function hepsiniSil() {
-  if (!await sor('Tüm veriler silinsin mi?', 'Harcamalar, krediler, birikimler, PDF dosyaları ve ayarlar kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Devam et')) return;
-  if (!await sor('Son onay', `${D.belgeler.size} kayıt silinecek. Yedek almadıysanız vazgeçip önce yedek indirin.`, 'Hepsini sil')) return;
-  for (const d of [...PDFLER]) await Pdf.sil(d).catch(() => {}); PDFLER.clear(); window.Depo.al('[]'); Tema.uygula({id: 'oto', hareket: true}); BL.sifirla(); G.ay = null; G.kat = null; kapat(); ciz(true); tost('Tüm veriler silindi.');
+  if (!await sor('Tüm veriler silinsin mi?', 'Harcamalar, krediler, birikimler, PDF dosyaları, yedekler ve ayarlar kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Devam et')) return;
+  if (!await sor('Son onay', `${D.belgeler.size} kayıt silinecek. Uygulama içindeki yedekler de silinir. Saklamak istiyorsanız vazgeçip önce Dosyalar’a bir kopya kaydedin.`, 'Hepsini sil')) return;
+  for (const d of [...PDFLER]) await Pdf.sil(d).catch(() => {}); PDFLER.clear(); await window.Yedek.temizle().catch(() => {}); yedekL = []; window.Depo.al('[]'); Tema.uygula({id: 'oto', hareket: true}); BL.sifirla(); G.ay = null; G.kat = null; kapat(); ciz(true); tost('Tüm veriler silindi.');
 }
 function acilisAc() {
   const s0 = ayarlar().acilis || 'son';
@@ -983,16 +1010,17 @@ addEventListener('tema', () => { sahneAnahtar = ''; B.sifirla(); if (D.hazir) ci
 
 // ---------- Birikim ----------
 const GR = window.Gorunum({h, s, ik, AZ, tl, kisa, yuz, gunAd, gunK, ayAd, ekleGun, bugun, boy, top_, grupla, sim, renk});
-let AN = null, BL = null, RS = null, YK = null, GN = null, HK = null; // çözümleme ve bildirim modülleri, aşağıda kurulur
+let AN = null, BL = null, RS = null, YK = null, GN = null, DN = null, HK = null; // çözümleme ve bildirim modülleri, aşağıda kurulur
 const B = window.Birikim({yerel, h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd, AYLAR, bugun, ekleAy, ayarlar, kaydet, pencere, kapat, tost, sor, para, hataP, goster, tarihK, secici, sayac, bellekli, boy, sakin, ham, satirA, ayarAc: () => ayarAc(), kisa, ongoru: () => GN ? GN.sekme() : [], degisim: (p) => GN && GN.degisim(p), gelisim: (p, a) => GN && GN.gelisim(p, a), yokken: (p) => GN && GN.yokken(p), kartSatirlari, kartDonem,
   ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 AN = window.Analiz({h, ik, IK, $, G, AZ, tl, kisa, yuz, ad, renk, sim, fis, gunAd, gunK, ayAd, AYLAR, GUNLER, ekleGun, ekleAy, bugun, top_, grupla, kez, donemler, ayVeri, bellekli, satir, pencere, kapat, firmaAc, katAc, ekleAc, kilit, B, Tema});
-HK = window.Hikaye({h, ik, IK, $, AZ, tl, ham, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, ekleGun, bugun, top_, grupla, kez, ayVeri, donemler, kilit, yerel, ciz: () => ciz(), AN, RS: {acik: (d) => RS.acik(d)}, B, Tema, sutunlar: AN.sutunlar}); AN.hikaye = HK.ac;
+DN = window.Denetim({tl, yuz, ad, gunAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, kez, ayVeri, donemler, bellekli, ayarlar, krediler, plan, sabitler, borcListe: (d) => borcListe(d), borcu, bankaAd, kalanGun, AN, RS: {acik: (d) => RS.acik(d), faturaOzet: (d) => RS.faturaOzet(d)}, B});
+HK = window.Hikaye({h, ik, IK, $, AZ, tl, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, bugun, grupla, kez, kilit, yerel, ciz: () => ciz(), AN, DN, Tema, sutunlar: AN.sutunlar}); AN.hikaye = HK.ac;
 GN = window.Gundem({h, s, ik, IK, D, tl, yuz, gunAd, bugun, yerel, pencere, B, Fiyat, ciz: () => { if (G.mod === 'birikim') sakin(() => ciz()); }, git: () => { if (G.mod !== 'birikim') modSec('birikim'); sekme('aylar'); }, Tema});
 RS = window.Risk({h, ik, IK, G, D, tl, yuz, ham, ad, fis, renk, gunAd, ayAd, top_, grupla, bugun, donemler, ayVeri, bellekli, ayarlar, ayarYaz: (o) => ayarYaz(o), pencere, kapat, tost, firmaAc, listeAc, Sinif, Goruntu});
 YK = window.Yukle({h, ik, IK, $, D, G, KAT, ad, sim, renk, fis, tl, ham, gunAd, ayAd, ekleAy, bugun, yerel, bankaSimge, Ekstre, BKOD, ayarlar, kaydet, kategoriYaz, pencere, kapat, ciz: (x) => ciz(x), tost, sor, para, hataP, goster, ayarAc: () => ayarAc(), ekleAc, yukleForm, kartDonem, kural, tahmin, kartSatirlari, hamEl, sabitler, topluSil,
   sonDonem: (id) => eller().filter((x) => id.includes(x.belge)).map((x) => x.donem).sort().pop()});
-BL = window.Bildirim({GN, RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki});
+BL = window.Bildirim({GN, RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl: () => yedekDisa(), limitAc, gelirAc, ciz, AN, B, Fiyat, onceki});
 // Her sekmenin kaldığı yer saklanır. kal: kullanıcı geri döndü, kaldığı yerden sürsün; değilse sayfa baştan açılır.
 let KNM = {}, YER = {};
 // Açılan sekmenin içeriği ekranın başında durur. Saklanan konum daha yukarıdaysa (üst alan açıkta kaldıysa) içeriğin başı esas alınır; ilk sekmede üst alan içeriğin parçasıdır.
@@ -1007,6 +1035,7 @@ function modSec(m, kal) {
 // Kısa süre sonra yeniden açılan uygulama da aynı yerden sürer (iPhone arka plandaki uygulamayı kapatabilir).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const yerSakla = () => { if (!D.hazir || !window.cuzdanAcik) return; konumYaz(); yerel.yaz('cuzdan-yer', JSON.stringify({z: Date.now(), ay: G.ay, gun: G.gun, mod: G.mod, KNM, YER})); };
+document.addEventListener('visibilitychange', () => { if (!arkada()) setTimeout(haftalikYedek, 2500); }); setInterval(() => { if (!arkada()) haftalikYedek(); }, 36e5);
 addEventListener('pagehide', yerSakla); document.addEventListener('visibilitychange', () => { if (document.hidden) yerSakla(); });
 function yerAl() {
   let k = null; try { k = JSON.parse(yerel.al('cuzdan-yer')); } catch { /* kayıt bozuk */ } if (!k || !(Date.now() - k.z < 30 * 60000) || k.mod !== G.mod || !k.YER || !k.KNM || !D.belgeler.size) return null;
@@ -1128,8 +1157,8 @@ function ogretici() {
 const acE = $('#acilis'); let acBitti = false;
 function acilisBit() {
   if (acBitti) return; acBitti = true;
-  sonTutar = 0; sahneAnahtar = ''; B.sifirla(); if (D.hazir) ciz(true); // giriş animasyonları kullanıcı görürken oynasın
-  document.documentElement.classList.remove('ac'); acE.classList.add('git'); setTimeout(() => { acE.remove(); if (D.hazir && !D.belgeler.size && !yerel.al('tanitim')) ogretici(); }, AZ ? 0 : 480);
+  document.documentElement.classList.remove('ac'); sonTutar = 0; sahneAnahtar = ''; B.sifirla(); if (D.hazir) ciz(true); // giriş animasyonları kullanıcı görürken oynasın
+  acE.classList.add('git'); setTimeout(haftalikYedek, 4000); setTimeout(() => { acE.remove(); if (D.hazir && !D.belgeler.size && !yerel.al('tanitim')) ogretici(); }, AZ ? 0 : 480);
 }
 // Ekran hazır olur olmaz açılır; yalnızca simge göz kırpmış gibi görünmesin diye en az yarım saniye durur.
 setTimeout(acilisBit, Math.max(60, 500 - performance.now())); acE.addEventListener('click', acilisBit); acE.addEventListener('touchmove', (e) => e.preventDefault(), {passive: false});

@@ -70,7 +70,7 @@ window.Bildirim = (c) => {
     for (const x of GN.degisen(p)) ek('birikim', 2, `gn-${x.t}-${x.g}`, `${x.ad} öngörüsü değişti`, `${x.yon > 0 ? 'Artık yukarı itenler ağır basıyor' : x.yon < 0 ? 'Artık aşağı çekenler ağır basıyor' : 'Yön artık belirsiz'}. ${x.ozet}`, () => { modSec('birikim'); GN.ac(x.g); }, 'Nedenleri gör');
     const hd = ayarlar().hedef; if (hd && hd.tutar > 0 && p.deger > 0) { const o = p.deger / hd.tutar, s = [1, 0.75, 0.5, 0.25].find((x) => o >= x); if (s) ek('birikim', s === 1 ? 2 : 1, `hd-${hd.tutar}-${s}`, s === 1 ? 'Birikim hedefinize ulaştınız' : `Birikim hedefinizin ${yuz(s)} kadarı tamam`, `${tl(p.deger)} TL / ${tl(hd.tutar)} TL`, () => modSec('birikim'), 'Portföyü aç'); }
     // Yedek
-    if (D.belgeler.size > 2) { const y = ayarlar().yedek; if (!y || kalanGun(y) < -30) ek('hatirlat', 1, `yd-${b.slice(0, 7)}`, y ? 'Son yedeğin üzerinden bir ay geçti' : 'Henüz yedek almadınız', 'Kayıtlar yalnızca bu cihazda durur. Telefon değişirse ya da tarayıcı verileri silinirse yedek olmadan geri getirilemez.', yedekAl, 'Yedek indir'); }
+    if (D.belgeler.size > 2) { const y = ayarlar().yedek; if (!y || kalanGun(y) < -30) ek('hatirlat', 1, `yd-${b.slice(0, 7)}`, y ? 'Yedeğin telefondaki kopyası bir ayı geçti' : 'Yedeğin bir kopyasını telefona kaydedin', 'Haftalık yedekler uygulamanın içinde durur. Telefon değişirse ya da uygulama silinirse yalnızca Dosyalar’daki kopyadan geri dönülebilir.', yedekAl, 'Dosyalar’a kaydet'); }
     const kp = new Set(ayar().kapali); return l.filter((x) => !kp.has(x.tur)).sort((x, y) => y.onem - x.onem);
   }
   const fyt = (n) => ham(n, n < 1000 ? 2 : 0);
