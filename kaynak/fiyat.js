@@ -65,10 +65,13 @@
     // Altınkaynak'ın saati yarım saatten eskiyse (hafta sonu ya da kesinti) ancak piyasa o fiyattan uzaklaşmadıysa kullanılır.
     const kul = A && (simdi - an(A.t) < 30 * 60000 || !bg || !uzak(A.v.gram, bg, 0.01));
     for (const k of KOD) {
-      const p = (h.T && h.T.v[k]) || (h.G && h.G.v[k]), b = beklenen(k, h), a = kul && A.v[k], e = once && once.k && once.k[k], dg = (h.T && h.T.v[dayanak(k)]) || (h.G && h.G.v[dayanak(k)]) || e, deg = dg && dg.deg != null ? dg.deg : null;
+      const p = (h.T && h.T.v[k]) || (h.G && h.G.v[k]), b = beklenen(k, h), a = kul && A.v[k], e = once && once.k && once.k[k], dT = h.T && h.T.v[dayanak(k)], dG = h.G && h.G.v[dayanak(k)];
       // Tek karşılaştırma kaynağı varsa hangisinin yanıldığına son bilinen fiyat karar verir.
       const kotu = a && b && uzak(a, b, 0.06) && (b.n > 1 || (e && uzak(a, e, 0.06)));
-      if (a && !kotu) v[k] = {al: a.al, sat: a.sat, deg}; else if (b) { v[k] = {al: yuvar(b.al), sat: yuvar(b.sat), deg}; hes.push(k); } else if (p || e) v[k] = p || e;
+      if (a && !kotu) v[k] = {al: a.al, sat: a.sat}; else if (b) { v[k] = {al: yuvar(b.al), sat: yuvar(b.sat)}; hes.push(k); } else { if (p || e) v[k] = p || e; continue; }
+      // Günlük değişim hep aynı kapanışa göre verilir. Truncgil o an yoksa son değişim fiyatla birlikte ilerletilir; Gramhane başka bir kapanışı esas alır.
+      const ayniGun = once && once.t && once.t.slice(0, 10) === new Date(simdi + 108e5).toISOString().slice(0, 10);
+      v[k].deg = dT && dT.deg != null ? dT.deg : ayniGun && e && e.deg != null ? Math.round(((1 + e.deg / 100) * orta(v[k]) / orta(e) - 1) * 1e4) / 100 : dG && dG.deg != null ? dG.deg : null;
     }
     if (kul && simdi - an(A.t) < 10 * 60000) { for (const s of ['T', 'G']) if (h[s] && Math.abs(an(h[s].t) - an(A.t)) < 10 * 60000) for (const k of KOD) { const x = A.v[k], d = h[s].v[dayanak(k)]; if (x && d && !hes.includes(k) && !uzak(x, beklenen(k, {[s]: h[s]}) || x, 0.04)) oranlar[s][k] = [x.al / orta(d), x.sat / orta(d)]; } depo(KO, oranlar); }
     return {k: v, hes, kul: !!kul && hes.length < 5};
