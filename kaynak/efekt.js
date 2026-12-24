@@ -53,8 +53,26 @@
     const cy = cizim('cayb', '-2 -34 124 170', 'cay'); for (const [k, v] of Object.entries({x: 316, y: 38, width: 74, height: 102})) cy.setAttribute(k, v); g.append(cy);
     return g;
   }
+  // ---------- Banknot teması: ince çizgili güvenlik deseni ----------
+  // Desenin biçimi bu telefonda bir kez rastgele seçilir ve hep aynı kalır; her telefonun deseni farklıdır. Harcama ve Birikim'de renkleri değişir.
+  function tohum() { let t = 0; try { t = +localStorage.getItem('cuzdan-desen'); if (!(t > 0)) { t = 1 + Math.floor(Math.random() * 1e6); localStorage.setItem('cuzdan-desen', t); } } catch { t = 4211; } let a = t; return () => { a = (a * 48271) % 2147483647; return a / 2147483647; }; }
+  // Her halka, aynı dalganın eşit aralıkla kaydırılmış ince çizgilerinden örülür; çizgiler kesiştikçe banknotlardaki dantel ortaya çıkar.
+  function desen(renkler, koyuluk) {
+    const B = 560, o = Math.min(2, devicePixelRatio || 1), e = document.createElement('canvas'), x = e.getContext('2d'), z = tohum(); e.width = e.height = B * o; x.scale(o, o); x.translate(B / 2, B / 2); z();
+    const n = 9 + Math.floor(z() * 8), gir = 4 + Math.floor(z() * 5), kat = 2 + Math.floor(z() * 2), d0 = z() * 6.28;
+    const g = x.createConicGradient ? x.createConicGradient(d0, 0, 0) : x.createLinearGradient(-B / 2, 0, B / 2, 0); [...renkler, renkler[0]].forEach((r_, i) => g.addColorStop(i / renkler.length, r_)); x.strokeStyle = g; x.lineWidth = 0.7;
+    // R: orta yarıçap, A: dalganın boyu, p: dalga sayısı, c: çizgi sayısı, q ve w: halkanın dış hattındaki yavaş dalga
+    const halka = (R, A, p, c, q, w) => { x.globalAlpha = koyuluk; for (let k = 0; k < c; k++) { const f = k / c * 6.2832; x.beginPath(); for (let i = 0; i <= 900; i++) { const t = i / 900 * 6.2832, m = 1 + w * Math.cos(q * t), y = R * m + A * m * Math.sin(p * t + f); x[i ? 'lineTo' : 'moveTo'](y * Math.cos(t), y * Math.sin(t)); } x.closePath(); x.stroke(); } };
+    halka(214, 36, n, 20, gir * 2, 0.035); halka(140, 27, n * kat, 12, gir, 0.03); halka(80, 25, n, 14, gir, 0.05); return e;
+  }
+  // Desenin ortası, baloncukların ya da külçelerin durduğu alanın ortasıdır; çizgiler yazı ve düğmelerin arkasına geçmeden söner.
+  function yerles(k = sus.querySelector('.mhr')) { const t = document.getElementById('sahne'); if (!k || !t) return; k.style.setProperty('--sy', t.offsetTop + 'px'); k.style.setProperty('--sh', t.offsetHeight + 'px'); }
+  function muhur() {
+    const k = document.createElement('div'), d = document.createElement('div'), a = desen(['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9772b'], 0.4), b = desen(['#ffd98a', '#e9a94d', '#fff0cc', '#e8b04b'], 0.5);
+    k.className = 'mhr'; a.className = 'mh1'; b.className = 'mh2'; d.append(a, b); k.append(d); yerles(k); return k;
+  }
   // Baloncuklara tema dokunuşu: yılbaşında top süsü, yağmurda damla parlaklığı.
-  window.Efekt = {susle(ic, yr) {
+  window.Efekt = {desen: (r, k) => desen(r, k), susle(ic, yr) {
     if (tur === 'yok' || yr < 16) return;
     if (tur === 'turk') { ic.append(s('circle', {r: yr * 0.92, fill: 'none', stroke: '#7a0c18', 'stroke-opacity': 0.34, 'stroke-width': Math.max(1.4, yr * 0.035), 'stroke-dasharray': `0 ${(yr * 0.92 * 2 * Math.PI / Math.max(14, Math.round(yr * 0.62))).toFixed(3)}`, 'stroke-linecap': 'round', class: 'boncuk'})); return; }
     const isilti = s('ellipse', {cx: -yr * 0.36, cy: -yr * 0.5, rx: yr * 0.26, ry: yr * 0.13, fill: '#fff', opacity: 0.62, transform: `rotate(-34 ${-yr * 0.36} ${-yr * 0.5})`});
@@ -71,7 +89,7 @@
   function kur() {
     tur = document.documentElement.dataset.efekt; W = hero.clientWidth; H = Math.max(hero.clientHeight, W === kW ? kH : 0); kW = W; kH = H; const o = Math.min(1.5, devicePixelRatio || 1), var_ = tuvalli();
     tuval.hidden = !var_; tuval.width = var_ ? W * o : 1; tuval.height = var_ ? H * o : 1; tuval.style.height = H + 'px'; c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, W, H);
-    sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk ayk', '0 0 268 200', 'ayy')] : []));
+    sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk ayk', '0 0 268 200', 'ayy')] : tur === 'muhur' ? [muhur()] : []));
     const n = Math.min(60, Math.round(W * H / 5200)); p = tur === 'kar' ? Array.from({length: n}, () => kar(r(0, H))) : tur === 'yagmur' ? Array.from({length: n}, () => damla(r(0, H))) : []; cam = tur === 'yagmur' ? Array.from({length: 20}, camD) : [];
     altSahne();
     if (tuvalli()) { ciz(0); basla(); }
@@ -99,7 +117,7 @@
   function dongu(t) { no = 0; if (!olur()) return; if (t < dur) son = t; else if (t - son > 30) { ciz(Math.min(0.06, (t - son) / 1000)); son = t; } no = requestAnimationFrame(dongu); }
   function basla() { if (!no && olur()) { son = performance.now(); no = requestAnimationFrame(dongu); } }
   new IntersectionObserver((e) => { gor = e[0].isIntersecting; basla(); }).observe(hero); document.addEventListener('visibilitychange', basla); AZ.addEventListener('change', basla);
-  let eski = ''; const bak = () => { const e_ = document.documentElement.dataset.efekt, w = hero.clientWidth, hh = hero.clientHeight, y = [e_, w, e_ === 'yok' ? 0 : w === kW ? Math.max(kH, hh) : hh].join(); if (y !== eski) { eski = y; kur(); } else basla(); };
+  let eski = ''; const bak = () => { const e_ = document.documentElement.dataset.efekt, w = hero.clientWidth, hh = hero.clientHeight, y = [e_, w, e_ === 'yok' ? 0 : w === kW ? Math.max(kH, hh) : hh].join(); if (y !== eski) { eski = y; kur(); } else { yerles(); basla(); } };
   addEventListener('tema', bak); new ResizeObserver(bak).observe(hero);
   // Yağmur temasında dokunulan yerde su halkası
   document.addEventListener('pointerdown', (e) => {

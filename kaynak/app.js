@@ -316,7 +316,7 @@ function ustCiz(v) {
   const kalan = v.maas - t;
   $('#om').textContent = G.kat ? `${kez(r) ? kez(r) + ' işlem, ' : ''}toplam harcamadaki payı ${yuz(t / (v.toplam || 1))}`
     : v.maas ? `Gelir kullanımı ${yuz(t / v.maas)}, ${kalan >= 0 ? `kalan ${tl(kalan)} TL` : `aşım ${tl(-kalan)} TL`}` : `${kez(v.r)} işlem. Gelir bilgisi Ayarlar bölümünden eklenebilir.`;
-  const gor = gorSec(); altCiz(v);
+  const gor = gorSec(); H.dataset.gor = G.kat ? 'balon' : gor; altCiz(v);
   const an = [gizli, Tema.s.id, JSON.stringify(Tema.s.v), G.ay, G.kat, gor, boy().W, boy().H, v.maas, JSON.stringify(ayarlar().limitler || 0), (onceki(v) || {}).toplam, bugun(), v.r.map((x) => x.kat + x.tarih + x.tutar).join()].join('|');
   if (an === sahneAnahtar) return; sahneAnahtar = an;
   const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: Tema.s.koyu})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
@@ -483,14 +483,14 @@ function katPanel(v) {
 // ---------- Günler ----------
 function gunler(v) {
   const g = new Map(grupla(v.r, (x) => x.tarih).map((x) => [x.ad, x])), gl = []; for (let t = v.bas; t <= v.gunSon; t = ekleGun(t, 1)) gl.push(t);
-  const enb = Math.max(1, ...[...g.values()].map((x) => x.t));
+  const enb = Math.max(1, ...[...g.values()].map((x) => x.t)), z0 = Tema.s.v['--soft'];
   if (!G.gun || !gl.includes(G.gun)) G.gun = [...g.values()].sort((a, b) => b.t - a.t)[0]?.ad || gl[0];
   const bos = (gT(v.bas).getUTCDay() + 6) % 7, sec = g.get(G.gun), taban = v.r.filter((x) => x.tarih < v.bas || x.tarih > v.gunSon);
   return [
     h('section', {class: 'bol'}, Bilgi(h('h2', {}, 'Günlük harcama'), 'Koyu renk, o gün daha çok harcadığınızı gösterir. Ayrıntı için güne dokunun.'),
       h('div', {class: 'tkv'}, 'Pt Sa Ça Pe Cu Ct Pz'.split(' ').map((x) => h('span', {}, x)), Array.from({length: bos}, () => h('span')), gl.map((t, i) => {
         const y = g.has(t) ? Math.max(0, g.get(t).t) / enb : 0, p = y ? 16 + Math.sqrt(y) * 84 : 0;
-        return h('button', {class: 'gun' + (p > 45 ? ' koy' : ''), st: {'--y': p + '%', '--n': i}, 'aria-pressed': String(t === G.gun), 'aria-label': `${gunAd(t)}, ${tl(y ? g.get(t).t : 0)} TL`, onclick: (e) => { G.gun = t; document.querySelectorAll('.gun').forEach((b) => b.setAttribute('aria-pressed', 'false')); e.currentTarget.setAttribute('aria-pressed', 'true'); $('#gunDetay').replaceChildren(...gunDetay(t, g.get(t))); }}, String(+t.slice(8)));
+        return h('button', {class: 'gun' + (p > 45 ? ' koy' : ''), st: {'--y': p + '%', '--n': i, ...(p && z0 ? {color: Tema.oku(Tema.kar(z0, Tema.s.v['--act'], p / 100), Tema.s.koyu)} : {})}, 'aria-pressed': String(t === G.gun), 'aria-label': `${gunAd(t)}, ${tl(y ? g.get(t).t : 0)} TL`, onclick: (e) => { G.gun = t; document.querySelectorAll('.gun').forEach((b) => b.setAttribute('aria-pressed', 'false')); e.currentTarget.setAttribute('aria-pressed', 'true'); $('#gunDetay').replaceChildren(...gunDetay(t, g.get(t))); }}, String(+t.slice(8)));
       }))),
     h('section', {class: 'bol', id: 'gunDetay'}, gunDetay(G.gun, sec)),
     h('section', {class: 'bol'}, Bilgi(h('h2', {}, 'Dönem içinde toplam'), 'Harcamanızın dönem boyunca nasıl biriktiğini gösterir.', taban.length > 0 && ' Dönem dışı tarihli işlemler dahil değildir.'), h('p', {class: 'mut', id: 'czAlt'}, 'Gün gün görmek için grafiğe dokunun.'), birikim(v, gl, g)),
@@ -843,7 +843,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '8.6';
+const SURUM = '9.0';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -954,13 +954,13 @@ function kuralAc() {
 }
 
 // ---------- Temalar ----------
-const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), t.efekt === 'turk' && h('span', {class: 'ontr'}), [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]].map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
+const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), t.efekt === 'turk' && h('span', {class: 'ontr'}), t.efekt === 'muhur' && h('span', {class: 'onmh'}, Efekt.desen(['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9972b'], 0.75)), (t.grup === 'Marka' ? [[0, 17, 6, 8], [2, 13, 25, 6], [3, 10, 40, 14]] : [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]]).map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
 // Tema seçilince pencere kapanır, sayfa yeni görünümüyle açılır.
 function temaSecildi(t) { kapat(); temaKoy({id: t.id}); scrollTo(0, 0); sahneAnahtar = ''; B.sifirla(); ciz(true); tost(`${t.ad} teması uygulandı.`); }
 function temaAc() {
   const sec = temaKayit().id, kart = (t, oz) => h('div', {class: 'tk'}, h('button', {type: 'button', class: 'tkb', 'aria-pressed': String(t.id === sec), onclick: () => temaSecildi(t)}, onizleme(t), h('span', {}, t.kisaAd || t.ad, t.id === sec && ik(IK.tamam))), oz && h('button', {type: 'button', class: 'yu', 'aria-label': `${t.ad} temasını düzenle`, onclick: () => temaKur(t)}, ik(IK.kalem)));
   const eski = dlg.querySelector('.temalar') ? dlg.querySelector('.dg').scrollTop : 0;
-  pencere([h('h2', {}, 'Tema')], h('div', {class: 'temalar'}, [['Temel', 'Temel'], ['Renkler', 'Renkler'], ['Özel', 'Özel temalar']].map(([g, a]) => h('section', {class: 'bol'}, h('h3', {}, a), h('div', {class: 'tkg' + (g === 'Temel' ? ' iki_' : '')}, [...(g === 'Temel' ? [{...Tema.HAZIR.find((t) => t.id === Tema.mevsim()), id: 'oto', ad: 'Otomatik', kisaAd: 'Otomatik, tarihe göre'}] : []), ...Tema.HAZIR.filter((t) => t.grup === g)].map((t) => kart(t))))),
+  pencere([h('h2', {}, 'Tema')], h('div', {class: 'temalar'}, [['Marka', 'Cüzdan teması'], ['Temel', 'Temel'], ['Renkler', 'Renkler'], ['Özel', 'Özel temalar']].map(([g, a]) => h('section', {class: 'bol'}, h('h3', {}, a), h('div', {class: 'tkg' + (g === 'Temel' ? ' iki_' : g === 'Marka' ? ' tek_' : '')}, [...(g === 'Temel' ? [{...Tema.HAZIR.find((t) => t.id === Tema.mevsim()), id: 'oto', ad: 'Otomatik', kisaAd: 'Otomatik, tarihe göre'}] : []), ...Tema.HAZIR.filter((t) => t.grup === g)].map((t) => kart(t))))),
     h('section', {class: 'bol'}, h('h3', {}, 'Temalarım'), temalarim().length > 0 && h('div', {class: 'tkg'}, temalarim().map((t) => kart(t, true))), h('button', {class: 'dug sa', type: 'button', onclick: () => temaKur()}, ik(IK.arti), 'Kendi temanızı oluşturun'))), null, ayarAc);
   dlg.querySelector('.dg').scrollTop = eski;
 }
@@ -1104,7 +1104,7 @@ function ogretici() {
   const bit = (is) => { d.close(); kilit(); if (is) setTimeout(is, 60); };
   const bal = (k, r, x, y, n) => h('i', {class: 'ob', st: {background: renk(k), color: Tema.s.koyu, width: r + 'px', height: r + 'px', left: x + 'px', top: y + 'px', '--n': n}}, sim(k));
   const kul = (ad_, t, r, n) => h('i', {class: 'ok_', st: {background: r, '--n': n}}, h('b', {}, ad_), t);
-  const tema = () => h('div', {class: 'ot'}, ['oto', 'renkli', 'siyah', 'okyanus', 'gul', 'yagmur'].map((id) => { const t = Tema.HAZIR.find((x) => x.id === (id === 'oto' ? Tema.mevsim() : id)); return h('button', {type: 'button', 'aria-pressed': String(temaKayit().id === id), onclick: () => { temaKoy({id}); yaz(); }}, onizleme(t), id === 'oto' ? 'Otomatik' : t.ad); }));
+  const tema = () => h('div', {class: 'ot'}, ['banknot', 'oto', 'renkli', 'siyah', 'okyanus', 'yagmur'].map((id) => { const t = Tema.HAZIR.find((x) => x.id === (id === 'oto' ? Tema.mevsim() : id)); return h('button', {type: 'button', 'aria-pressed': String(temaKayit().id === id), onclick: () => { temaKoy({id}); yaz(); }}, onizleme(t), id === 'oto' ? 'Otomatik' : t.ad); }));
   const S_ = [
     ['harcama', 'Hoş geldiniz', 'Harcamalarınızı ve birikiminizi tek yerden izleyin. Üyelik gerekmez, kayıtlarınız yalnızca bu cihazda kalır.', () => h('div', {class: 'olo'}, $('#logo').content.cloneNode(true))],
     ['harcama', 'Ekran görüntüsü yeter', 'Bankanızın uygulamasında hareketlerinizi açıp ekran görüntüsü alın. Harcamalar okunur ve kategorilere ayrılır. İsterseniz PDF ekstre yükleyebilir ya da “Migros 450” gibi yazabilirsiniz.', () => h('div', {class: 'obs'}, bal('yeme', 116, 92, 44, 0), bal('alisveris', 88, 12, 6, 1), bal('market', 78, 192, 0, 2), bal('yakit', 70, 22, 112, 3), bal('fatura', 58, 206, 120, 4), bal('ev', 44, 132, 164, 5))],
