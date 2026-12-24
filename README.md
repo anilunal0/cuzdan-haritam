@@ -13,7 +13,7 @@ Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, m
 - Çevrimdışı çalışma
 - Excel tablosu (.xlsx): önce ekranda önizleme, sonra kaydedilecek yeri seçerek kaydetme ya da paylaşma
 - Birikim takibi: altın, gümüş, döviz ve diğer varlıklar için canlı fiyatla değerleme, kâr/zarar, hedef ve gelişim
-- Görünüm: varlıkları etkileyen gelişmeler sade bir neden zinciriyle, bugünkü fiyata göre yüzde değişim grafiği (1 ay, 3 ay, 1 yıl), kurum beklentileri (`gundem.json`, 8 günden eskiyse yön gösterilmez). Altın ve gümüşte aralık piyasa oynaklık göstergesinden, orta çizgi TCMB anketindeki dolar beklentisinden hesaplanır. Yatırım tavsiyesi değildir
+- Görünüm: gün, ay ve yıl seçimine göre tek bir genel görüş. Dört göstergenin ağırlıklı ortalamasıdır: fiyatın gidişatı (canlı fiyat ve `piyasa.json` geçmişi), haberler, yorumcular ve kurumlar, geçmişte benzer durumlar (`gundem.json`). Araştırma eskidiğinde (gün 3, ay 10, yıl 45 gün) yön gösterilmez. Uygulama kapalıyken geçen günlerin fiyatları jsDelivr üzerindeki açık `currency-api` kayıtlarından, haber başlıkları rss2json üzerinden Anadolu Ajansı ve Bloomberg HT akışlarından alınır; bu isteklerde kullanıcı verisi gönderilmez. Yatırım tavsiyesi değildir
 - TÜRK teması: dantel, kilim motifleri, Boğaz ve çay, Anıtkabir ve ay yıldız
 - Telefona ekleme ve bildirim açma için adım adım anlatım
 - Günlük bildirim: `.github/workflows/bildirim.yml` günde bir kez kayıtlı telefona içeriksiz bir sinyal gönderir, bildirimi telefon kendi kayıtlarından hazırlar. Telefonun adresi `TELEFON` adlı gizli ayardadır

@@ -217,8 +217,8 @@ window.Birikim = (c) => {
     return [
       oneri(p),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
-      kzOzet(p),
       c.gundem(p),
+      kzOzet(p),
       hedefKart(p),
       p.oran != null && h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.'),
     ];

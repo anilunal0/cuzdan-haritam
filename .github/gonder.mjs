@@ -7,6 +7,9 @@ if (!l.length) {
   const m = 'TELEFON gizli ayarı henüz eklenmemiş. Uygulamada Ayarlar > Bildirim ayarları > Günlük bildirim adımlarını izleyin.';
   console.log(process.env.ELLE === 'true' ? `::error::${m}` : `::notice::${m}`); process.exit(process.env.ELLE === 'true' ? 1 : 0);
 }
+// GitHub zamanlanmış görevleri saatlerce geciktirebilir; gece bildirim gönderilmez.
+const saat = +new Intl.DateTimeFormat('tr-TR', {hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Istanbul'}).format(new Date());
+if (process.env.ELLE !== 'true' && !process.env.DENEME && (saat < 9 || saat >= 22)) { console.log(`::notice::Görev geç başladı (saat ${saat}), gece bildirim gönderilmedi.`); process.exit(0); }
 let hata = 0;
 for (const [i, s] of l.entries()) {
   const n = `${i + 1}. telefon`;

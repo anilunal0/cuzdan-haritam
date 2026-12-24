@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const {transform} = await import(process.env.ESBUILD || 'esbuild'), K = dirname(fileURLToPath(import.meta.url)), kok = join(K, '..');
 const v = process.argv[2]; if (!/^\d+$/.test(v || '')) throw new Error('sürüm numarası gerekli');
 // Sıra önemli: app.js en sonda hepsini bağlar. tema.js sayfanın içine girer, renkler ilk çizimden önce hazır olur.
-const SIRA = ['depo', 'tablo', 'siniflandir', 'ekstre', 'goruntu', 'fiyat', 'birikim', 'turk', 'efekt', 'gorunum', 'analiz', 'hikaye', 'risk', 'gundem', 'bildirim', 'yukle', 'app'];
+const SIRA = ['depo', 'tablo', 'siniflandir', 'ekstre', 'goruntu', 'fiyat', 'birikim', 'turk', 'efekt', 'gorunum', 'analiz', 'hikaye', 'risk', 'piyasa', 'gundem', 'bildirim', 'yukle', 'app'];
 const js = async (t) => (await transform(t, {loader: 'js', minify: true, target: 'safari15.4', charset: 'utf8', legalComments: 'none'})).code.trim();
 yaz(join(kok, 'app.js'), await js("'use strict';\n" + SIRA.map((x) => oku(join(K, x + '.js'), 'utf8')).join('\n;\n')) + '\n');
 const tema = await js(oku(join(K, 'tema.js'), 'utf8'));
