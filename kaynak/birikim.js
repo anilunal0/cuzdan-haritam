@@ -121,13 +121,20 @@ window.Birikim = (c) => {
     kaydet('ayarlar', {...ayarlar(), favoriFiyat: var_ ? l.filter((x) => x !== k) : [...l, k]}); tost(`${V[k][0]} ${var_ ? 'favorilerden çıkarıldı' : 'favorilere eklendi'}.`); return true;
   }
   const NOT = {ajda: '22 ayar bileziğin gram fiyatıdır. Kuyumcu, satarken işçilik ekleyebilir.', bilezik: 'Gram fiyatıdır. Kuyumcu, satarken işçilik ekleyebilir.', platin: 'Kuyumcu fiyatı yayımlanmıyor, serbest piyasa fiyatı gösterilir.'};
+  // Kaynak karşılaştırması. Güncelliği doğrulanamayan kaynağın eski fiyatı gösterilmez, yerine durumu yazılır; pencere açıkken yeni veriyle yenilenir.
+  const KDR = {bekle: 'Okunuyor', yok: 'Veri alınamadı', eski: 'Güncel veri alınamadı', ayri: 'Diğerleriyle uyuşmuyor'};
+  function kiyas(k) {
+    const g = h('tbody'), yaz = () => g.replaceChildren(...Fiyat.kaynaklar(k).map(([a, d, z, x]) => h('tr', {}, h('th', {scope: 'row'}, a, z && h('small', {}, z)), d === 'ok' ? [h('td', {}, fyt(x.al)), h('td', {}, fyt(x.sat))] : h('td', {colspan: 2, class: 'kdr'}, KDR[d]))));
+    const dinle = () => { if (g.isConnected) yaz(); else removeEventListener('fiyat', dinle); }; addEventListener('fiyat', dinle); yaz();
+    return h('details', {class: 'fkr'}, h('summary', {}, 'Kaynakları karşılaştır', ik('M6 9l6 6 6-6')), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Kaynak', 'Alış', 'Satış'].map((x) => h('th', {scope: 'col'}, x)))), g));
+  }
   function fiyatAc(k) {
-    const f = Fiyat.al(k), v = favF().includes(k); if (!f) return; const l = Fiyat.kaynaklar(k), e = portfoy().acik.find((x) => x.k === k);
+    const f = Fiyat.al(k), v = favF().includes(k); if (!f) return; const e = portfoy().acik.find((x) => x.k === k);
     pencere([h('h2', {}, V[k][0]), h('span', {}, `1 ${V[k][1]}, ${saatYazi()[1]}`)], [
       Bilgi(h('h3', {}, 'Fiyat'), 'Alış, siz bozdururken kuyumcunun ödediği; satış, siz alırken ödediğiniz fiyattır.'),
       h('dl', {class: 'bil'}, [['Alış', `${c.ham(f.al, 2)} TL`], ['Satış', `${c.ham(f.sat, 2)} TL`], f.deg != null && ['Bugünkü değişim', degis(f), yon(f.deg)], e && ['Sizde', `${mik(e.m)} ${V[k][1]}, ${tl(e.deger)} TL`]].filter(Boolean).map(([a, y, r]) => h('div', {}, h('dt', {}, a), h('dd', {class: r || ''}, y)))),
       NOT[k] && h('p', {class: 'mut kk'}, NOT[k]),
-      l.length > 1 && h('details', {class: 'fkr'}, h('summary', {}, 'Kaynakları karşılaştır', ik('M6 9l6 6 6-6')), h('table', {class: 'fiy'}, h('thead', {}, h('tr', {}, ['Kaynak', 'Alış', 'Satış'].map((x) => h('th', {scope: 'col'}, x)))), h('tbody', {}, l.map(([a, z, x]) => h('tr', {}, h('th', {scope: 'row'}, a, h('small', {}, z)), h('td', {}, fyt(x.al)), h('td', {}, fyt(x.sat))))))),
+      Fiyat.kaynaklar(k).length > 1 && kiyas(k),
       h('div', {class: 'cift'}, h('button', {class: 'dug sa', type: 'button', onclick: () => { if (favDegis(k)) kapat(); }}, ik(IK.yildiz), v ? 'Çıkar' : 'Favoriye ekle'), h('button', {class: 'dug', type: 'button', onclick: () => ekleAc(null, null, {varlik: k})}, 'Birikim ekle'))]);
   }
   // Fiyatların kaynağı, fiyat türü ve kuyumcuların kendi sayfaları
@@ -137,7 +144,8 @@ window.Birikim = (c) => {
       h('div', {class: 'hap duz'}, [['kuyumcu', 'Kuyumcu'], ['serbest', 'Serbest piyasa']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(t === k), onclick: () => { Fiyat.turSec(k); ciz(); kaynakAc(); }}, a))),
       h('p', {}, t === 'kuyumcu' ? 'Altınkaynak’ın canlı alış ve satış fiyatlarıdır. Bozdururken ve alırken karşılaşacağınız fiyata en yakın olan budur.' : 'Borsadaki fiyattır. Kuyumcuda geçerli değildir, alış ve satış arası çok dardır.'),
       t === 'kuyumcu' && h('p', {}, 'Her güncellemede Truncgil ve Gramhane ile karşılaştırılır. Altınkaynak’a ulaşılamazsa ya da fiyatı diğerlerine uymuyorsa, fiyat bu iki kaynağın ortalamasından hesaplanır.'),
-      h('dl', {class: 'bil'}, Fiyat.hal().map(([a, x]) => h('div', {}, h('dt', {}, a), h('dd', {class: x && !x.ok ? 'aza' : ''}, !x ? 'Henüz okunmadı' : x.ok ? `${x.t.slice(11, 16)} fiyatı okundu` : `Şu an okunamıyor (${x.n})`)))),
+      h('dl', {class: 'bil'}, Fiyat.hal().map(([a, x, d, z, u]) => h('div', {}, h('dt', {}, a), h('dd', {class: d === 'yok' || d === 'eski' || u ? 'aza' : ''}, d === 'bekle' ? 'Okunuyor' : d === 'eski' ? `Güncel veri alınamadı, son veri ${z}` : d === 'yok' ? `Veri alınamadı${x && x.n ? ` (${x.n})` : ''}` : u ? 'Diğerleriyle uyuşmuyor' : `Güncel, ${z}`)))),
+      t === 'kuyumcu' && h('p', {class: 'mut kk'}, 'Güncel olmayan kaynak hesaba katılmaz.'),
       Fiyat.deneme() > 0 && h('p', {class: 'mut kk'}, `Son deneme ${new Date(Fiyat.deneme()).toLocaleTimeString('tr-TR')}, ${evUyg() ? 'ana ekran uygulaması' : 'tarayıcı'}.`),
       h('p', {class: 'mut kk'}, 'Uygulama açıkken yarım dakikada bir yenilenir. Banka ve diğer kuyumcuların fiyatı farklı olabilir.'),
       h('div', {class: 'cift'}, dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'), dis('https://www.haremaltin.com/', 'Harem Altın'))]);
