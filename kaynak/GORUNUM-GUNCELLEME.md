@@ -1,20 +1,24 @@
 # Görünüm verisini güncelleme
 
-Hafta içi her sabah yapılan işin kuralları. Yalnız `gundem.json` ve `piyasa.json` değişir. Depo herkese açıktır; kullanıcıya ait hiçbir bilgi yazılmaz.
+Hafta içi her sabah yapılan işin kuralları. Yalnız `gorunum.json` ve `piyasa.json` değişir. Depo herkese açıktır; kullanıcıya ait hiçbir bilgi yazılmaz.
 
 ## Sıra
 1. `node kaynak/piyasa-guncelle.mjs` eksik günlerin fiyatını ekler. Son satır, güncel ons altın, ons gümüş, dolar/TL ve euro/doları verir.
-2. Araştırma: altın, gümüş, dolar/TL, euro/dolar için son haberler; Türk ve yabancı yorumcuların günün değerlendirmesi; bankaların yeni ya da değişen hedefleri; Fed, TCMB, ECB kararları ve beklentileri; ABD ve Türkiye enflasyonu; petrol ve jeopolitik gerilim. En az bir Türk ve bir yabancı kaynak. En çok 40 web çağrısı.
-3. `gundem.json` düzenlenir (aşağıdaki alanlar).
-4. `node kaynak/gundem-denetle.mjs` "Uygun" diyene kadar düzeltilir. Denetim betiği kolaylaştırmak için değiştirilmez.
+2. Araştırma: altın, gümüş, dolar/TL, euro/dolar için son haberler; Türk ve yabancı kurum ve uzmanların 1, 3, 6 ay ve 1 yıllık beklentileri; bankaların ve aracı kurumların yeni ya da değişen hedefleri; Fed, TCMB, ECB kararları ve beklentileri; ABD ve Türkiye enflasyonu; petrol ve jeopolitik gerilim. Güvenilir Türk ve yabancı kaynaklar birlikte kullanılır. En çok 40 web çağrısı.
+3. `gorunum.json` düzenlenir (aşağıdaki alanlar).
+4. `node kaynak/gorunum-denetle.mjs` "Uygun" diyene kadar düzeltilir. Denetim betiği kolaylaştırmak için değiştirilmez.
 5. `git diff --stat` yalnız iki veri dosyasını göstermelidir. Sonra commit ve `main` dalına push.
 
 ## Alanlar
 - `t`: Türkiye saatiyle araştırmanın bittiği an.
 - `kur.simdi`: güncel dolar/TL. `kur.on2`: son TCMB Piyasa Katılımcıları Anketi'ndeki 12 ay sonrası dolar/TL. `enf`: aynı anketteki 12 ay sonrası enflasyon. Yeni anket yoksa değişmez.
-- `gorus.gun`, `gorus.ay`, `gorus.yil`: 2-4 kısa cümle, 60-420 karakter. `gun` her gün yeniden yazılır.
-- `etken`: fiyatı iten nedenler. `y` yön (1 yukarı, -1 aşağı, 0 iki yön), `v` [gün, ay, yıl] ağırlığı 0-3, `b` başlık, `z` üç adımlık neden zinciri, `a` rakamlı açıklama, `t` kaynağın tarihi, `k` kaynak, `i` simge (faiz, banka, dunya, fabrika, para, ucret, petrol, haber), `o` varsa `emsal` içindeki ilgili örnek. Yönler TL fiyatına göredir. Etkisi geçen neden çıkarılır.
-- `uzman.gun`, `uzman.ay`, `uzman.yil`: adıyla anılan yorumcu ya da kurum. `y`, kişinin söylediği yöndür. Günlük yorum en çok 4, aylık 35, yıllık 210 günlük olabilir. Karşıt görüşler de yazılır. Uygun yorum yoksa liste boş bırakılır.
+- Süreler: `a1` 1 ay, `a3` 3 ay, `a6` 6 ay, `a12` 1 yıl.
+- `kisa`: ekranda ilk görünen tek cümle, en çok 100 karakter, günlük dille. Yönü değil nedeni anlatır, çünkü yönü uygulama hesaplar.
+- `gorus`: Nedenler sayfasındaki 2-4 cümlelik açıklama, en çok 420 karakter.
+- `etken`: fiyatı iten nedenler. `y` yön (1 yukarı, -1 aşağı, 0 iki yön), `v` [1 ay, 3 ay, 6 ay, 1 yıl] ağırlığı 0-3, `b` başlık, `z` üç adımlık neden zinciri, `a` rakamlı açıklama, `t` kaynağın tarihi, `k` kaynak, `i` simge (faiz, banka, dunya, fabrika, para, ucret, petrol, haber), `o` varsa `emsal` içindeki ilgili örnek. Yönler TL fiyatına göredir. Etkisi geçen neden çıkarılır.
+- `uzman`: her süre için adıyla anılan kurum ya da uzman. `ad`, `y` (beklentisi bugünkü fiyatın üstündeyse 1, altındaysa -1, yataysa 0), `b` ne söylediği, `yer` (`tr` Türk, `dis` yabancı), `t`, `k`. Uygulama bunları sayar ("23 kurumdan 21'i artış bekliyor"), bu yüzden bir kurum aynı sürede bir kez yazılır ve düşüş bekleyenler de aynı özenle aranır. 6 ay ve 1 yıl en ayrıntılı listelerdir (1 yılda en az 8). Kurum tahminini değiştirdiyse eskisi silinir. Kaynak en çok 1 ay için 35, 3 ay için 75, 6 ay için 110, 1 yıl için 210 günlük olabilir.
+- `k`: `ad` yayının adı, `u` adresi, Türk yayınıysa `tr: 1`.
+- `aralik`: varsa o süre için bankaların en düşük ve en yüksek tahmini (dolar/TL ya da euro/dolar).
 - `beklenti`: `simdi` güncel fiyat, `alt` ve `ust` bankaların en düşük ve en yüksek hedefi.
 - `oynak.v`: GVZ ve VXSLV göstergelerinin son değeri; ulaşılamıyorsa değişmez.
 - `olay`: yaklaşan faiz kararı ve önemli veri tarihleri; geçenler silinir.

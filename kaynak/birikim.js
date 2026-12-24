@@ -217,6 +217,7 @@ window.Birikim = (c) => {
     return [
       oneri(p),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
+      c.degisim(p),
       c.gundem(p),
       kzOzet(p),
       hedefKart(p),

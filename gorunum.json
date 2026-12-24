@@ -1,0 +1,2989 @@
+{
+ "t": "2026-12-24 10:43",
+ "kur": {
+  "simdi": 51.63,
+  "on2": 61.89
+ },
+ "enf": 24.11,
+ "olay": [
+  {
+   "t": "2027-01-21",
+   "b": "Merkez Bankası faiz kararı",
+   "e": [
+    "usd",
+    "eur",
+    "altin",
+    "gumus"
+   ]
+  },
+  {
+   "t": "2027-01-27",
+   "b": "ABD faiz kararı",
+   "e": [
+    "altin",
+    "gumus",
+    "usd",
+    "eur"
+   ]
+  },
+  {
+   "t": "2027-02-04",
+   "b": "Avrupa faiz kararı",
+   "e": [
+    "eur"
+   ]
+  }
+ ],
+ "grup": {
+  "altin": {
+   "ad": "Altın",
+   "birim": "Gram altın",
+   "kisa": {
+    "a1": "27 Ocak'taki ABD faiz kararı belirleyici. Artış altını zorlar, beklemek rahatlatır.",
+    "a3": "ABD faizi altını baskılıyor, zayıflayan TL gram fiyatını destekliyor.",
+    "a6": "Dünya fiyatında baskı bekleniyor, TL'deki değer kaybı gram altını ayakta tutuyor.",
+    "a12": "Bankaların 2027 sonu hedefleri bugünün üstünde. Aynı bankalar 2026'da yanılmıştı."
+   },
+   "gorus": {
+    "a1": "Önümüzdeki ayın ana konusu ABD faizi. 27 Ocak'ta faiz artarsa altın zorlanabilir, artmazsa rahatlayabilir. Dolar/TL'nin yavaş yavaş artması ve ocaktaki asgari ücret zammı ise gram altını TL tarafında destekliyor.",
+    "a3": "Kurumlar bölünmüş durumda. Citi, ING ve Helaba 4.000 dolar ve üzerini beklerken Ventura, Capital Economics ve Zafer Ergezen önce düşüş öngörüyor. Baskının nedeni ABD faizi ve güçlü dolar. Asgari ücret zammı ve TL'deki değer kaybı ise gram altını TL tarafında destekliyor.",
+    "a6": "İlk altı ayda görüşler ayrışıyor: bankaların çoğu 4.000 doların üstünü beklerken Capital Economics ve Zafer Ergezen önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını aşağı çekiyor. Devletlerin altın alımı ve TL'nin değer kaybı ise gram altını yukarı itiyor. ABD'nin faiz artışlarını ne zaman bitireceği belirleyici.",
+    "a12": "İncelediğimiz bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde. Gerekçeleri devletlerin altın almayı sürdürmesi ve ABD'de faiz artışlarının yıl içinde bitmesi. TL'nin değer kaybı da gram altını yukarı itiyor. Aynı bankalar 2026 için de yükseliş beklemişti, ama dünya fiyatı düştü."
+   },
+   "etken": [
+    {
+     "y": -1,
+     "v": [
+      3,
+      2,
+      2,
+      1
+     ],
+     "b": "ABD'de faizin yeniden artması bekleniyor",
+     "z": [
+      "ABD'de fiyatlar hızlı artıyor",
+      "Faizin artması bekleniyor",
+      "Altın yerine faiz seçiliyor"
+     ],
+     "a": "ABD'de çekirdek enflasyon yıllık %3,4 ile son üç yılın en yükseğinde. Piyasa, ocakta yeni bir faiz artışına %86 olasılık veriyor.",
+     "t": "2026-12-24",
+     "k": {
+      "ad": "Ekonomim",
+      "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+      "tr": 1
+     },
+     "i": "faiz",
+     "o": "fed"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "b": "ABD ekonomisinden zayıf haberler geldi",
+     "z": [
+      "Siparişler ve ev satışı azaldı",
+      "Ekonomi yavaşlayabilir",
+      "Güvenli diye altın alınıyor"
+     ],
+     "a": "Kasımda dayanıklı mal siparişleri %1,6, yeni konut satışları %11 düştü. Bu veriler altına alıcı getirdi.",
+     "t": "2026-12-24",
+     "k": {
+      "ad": "Mitrade",
+      "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
+     },
+     "i": "fabrika"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Asgari ücret %30 arttı",
+     "z": [
+      "Ücretler arttı",
+      "Fiyatlar da artabilir",
+      "TL zayıflarsa gram altın yükselir"
+     ],
+     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Sözcü",
+      "u": "https://www.sozcu.com.tr/2027-asgari-ucret-belli-oldu-asgari-ucret-ne-kadar-oldu-yuzde-kac-zam-yapildi-p392755",
+      "tr": 1
+     },
+     "i": "ucret",
+     "o": "asgari"
+    },
+    {
+     "y": -1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Dolar dünyada güçlü",
+     "z": [
+      "ABD faizi yüksek",
+      "Dolar değerleniyor",
+      "Altın diğer ülkelere pahalı geliyor"
+     ],
+     "a": "JP Morgan, güçlü doların altını üç ila altı ay daha baskılayabileceğini söylüyor.",
+     "t": "2026-12-01",
+     "k": {
+      "ad": "MoneyMagpie",
+      "u": "https://www.moneymagpie.com/investment-articles/gold-price-prediction-december-2026"
+     },
+     "i": "dunya",
+     "o": "dolar"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "b": "Devletler altın almayı sürdürüyor",
+     "z": [
+      "Merkez bankaları alıyor",
+      "Alıcı sayısı artıyor",
+      "Fiyat destekleniyor"
+     ],
+     "a": "Merkez bankaları yılın ilk dokuz ayında 675 ton altın aldı. Dünya Altın Konseyi 2027 alımlarının da son on yılın ortalamasını aşmasını bekliyor.",
+     "t": "2026-12-14",
+     "k": {
+      "ad": "GoldInvest",
+      "u": "https://goldinvest.de/en/gold-price-in-2027-wgc-expects-strong-central-bank-buying-is-a-rally-ahead"
+     },
+     "i": "banka"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "b": "Doların TL karşısında artması bekleniyor",
+     "z": [
+      "TL alım gücü kaybediyor",
+      "Dolar TL'de artıyor",
+      "Gram altın TL'de destekleniyor"
+     ],
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi",
+      "tr": 1
+     },
+     "i": "para",
+     "o": "kur"
+    },
+    {
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      2
+     ],
+     "b": "ABD'de faiz artışları 2027'de bitebilir",
+     "z": [
+      "Enflasyon yavaşlar",
+      "Faiz artışı durur",
+      "Altına ilgi geri döner"
+     ],
+     "a": "Bankaların toparlanma beklentisi buna dayanıyor. Artışlar sürerse bu destek gelmez.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Cryptonomist",
+      "u": "https://en.cryptonomist.ch/2026/12/22/gold-price-forecasts-2027/"
+     },
+     "i": "faiz",
+     "o": "fedson"
+    },
+    {
+     "y": 0,
+     "v": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "b": "Savaş ve petrol iki yöne de itebilir",
+     "z": [
+      "Gerilim artıyor",
+      "Güvenli diye altın alınıyor",
+      "Petrol pahalanıp faizi de yükseltiyor"
+     ],
+     "a": "Brent petrol 90 dolar dolayında. Gerilimin azalması ya da artması fiyatı hızla değiştirebilir.",
+     "t": "2026-12-24",
+     "k": {
+      "ad": "Yeniçağ",
+      "u": "https://www.yenicaggazetesi.com/gram-altin-6-bin-172-tl-dolar-5160-tl-ile-gune-basladi-24-aralik-2026-1099764h.htm",
+      "tr": 1
+     },
+     "i": "petrol"
+    }
+   ],
+   "uzman": {
+    "a1": [
+     {
+      "ad": "Mitrade",
+      "y": 1,
+      "b": "Toparlanma var. 3.625-3.635 doların üstünde kalırsa yükseliş güçlenir.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Mitrade",
+       "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Reuters teknik analisti Wang Tao",
+      "y": -1,
+      "b": "Fiyat 3.586 doları sınayabilir, altında 3.536-3.565 dolar gündeme gelir.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Ekonomim",
+       "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LiteFinance",
+      "y": 0,
+      "b": "3.581 ile 3.643 dolar arasında kalmasını bekliyor.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "LiteFinance",
+       "u": "https://www.litefinance.org/blog/analysts-opinions/gold-price-prediction-forecast/daily-and-weekly/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": -1,
+      "b": "Güçlü dolar üç ila altı ay altını zorlar.",
+      "t": "2026-12-01",
+      "k": {
+       "ad": "MoneyMagpie",
+       "u": "https://www.moneymagpie.com/investment-articles/gold-price-prediction-december-2026"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Goldman Sachs",
+      "y": -1,
+      "b": "Yakın dönemde faiz ve dolar baskısı sürer.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Discovery Alert",
+       "u": "https://discoveryalert.com/analysis/gold-price-outlook-2027-central-banks-december-2026/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Mehmet Ali Yıldırımtürk",
+      "y": 1,
+      "b": "Gram altının kısa sürede 7.000 TL'ye doğru hareketlenmesini bekliyor.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "Yeniçağ",
+       "u": "https://www.yenicaggazetesi.com/mehmet-ali-yildirimturk-gram-altin-2027-yilinin-ortasinda-10-bin-lirayi-gorebilir-1099030h.htm",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": -1,
+      "b": "Gram altında 5.700-5.800 TL görülebilir.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Elips Haber",
+       "u": "https://www.elipshaber.com/altin-fiyatlarinda-2027-tahmini-uzman-isim-toparlanma-icin-tarih-verdi",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İslam Memiş",
+      "y": 1,
+      "b": "Ocak-mart döneminde yükseliş bekliyor.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Milli Gazete",
+       "u": "https://www.milligazete.com.tr/islam-memisten-2027-altin-yorumu-yukselis-ne-zaman-baslayacak-dusus-hangi-aylarda-bekleniyor-fiyat-hedefleri-ne",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ],
+    "a3": [
+     {
+      "ad": "Citi",
+      "y": 1,
+      "b": "Ocak-mart için yaklaşık 4.000 dolar.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Yılın ilk yarısı için ortalama 4.000 dolar.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Helaba",
+      "y": 1,
+      "b": "Ocak-mart için 4.400 dolar.",
+      "t": "2026-11-27",
+      "k": {
+       "ad": "MeltValue",
+       "u": "https://meltvalue.com/gold-price-forecast"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UOB",
+      "y": 1,
+      "b": "Ocak-mart için 4.800 dolar.",
+      "t": "2026-11-27",
+      "k": {
+       "ad": "MeltValue",
+       "u": "https://meltvalue.com/gold-price-forecast"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Standard Chartered",
+      "y": 1,
+      "b": "Üç ay sonrası için 4.000 dolar.",
+      "t": "2026-12-01",
+      "k": {
+       "ad": "MoneyMagpie",
+       "u": "https://www.moneymagpie.com/investment-articles/gold-price-prediction-december-2026"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": -1,
+      "b": "Güçlü dolar üç ila altı ay altını zorlar.",
+      "t": "2026-12-01",
+      "k": {
+       "ad": "MoneyMagpie",
+       "u": "https://www.moneymagpie.com/investment-articles/gold-price-prediction-december-2026"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": -1,
+      "b": "Ocak-mart için 3.400-3.700 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Capital Economics",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.000 dolara yakın bir dip bekliyor.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Naga analisti Frank Walbaum",
+      "y": -1,
+      "b": "2027'nin ilk yarısında baskı altında kalabilir.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Ekonomim",
+       "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Mehmet Ali Yıldırımtürk",
+      "y": 1,
+      "b": "Yılın ilk yarısında 4.000 dolar ve üzeri görülebilir.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Ekonomim",
+       "u": "https://www.ekonomim.com/ekonomi/altinda-yeni-zirve-beklentisi-mehmet-ali-yildirimturk-2027-icin-rakam-ve-tarih-verdi-haberi-939182",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İslam Memiş",
+      "y": 1,
+      "b": "Ocak-mart döneminde yükseliş, nisandan sonra düşüş bekliyor.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Milli Gazete",
+       "u": "https://www.milligazete.com.tr/islam-memisten-2027-altin-yorumu-yukselis-ne-zaman-baslayacak-dusus-hangi-aylarda-bekleniyor-fiyat-hedefleri-ne",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.300-3.400 dolara gerileme olabilir.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Milli Gazete",
+       "u": "https://www.milligazete.com.tr/2027-altin-fiyatlari-kac-dolar-olacak-gram-altin-6000-tlyi-koruyacak-mi-yil-sonu-hedefi-ne",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ],
+    "a6": [
+     {
+      "ad": "Morgan Stanley",
+      "y": 1,
+      "b": "Nisan-haziran için 5.000 dolar.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "2027 ortası için 4.600 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "2027 ortasında 4.000 doların üstünü bekliyor.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Yılın ilk yarısı için ortalama 4.000 dolar.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Helaba",
+      "y": 1,
+      "b": "Nisan-haziran için 4.800 dolar.",
+      "t": "2026-11-27",
+      "k": {
+       "ad": "MeltValue",
+       "u": "https://meltvalue.com/gold-price-forecast"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UOB",
+      "y": 1,
+      "b": "Nisan-haziran için 5.100 dolar.",
+      "t": "2026-11-27",
+      "k": {
+       "ad": "MeltValue",
+       "u": "https://meltvalue.com/gold-price-forecast"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": 0,
+      "b": "Nisan-haziran için 3.600-4.000 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Capital Economics",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.000 dolara yakın bir dip, sonra toparlanma bekliyor.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Naga analisti Frank Walbaum",
+      "y": -1,
+      "b": "2027'nin ilk yarısında baskı altında kalabilir.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Ekonomim",
+       "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Mehmet Ali Yıldırımtürk",
+      "y": 1,
+      "b": "Gram altın 2027 ortasında 10.000 TL'yi görebilir.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "Yeniçağ",
+       "u": "https://www.yenicaggazetesi.com/mehmet-ali-yildirimturk-gram-altin-2027-yilinin-ortasinda-10-bin-lirayi-gorebilir-1099030h.htm",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İslam Memiş",
+      "y": 0,
+      "b": "Nisandan itibaren düşüş, yıl ortasında ise 8.250-8.300 TL bekliyor.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Dokuz Eylül",
+       "u": "https://dokuzeylul.com/islam-memisten-2027nin-yatirim-sifreleri-altin-gumus-dolar-euro-borsa-ve-mevduatta-parasi-olanlar-dikkat",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.300-3.400 dolara gerileme olabilir.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Milli Gazete",
+       "u": "https://www.milligazete.com.tr/2027-altin-fiyatlari-kac-dolar-olacak-gram-altin-6000-tlyi-koruyacak-mi-yil-sonu-hedefi-ne",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ],
+    "a12": [
+     {
+      "ad": "Morgan Stanley",
+      "y": 1,
+      "b": "2027 sonu için 5.250 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "2027 sonu için 5.000 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Société Générale",
+      "y": 1,
+      "b": "2027 sonu için 5.000 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Bank of America",
+      "y": 1,
+      "b": "2027 sonu için 5.000 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "TD Securities",
+      "y": 1,
+      "b": "2027 sonu için 5.000 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": 1,
+      "b": "Ekim-aralık için 4.900-5.200 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LBBW",
+      "y": 1,
+      "b": "2027 sonu için 4.800 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Goldman Sachs",
+      "y": 1,
+      "b": "2027 sonu için 4.650 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Reuters anketi (30 analist)",
+      "y": 1,
+      "b": "2027 ortalaması için 4.650 dolar.",
+      "t": "2026-10-27",
+      "k": {
+       "ad": "60 Arabia",
+       "u": "https://60arabia.com/en/news/ApHJAankKTzgC68zKnoD/reuters-poll-lowers-2026-gold-forecast-to-4-495"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "2027 sonu için 4.500 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Deutsche Bank",
+      "y": 1,
+      "b": "2027 sonu için 4.500 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Ekim-aralık için 4.500 dolar.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Citi",
+      "y": 1,
+      "b": "Yılın ikinci yarısı için yaklaşık 4.500 dolar.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "OCBC",
+      "y": 1,
+      "b": "2027 sonu için 4.500 dolar.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Wells Fargo",
+      "y": 1,
+      "b": "2027 sonu için 4.300-4.500 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Dünya Bankası",
+      "y": 1,
+      "b": "2027 ortalaması için 4.250 dolar.",
+      "t": "2026-11-06",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/gold-silver-outlook-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "2027 sonu için 4.100 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Heraeus",
+      "y": 0,
+      "b": "3.250 ile 5.000 dolar arasında geniş bir aralık veriyor.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/gold-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Dünya Altın Konseyi",
+      "y": 0,
+      "b": "Temel beklentisi yatay: %5 altı ile üstü arası.",
+      "t": "2026-12-14",
+      "k": {
+       "ad": "GoldInvest",
+       "u": "https://goldinvest.de/en/gold-price-in-2027-wgc-expects-strong-central-bank-buying-is-a-rally-ahead"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Kuveyt Türk Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 4.700 dolar.",
+      "t": "2026-12-21",
+      "k": {
+       "ad": "Foreks",
+       "u": "https://www.foreks.com/haber/detay/6b28e12802cc4f6e734a6253/PICNEWS/tr/kuveyt-turk-yatirim-dan-2027-icin-altin-gumus-ve-petrol-tahminleri-21-12-26/",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": 1,
+      "b": "Petrole bağlı olarak yıl sonu için 4.000-4.400 dolar.",
+      "t": "2026-12-12",
+      "k": {
+       "ad": "Milli Gazete",
+       "u": "https://www.milligazete.com.tr/2027-altin-fiyatlari-kac-dolar-olacak-gram-altin-6000-tlyi-koruyacak-mi-yil-sonu-hedefi-ne",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Mehmet Ali Yıldırımtürk",
+      "y": 1,
+      "b": "Yılın ikinci yarısında 5.600-6.000 dolar görülebilir.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Ekonomim",
+       "u": "https://www.ekonomim.com/ekonomi/altinda-yeni-zirve-beklentisi-mehmet-ali-yildirimturk-2027-icin-rakam-ve-tarih-verdi-haberi-939182",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İslam Memiş",
+      "y": 1,
+      "b": "Gram altın 2027'de 8.250-8.300 TL olabilir.",
+      "t": "2026-12-20",
+      "k": {
+       "ad": "Dokuz Eylül",
+       "u": "https://dokuzeylul.com/islam-memisin-isaret-ettigi-seviyeler-pazartesiye-dikkat-1",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ]
+   },
+   "emsal": [
+    {
+     "o": "fed",
+     "y": 0,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "ocak",
+     "y": 1,
+     "v": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "asgari",
+     "y": 1,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "ceyrek",
+     "y": 1,
+     "v": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "gram6",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "o": "kotu",
+     "y": 0,
+     "v": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "o": "fedson",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "o": "kur",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "oynak": {
+    "v": 27.12,
+    "m": "GVZ",
+    "k": {
+     "ad": "Cboe GVZ",
+     "u": "https://www.cboe.com/us/indices/dashboard/gvz/"
+    }
+   },
+   "beklenti": {
+    "b": "Bankaların 2027 sonu ons altın hedefleri",
+    "br": "dolar",
+    "simdi": 3636,
+    "alt": 4100,
+    "ust": 5250,
+    "m": "En düşük Commerzbank, en yüksek Morgan Stanley.",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "aktiencheck",
+     "u": "https://aktiencheck.de/en/artikel/goldpreis-prognose-2027"
+    }
+   }
+  },
+  "gumus": {
+   "ad": "Gümüş",
+   "birim": "Gram gümüş",
+   "kisa": {
+    "a1": "ABD faizi gümüşü altından daha sert etkiliyor.",
+    "a3": "Faiz baskısı sürüyor, kurumlar ise fiyatı bugünkünden yüksek bekliyor.",
+    "a6": "Beklentiler yukarı yönlü, güneş panellerinde azalan kullanım ise risk.",
+    "a12": "Banka hedefleri bugünün üstünde, ama aralarındaki fark çok büyük."
+   },
+   "gorus": {
+    "a1": "ABD faizinin artma olasılığı gümüşü de zorluyor. Sanayide kullanıldığı için ekonomi haberlerinden altına göre daha çok etkileniyor.",
+    "a3": "ABD faizi yüksek kaldıkça gümüş baskı altında. Buna karşın ING ilk üç ay için ortalama 45 dolar, Ventura ilk yarı için 48-55 dolar bekliyor. Bugünkü fiyat 42 dolar dolayında. Gümüş altından yaklaşık iki kat sert oynar.",
+    "a6": "Kurumların yıl ortası beklentileri bugünkü fiyatın üstünde. Güneş paneli üreticileri ise daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
+    "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama aralarındaki fark çok büyük. Güneş panellerinde daha az gümüş kullanılması talebi azaltabilir. Gümüş en oynak seçenek, yanılma payı da en yüksek."
+   },
+   "etken": [
+    {
+     "y": -1,
+     "v": [
+      3,
+      2,
+      2,
+      1
+     ],
+     "b": "ABD'de faizin yeniden artması bekleniyor",
+     "z": [
+      "ABD'de fiyatlar hızlı artıyor",
+      "Faizin artması bekleniyor",
+      "Gümüş yerine faiz seçiliyor"
+     ],
+     "a": "ABD'de çekirdek enflasyon yıllık %3,4 ile son üç yılın en yükseğinde. Piyasa, ocakta yeni bir faiz artışına %86 olasılık veriyor.",
+     "t": "2026-12-24",
+     "k": {
+      "ad": "Ekonomim",
+      "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+      "tr": 1
+     },
+     "i": "faiz",
+     "o": "son"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "b": "ABD ekonomisinden zayıf haberler geldi",
+     "z": [
+      "Siparişler azaldı",
+      "Faiz artışı zorlaşabilir",
+      "Değerli metallere alıcı geldi"
+     ],
+     "a": "Aynı veriler sanayi talebini de zayıflatabileceği için gümüşe desteği altına göre sınırlı.",
+     "t": "2026-12-24",
+     "k": {
+      "ad": "Mitrade",
+      "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
+     },
+     "i": "fabrika",
+     "o": "gumus"
+    },
+    {
+     "y": -1,
+     "v": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "b": "Güneş panellerinde daha az gümüş kullanılıyor",
+     "z": [
+      "Üreticiler tasarruf ediyor",
+      "Talep azalıyor",
+      "Piyasada gümüş bollaşıyor"
+     ],
+     "a": "Metals Focus, 2026'daki 35 milyon onsluk açığın 2027'de 37 milyon onsluk fazlaya dönmesini bekliyor.",
+     "t": "2026-12-18",
+     "k": {
+      "ad": "RoboForex",
+      "u": "https://roboforex.com/blog/analysis/silver-price-forecast/"
+     },
+     "i": "fabrika"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "b": "Doların TL karşısında artması bekleniyor",
+     "z": [
+      "TL alım gücü kaybediyor",
+      "Dolar TL'de artıyor",
+      "Gram gümüş TL'de destekleniyor"
+     ],
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi",
+      "tr": 1
+     },
+     "i": "para",
+     "o": "kur"
+    },
+    {
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      2
+     ],
+     "b": "ABD'de faiz artışları 2027'de bitebilir",
+     "z": [
+      "Enflasyon yavaşlar",
+      "Faiz artışı durur",
+      "Gümüşe ilgi geri döner"
+     ],
+     "a": "Bankaların toparlanma beklentisi buna dayanıyor.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Admiral Markets",
+      "u": "https://admiralmarkets.com/analytics/traders-blog/silver-price-forecast-2027-bank-targets"
+     },
+     "i": "faiz"
+    }
+   ],
+   "uzman": {
+    "a1": [],
+    "a3": [
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Ocak-mart için ortalama 45 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": 1,
+      "b": "Yılın ilk yarısı için 48-55 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     }
+    ],
+    "a6": [
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "2027 ortası için 60 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Admiral Markets",
+       "u": "https://admiralmarkets.com/analytics/traders-blog/silver-price-forecast-2027-bank-targets"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Deutsche Bank",
+      "y": 1,
+      "b": "Nisan-haziran için 70 dolar.",
+      "t": "2026-11-15",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/silver-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": 1,
+      "b": "Yılın ilk yarısı için 48-55 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "TD Securities",
+      "y": 1,
+      "b": "2027 ortalaması için 51 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "2027 ortalaması için 49 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": 0,
+      "b": "Toparlanmayı ancak yılın ikinci yarısında bekliyor.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Sarıyer Söz",
+       "u": "https://www.sariyersoz.com.tr/altinda-2027-senaryosu-kotu-baslayip-iyi-bitebilir-8619825",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ],
+    "a12": [
+     {
+      "ad": "BNP Paribas",
+      "y": 1,
+      "b": "12 ay sonrası için 80 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Ventura Securities",
+      "y": 1,
+      "b": "2027 sonu için 65-75 dolar.",
+      "t": "2026-11-26",
+      "k": {
+       "ad": "Nation Press",
+       "u": "https://www.nationpress.com/business/gold-silver-seen-under-pressure-till-mid-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Reuters anketi (30 analist)",
+      "y": 1,
+      "b": "2027 ortalaması için 66,75 dolar.",
+      "t": "2026-10-27",
+      "k": {
+       "ad": "60 Arabia",
+       "u": "https://60arabia.com/en/news/ApHJAankKTzgC68zKnoD/reuters-poll-lowers-2026-gold-forecast-to-4-495"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "2027 sonu için 65 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Admiral Markets",
+       "u": "https://admiralmarkets.com/analytics/traders-blog/silver-price-forecast-2027-bank-targets"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Dünya Bankası",
+      "y": 1,
+      "b": "2027 ortalaması için 62 dolar.",
+      "t": "2026-11-06",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/gold-silver-outlook-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "TD Securities",
+      "y": 1,
+      "b": "2027 sonuna doğru 60 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "2027 sonunda yaklaşık 56 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Ekim-aralık için ortalama 54 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "GoldSilver",
+       "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "2027 sonu için 50 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Admiral Markets",
+       "u": "https://admiralmarkets.com/analytics/traders-blog/silver-price-forecast-2027-bank-targets"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Julius Baer",
+      "y": 1,
+      "b": "12 ay sonrası için 49,50 dolar.",
+      "t": "2026-11-15",
+      "k": {
+       "ad": "Golden Ark Reserve",
+       "u": "https://goldenarkreserve.com/insights/silver-price-forecast-2027/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Heraeus",
+      "y": 0,
+      "b": "35 ile 75 dolar arasında çok geniş bir aralık veriyor.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Admiral Markets",
+       "u": "https://admiralmarkets.com/analytics/traders-blog/silver-price-forecast-2027-bank-targets"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Kuveyt Türk Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 67 dolar.",
+      "t": "2026-12-21",
+      "k": {
+       "ad": "Foreks",
+       "u": "https://www.foreks.com/haber/detay/6b28e12802cc4f6e734a6253/PICNEWS/tr/kuveyt-turk-yatirim-dan-2027-icin-altin-gumus-ve-petrol-tahminleri-21-12-26/",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İslam Memiş",
+      "y": 1,
+      "b": "2027'de 75 dolar görülebilir.",
+      "t": "2026-12-20",
+      "k": {
+       "ad": "Dokuz Eylül",
+       "u": "https://dokuzeylul.com/islam-memisin-isaret-ettigi-seviyeler-pazartesiye-dikkat-1",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": 1,
+      "b": "Yılın ikinci yarısında kademeli toparlanma bekliyor.",
+      "t": "2026-12-24",
+      "k": {
+       "ad": "Sarıyer Söz",
+       "u": "https://www.sariyersoz.com.tr/altinda-2027-senaryosu-kotu-baslayip-iyi-bitebilir-8619825",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ]
+   },
+   "emsal": [
+    {
+     "o": "son",
+     "y": -1,
+     "v": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "kur3",
+     "y": 1,
+     "v": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "kur6",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "o": "kur",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "oynak": {
+    "v": 49.36,
+    "m": "VXSLV",
+    "k": {
+     "ad": "Cboe",
+     "u": "https://www.cboe.com/"
+    }
+   },
+   "beklenti": {
+    "b": "Bankaların 2027 sonu ons gümüş hedefleri",
+    "br": "dolar",
+    "simdi": 42.38,
+    "alt": 49.5,
+    "ust": 80,
+    "m": "En düşük Julius Baer, en yüksek BNP Paribas (ikisi de 12 ay sonrası).",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "GoldSilver",
+     "u": "https://goldsilver.com/industry-news/article/silver-price-forecast-predictions/"
+    }
+   }
+  },
+  "usd": {
+   "ad": "Dolar",
+   "birim": "Dolar",
+   "kisa": {
+    "a1": "TL yavaş yavaş değer kaybediyor, yüksek TL faizi artışı frenliyor.",
+    "a3": "Bankaların mart sonu tahminleri 53 ile 54,40 TL arasında.",
+    "a6": "Bankaların haziran sonu tahminleri 54,90 ile 57,15 TL arasında.",
+    "a12": "Anketteki beklenti 12 ay sonra 61,89 TL. Fiyatların da %24 artması bekleniyor."
+   },
+   "gorus": {
+    "a1": "Merkez Bankası'nın faizi 21 Ocak'ta %36'da tutması bekleniyor. Yüksek TL faizi artışı frenliyor, döviz rezervlerinin zayıflığı ise yukarı itiyor.",
+    "a3": "ING, MUFG, BBVA ve JP Morgan mart sonu için 53 ile 54,40 TL arasında bir değer bekliyor. Bu, üç ayda yaklaşık %3-5 artış demek. Merkez Bankası'nın faizi ve döviz rezervi, artışın hızını belirleyecek.",
+    "a6": "ING, MUFG, BBVA ve JP Morgan haziran sonu için 54,90 ile 57,15 TL arasında bir değer bekliyor. Bu, altı ayda yaklaşık %6-11 artış demek. Faiz indirimleri hızlanırsa ya da rezervler zayıflarsa artış da hızlanabilir.",
+    "a12": "Türk aracı kurumları da yabancı bankalar da doların 2027'de artmasını bekliyor. Tahminler 60 ile 65 TL arasında, yani %16 ile %26 artış. Aynı dönemde fiyatların %24 artması bekleniyor. Bu yüzden dolar tutmak tek başına kazanç anlamına gelmeyebilir."
+   },
+   "etken": [
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      3,
+      3
+     ],
+     "b": "TL yavaş yavaş değer kaybediyor",
+     "z": [
+      "Fiyatlar artıyor",
+      "TL alım gücü kaybediyor",
+      "Dolar TL'de artıyor"
+     ],
+     "a": "Merkez Bankası anketinde 12 ay sonrası dolar beklentisi 61,89 TL, enflasyon beklentisi %24,11.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi",
+      "tr": 1
+     },
+     "i": "para",
+     "o": "kur"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Asgari ücret %30 arttı",
+     "z": [
+      "Ücretler arttı",
+      "Fiyatlar da artabilir",
+      "TL zayıflarsa dolar yükselir"
+     ],
+     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Sözcü",
+      "u": "https://www.sozcu.com.tr/2027-asgari-ucret-belli-oldu-asgari-ucret-ne-kadar-oldu-yuzde-kac-zam-yapildi-p392755",
+      "tr": 1
+     },
+     "i": "ucret",
+     "o": "asgariusd"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Merkez Bankası'nın döviz rezervi zayıfladı",
+     "z": [
+      "Kuru tutmak için döviz satıldı",
+      "Rezerv azaldı",
+      "Kur üzerindeki baskı arttı"
+     ],
+     "a": "Kasım sonunda net kullanılabilir rezerv Mayıs 2024'ten beri ilk kez eksiye geçti.",
+     "t": "2026-12-10",
+     "k": {
+      "ad": "Doviz.com",
+      "u": "https://haber.doviz.com/gundem-haberleri/ekonomistler-tcmb-nin-faiz-kararini-yorumladi/966358",
+      "tr": 1
+     },
+     "i": "banka"
+    },
+    {
+     "y": -1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "TL faizi yüksek",
+     "z": [
+      "TL faizi %36",
+      "Parası olan TL'de kalıyor",
+      "Dolara talep azalıyor"
+     ],
+     "a": "Ekonomistlerin çoğu 21 Ocak'ta faizin değişmemesini, indirimlerin martta başlamasını bekliyor.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "Matriks",
+      "u": "https://www.tradingview.com/news/matriks:6971417:0/?mobileapp_new=true",
+      "tr": 1
+     },
+     "i": "faiz"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Dolar dünyada güçlü",
+     "z": [
+      "ABD faizi yüksek",
+      "Dolara ilgi artıyor",
+      "Dolar değerleniyor"
+     ],
+     "a": "ABD faizi aralıkta %4,00-4,25'e yükseldi. Piyasa ocakta yeni bir artış bekliyor.",
+     "t": "2026-12-18",
+     "k": {
+      "ad": "StoneX",
+      "u": "https://www.stonex.com/en-gb/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes/"
+     },
+     "i": "dunya"
+    }
+   ],
+   "uzman": {
+    "a1": [],
+    "a3": [
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Mart sonu için 54,40 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MUFG",
+      "y": 1,
+      "b": "Mart sonu için 54 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "BBVA",
+      "y": 1,
+      "b": "Mart sonu için 54,35 TL.",
+      "t": "2026-12-04",
+      "k": {
+       "ad": "Yeni Birlik",
+       "u": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "Mart sonu için 53 TL.",
+      "t": "2026-12-04",
+      "k": {
+       "ad": "Yeni Birlik",
+       "u": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "tr": 1
+      },
+      "yer": "dis"
+     }
+    ],
+    "a6": [
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Haziran sonu için 57,15 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MUFG",
+      "y": 1,
+      "b": "Haziran sonu için 56,50 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "BBVA",
+      "y": 1,
+      "b": "Haziran sonu için 57,01 TL.",
+      "t": "2026-12-04",
+      "k": {
+       "ad": "Yeni Birlik",
+       "u": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "Haziran sonu için 54,90 TL.",
+      "t": "2026-12-04",
+      "k": {
+       "ad": "Yeni Birlik",
+       "u": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "Önümüzdeki çeyreklerde 60 TL.",
+      "t": "2026-11-24",
+      "k": {
+       "ad": "Paratic",
+       "u": "https://paratic.com/commerzbanktan-dolar-tl-icin-60-tl-uyarisi-2027-beklentisi-dikkat-cekti/",
+       "tr": 1
+      },
+      "yer": "dis"
+     }
+    ],
+    "a12": [
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "2027 sonu için 62,50 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "HSBC",
+      "y": 1,
+      "b": "2027 sonu için 62 TL.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Haber Vakti",
+       "u": "https://www.habervakti.com/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "2027 sonu için 61,70 TL.",
+      "t": "2026-12-04",
+      "k": {
+       "ad": "Yeni Birlik",
+       "u": "https://www.gazetebirlik.com/ekonomi/yabanci-kurumlardan-2026-yil-sonu-ve-2027-dolartl-kuru-tahminleri/1126346",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MUFG",
+      "y": 1,
+      "b": "2027 sonu için 61,50 TL.",
+      "t": "2026-12-17",
+      "k": {
+       "ad": "Haberay",
+       "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Fitch Ratings",
+      "y": 1,
+      "b": "2027 sonu için 61 TL.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Haber Vakti",
+       "u": "https://www.habervakti.com/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "Önümüzdeki çeyreklerde 60 TL.",
+      "t": "2026-11-24",
+      "k": {
+       "ad": "Paratic",
+       "u": "https://paratic.com/commerzbanktan-dolar-tl-icin-60-tl-uyarisi-2027-beklentisi-dikkat-cekti/",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Deutsche Bank",
+      "y": 1,
+      "b": "2027 sonu için 65 TL. Tahmin temmuzdan.",
+      "t": "2026-07-07",
+      "k": {
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/dolar-kac-tl-olacak-deutsche-bank-yil-sonu-icin-yeni-tahminini-duyurdu-ekonomi-haberleri-4239217",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Merkez Bankası anketi (67 katılımcı)",
+      "y": 1,
+      "b": "12 ay sonra 61,89 TL.",
+      "t": "2026-12-11",
+      "k": {
+       "ad": "Forbes Türkiye",
+       "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Kuveyt Türk Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 62,50 TL.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Haber Vakti",
+       "u": "https://www.habervakti.com/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İnfo Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 62 TL.",
+      "t": "2026-12-23",
+      "k": {
+       "ad": "Paraborsa",
+       "u": "https://www.paraborsa.net/i/2027-strateji-raporu-info-yatirim/",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "İş Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 61,80 TL.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "Haber Vakti",
+       "u": "https://www.habervakti.com/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ]
+   },
+   "emsal": [
+    {
+     "o": "asgariusd",
+     "y": 1,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "kur3",
+     "y": 1,
+     "v": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "kur6",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "o": "kur",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "beklenti": {
+    "b": "2027 sonu dolar/TL tahminleri",
+    "br": "TL",
+    "simdi": 51.6,
+    "alt": 60,
+    "ust": 65,
+    "m": "En düşük Commerzbank, en yüksek Deutsche Bank (temmuz tahmini).",
+    "t": "2026-11-24",
+    "k": {
+     "ad": "Paratic",
+     "u": "https://paratic.com/commerzbanktan-dolar-tl-icin-60-tl-uyarisi-2027-beklentisi-dikkat-cekti/",
+     "tr": 1
+    }
+   },
+   "aralik": {
+    "a3": {
+     "alt": 53,
+     "ust": 54.4,
+     "m": "En düşük JP Morgan, en yüksek ING.",
+     "t": "2026-12-17",
+     "k": {
+      "ad": "Haberay",
+      "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+      "tr": 1
+     }
+    },
+    "a6": {
+     "alt": 54.9,
+     "ust": 57.15,
+     "m": "En düşük JP Morgan, en yüksek ING.",
+     "t": "2026-12-17",
+     "k": {
+      "ad": "Haberay",
+      "u": "https://www.haberay.com.tr/finans-kuruluslarinin-2027-dolar-ve-altin-ongoruleri-778h",
+      "tr": 1
+     }
+    }
+   }
+  },
+  "eur": {
+   "ad": "Euro",
+   "birim": "Euro",
+   "kisa": {
+    "a1": "Euro dolar karşısında zayıf, TL'deki değer kaybı bunu dengeliyor.",
+    "a3": "Bankalar euronun yılın ilk aylarında dolar karşısında zayıf kalmasını bekliyor.",
+    "a6": "Yaza doğru toparlanma bekleyenler var. Nisandaki Fransa seçimi belirsizlik yaratıyor.",
+    "a12": "20 yabancı kurumun 15'i euronun dolar karşısında güçlenmesini bekliyor."
+   },
+   "gorus": {
+    "a1": "ING, ocakta euronun dolar karşısında biraz daha gerileyebileceğini söylüyor. TL'nin değer kaybı bu düşüşü TL tarafında dengeleyebilir.",
+    "a3": "Nordea ve Rabobank euronun yılın başında dolar karşısında zayıf kalmasını bekliyor, çünkü ABD faizi daha yüksek. TL'nin değer kaybı ise euronun TL karşılığını yukarı itiyor.",
+    "a6": "ING yaza doğru 1,10-1,15 dolara toparlanma beklerken Nordea ilk yarı için 1,05 dolar öngörüyor. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlikler.",
+    "a12": "İncelenen 20 yabancı kurumun 15'i euronun 2027'de dolar karşısında toparlanmasını bekliyor. Buna TL'nin beklenen değer kaybı da eklenince TL karşılığı artabilir. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlik."
+   },
+   "etken": [
+    {
+     "y": -1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Dolar eurodan daha çok faiz veriyor",
+     "z": [
+      "ABD faizi %4,00-4,25",
+      "Euro faizi %2,75",
+      "Para dolara gidiyor"
+     ],
+     "a": "Aradaki fark euroyu zayıf tutuyor. ABD'de yeni artış gelirse fark yeniden açılır.",
+     "t": "2026-12-18",
+     "k": {
+      "ad": "StoneX",
+      "u": "https://www.stonex.com/en-gb/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes/"
+     },
+     "i": "faiz",
+     "o": "eurfed"
+    },
+    {
+     "y": 1,
+     "v": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "b": "Avrupa'da faiz yükseldi",
+     "z": [
+      "Euro faizi arttı",
+      "Euro biraz daha çok kazandırıyor",
+      "Euro destekleniyor"
+     ],
+     "a": "Avrupa Merkez Bankası aralıkta bu yılın üçüncü artışını yaptı.",
+     "t": "2026-12-18",
+     "k": {
+      "ad": "StoneX",
+      "u": "https://www.stonex.com/en-gb/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes/"
+     },
+     "i": "banka"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "b": "Asgari ücret %30 arttı",
+     "z": [
+      "Ücretler arttı",
+      "Fiyatlar da artabilir",
+      "TL zayıflarsa euro yükselir"
+     ],
+     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "Sözcü",
+      "u": "https://www.sozcu.com.tr/2027-asgari-ucret-belli-oldu-asgari-ucret-ne-kadar-oldu-yuzde-kac-zam-yapildi-p392755",
+      "tr": 1
+     },
+     "i": "ucret",
+     "o": "asgarieur"
+    },
+    {
+     "y": 1,
+     "v": [
+      2,
+      2,
+      3,
+      3
+     ],
+     "b": "Doların TL karşısında artması bekleniyor",
+     "z": [
+      "TL alım gücü kaybediyor",
+      "Dolar TL'de artıyor",
+      "Euro TL'de destekleniyor"
+     ],
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "t": "2026-12-11",
+     "k": {
+      "ad": "Forbes Türkiye",
+      "u": "https://www.forbes.com.tr/ekonomi/yil-sonu-enflasyon-beklentisi-yuzde-29-93-e-geriledi-12-ay-sonrasi-icin-yukseldi",
+      "tr": 1
+     },
+     "i": "para",
+     "o": "kur"
+    }
+   ],
+   "uzman": {
+    "a1": [
+     {
+      "ad": "ING",
+      "y": -1,
+      "b": "Ocakta 1,05-1,07 dolara gerileme olabilir.",
+      "t": "2026-12-15",
+      "k": {
+       "ad": "ING",
+       "u": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+      },
+      "yer": "dis"
+     }
+    ],
+    "a3": [
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "Mart için 1,10 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": -1,
+      "b": "Ocakta 1,05-1,07 dolara gerileme olabilir.",
+      "t": "2026-12-15",
+      "k": {
+       "ad": "ING",
+       "u": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Nordea",
+      "y": -1,
+      "b": "Yılın ilk yarısı için 1,05 dolar.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "FXStreet",
+       "u": "https://www.fxstreet.com/news/euro-early-2027-weakness-to-give-way-to-recovery-nordea-202612182116"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Investec",
+      "y": -1,
+      "b": "Yılın ilk yarısında 1,05 dolara inebilir.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Rabobank",
+      "y": -1,
+      "b": "Ocak-mart döneminde baskı altında kalmasını bekliyor.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "FXStreet",
+       "u": "https://www.fxstreet.com/news/euro-recovery-to-112-in-2027-faces-downside-risks-rabobank-202612221522"
+      },
+      "yer": "dis"
+     }
+    ],
+    "a6": [
+     {
+      "ad": "Helaba",
+      "y": 1,
+      "b": "Nisan-haziran için 1,13 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "Yaza doğru 1,10-1,15 dolar.",
+      "t": "2026-12-15",
+      "k": {
+       "ad": "ING",
+       "u": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MUFG",
+      "y": 1,
+      "b": "Nisan-haziran için 1,10 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Rabobank",
+      "y": 1,
+      "b": "Altı ay sonrası için 1,10 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Deutsche Bank",
+      "y": 1,
+      "b": "Yılın ilk yarısı için 1,08 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": -1,
+      "b": "Haziran için 1,06 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Nordea",
+      "y": -1,
+      "b": "Yılın ilk yarısı için 1,05 dolar.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "FXStreet",
+       "u": "https://www.fxstreet.com/news/euro-early-2027-weakness-to-give-way-to-recovery-nordea-202612182116"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Investec",
+      "y": -1,
+      "b": "Yılın ilk yarısında 1,05 dolara inebilir.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     }
+    ],
+    "a12": [
+     {
+      "ad": "Nomura",
+      "y": 1,
+      "b": "2027 sonu için 1,25 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Bank of America",
+      "y": 1,
+      "b": "2027 sonu için 1,20 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Crédit Agricole",
+      "y": 1,
+      "b": "2027 sonu için 1,17 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LBBW",
+      "y": 1,
+      "b": "2027 sonu için 1,17 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ING",
+      "y": 1,
+      "b": "2027 sonu için 1,16 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "2027 sonu için 1,16 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Goldman Sachs",
+      "y": 1,
+      "b": "2027 sonu için 1,15 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Deutsche Bank",
+      "y": 1,
+      "b": "2027 sonu için 1,15 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MUFG",
+      "y": 1,
+      "b": "2027 sonu için 1,15 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Helaba",
+      "y": 1,
+      "b": "2027 sonu için 1,15 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "TD Securities",
+      "y": 1,
+      "b": "2027 sonu için 1,14 dolar.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "Cumhuriyet",
+       "u": "https://www.cumhuriyet.com.tr/ekonomi/yabanci-bankalarin-euro-dolar-tahminleri-belli-oldu-2027-de-beklentiler-ne-yonde-2566105",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Investec",
+      "y": 1,
+      "b": "2027 sonu için 1,13 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Nordea",
+      "y": 1,
+      "b": "2027 sonu için 1,12 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Rabobank",
+      "y": 1,
+      "b": "2027 sonu için 1,12 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "2027 sonu için 1,08 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": -1,
+      "b": "2027 sonu için 1,05 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Danske Bank",
+      "y": -1,
+      "b": "12 ay sonrası için 1,05 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Morgan Stanley",
+      "y": -1,
+      "b": "2027 sonu için 1,05 dolar.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "Cumhuriyet",
+       "u": "https://www.cumhuriyet.com.tr/ekonomi/yabanci-bankalarin-euro-dolar-tahminleri-belli-oldu-2027-de-beklentiler-ne-yonde-2566105",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "BCA Research",
+      "y": -1,
+      "b": "2027 sonu için 1,05 dolar.",
+      "t": "2026-12-18",
+      "k": {
+       "ad": "Cumhuriyet",
+       "u": "https://www.cumhuriyet.com.tr/ekonomi/yabanci-bankalarin-euro-dolar-tahminleri-belli-oldu-2027-de-beklentiler-ne-yonde-2566105",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Mizuho",
+      "y": -1,
+      "b": "2027 için 1,03 dolar.",
+      "t": "2026-12-22",
+      "k": {
+       "ad": "aktiencheck",
+       "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "FXStreet",
+      "y": -1,
+      "b": "Euronun 1 dolara kadar inme riski var.",
+      "t": "2026-12-23",
+      "k": {
+       "ad": "FXStreet",
+       "u": "https://www.fxstreet.com/analysis/eur-usd-price-annual-forecast-euro-risks-parity-in-2027-as-fed-hikes-outpace-the-ecbs-202612231538"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "İnfo Yatırım",
+      "y": 1,
+      "b": "2027 sonu için 71,20 TL.",
+      "t": "2026-12-23",
+      "k": {
+       "ad": "İnfo Yatırım",
+       "u": "https://cdn.infoyatirim.com/Content/UploadedFile/sr2027.pdf",
+       "tr": 1
+      },
+      "yer": "tr"
+     }
+    ]
+   },
+   "emsal": [
+    {
+     "o": "eurfed",
+     "y": 0,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "asgarieur",
+     "y": 1,
+     "v": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "o": "eur6",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "o": "kur",
+     "y": 1,
+     "v": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "beklenti": {
+    "b": "Bankaların 12 aylık euro/dolar hedefleri",
+    "br": "dolar",
+    "simdi": 1.0687,
+    "alt": 1.03,
+    "ust": 1.25,
+    "m": "18 bankanın hedefleri. En düşük Mizuho, en yüksek Nomura.",
+    "t": "2026-12-22",
+    "k": {
+     "ad": "aktiencheck",
+     "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+    }
+   },
+   "aralik": {
+    "a1": {
+     "alt": 1.05,
+     "ust": 1.08,
+     "m": "ING ocak için 1,05-1,07 dolar bekliyor.",
+     "t": "2026-12-15",
+     "k": {
+      "ad": "ING",
+      "u": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+     }
+    },
+    "a3": {
+     "alt": 1.05,
+     "ust": 1.1,
+     "m": "En düşük Nordea, en yüksek UBS.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "aktiencheck",
+      "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+     }
+    },
+    "a6": {
+     "alt": 1.05,
+     "ust": 1.15,
+     "m": "En düşük Nordea, en yüksek ING.",
+     "t": "2026-12-22",
+     "k": {
+      "ad": "aktiencheck",
+      "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+     }
+    }
+   }
+  }
+ },
+ "emsal": {
+  "fed": {
+   "b": "ABD faiz artırırken ons altın",
+   "m": "2022 ve 2026'da düştü, 2004 ve 2015'te başlayan dönemlerde yükseldi. Yani faiz artışı tek başına düşüş demek değil.",
+   "k": [
+    {
+     "ad": "ABD Merkez Bankası faiz kararları",
+     "u": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "s": [
+    [
+     "2004-2006",
+     55
+    ],
+    [
+     "2015-2018",
+     15
+    ],
+    [
+     "2022 mart-kasım",
+     -11
+    ],
+    [
+     "2026 ağustos-kasım",
+     -13
+    ]
+   ]
+  },
+  "fedson": {
+   "b": "Faiz artışları bittikten sonraki 12 ayda ons altın",
+   "m": "Beş dönemin dördünde yükseldi.",
+   "k": [
+    {
+     "ad": "ABD Merkez Bankası faiz kararları",
+     "u": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "s": [
+    [
+     "1995",
+     7
+    ],
+    [
+     "2000",
+     -1
+    ],
+    [
+     "2006",
+     10
+    ],
+    [
+     "2018",
+     18
+    ],
+    [
+     "2023",
+     23
+    ]
+   ]
+  },
+  "asgari": {
+   "b": "Ocak zammından sonraki üç ayda gram altın",
+   "m": "2016'dan beri 13 zammın 11'inde yükseldi, tipik artış %12. Zamdan bağımsız herhangi bir üç ayda da tipik artış %9 oldu. Yani zammın payı var, ama artışın çoğu zaten görülen eğilim.",
+   "k": [
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "s": [
+    [
+     "2022",
+     17
+    ],
+    [
+     "2023",
+     8
+    ],
+    [
+     "2024",
+     17
+    ],
+    [
+     "2025",
+     20
+    ],
+    [
+     "2026",
+     17
+    ]
+   ]
+  },
+  "asgariusd": {
+   "b": "Ocak zammından sonraki üç ayda dolar/TL",
+   "m": "2016'dan beri 13 zammın 11'inde yükseldi, tipik artış %5. Zamdan bağımsız herhangi bir üç ayda da tipik artış %5. Yani zammın dolara belirgin bir ek etkisi görülmüyor.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "s": [
+    [
+     "2022",
+     7
+    ],
+    [
+     "2023",
+     2
+    ],
+    [
+     "2024",
+     10
+    ],
+    [
+     "2025",
+     6
+    ],
+    [
+     "2026",
+     4
+    ]
+   ]
+  },
+  "asgarieur": {
+   "b": "Ocak zammından sonraki üç ayda euro/TL",
+   "m": "Son beş ocak zammının hepsinde yükseldi. TL bu yıllarda zaten değer kaybediyordu.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "s": [
+    [
+     "2022",
+     5
+    ],
+    [
+     "2023",
+     3
+    ],
+    [
+     "2024",
+     10
+    ],
+    [
+     "2025",
+     10
+    ],
+    [
+     "2026",
+     2
+    ]
+   ]
+  },
+  "ocak": {
+   "b": "Ocak aylarında ons altın",
+   "m": "Son 20 ocağın 17'sinde aralık ortalamasının üstüne çıktı. Nedeni kesin değil, bu yıl da tekrarlanacağı anlamına gelmez.",
+   "k": [
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "s": [
+    [
+     "2022",
+     2
+    ],
+    [
+     "2023",
+     6
+    ],
+    [
+     "2024",
+     0
+    ],
+    [
+     "2025",
+     2
+    ],
+    [
+     "2026",
+     10
+    ]
+   ],
+   "n": [
+    17,
+    20,
+    "ocak ayının",
+    "yükseldi"
+   ]
+  },
+  "dolar": {
+   "b": "Doların bir günde belirgin güçlendiği günlerde altın",
+   "m": "Mart 2024'ten beri euro/doların bir günde %0,5'ten çok düştüğü günlere bakıldı. Altın o günlerde ortalama %1 geriledi.",
+   "k": [
+    {
+     "ad": "Günlük fiyat kayıtları",
+     "u": "https://github.com/fawazahmed0/exchange-api"
+    }
+   ],
+   "n": [
+    47,
+    63,
+    "günün",
+    "düştü"
+   ]
+  },
+  "kur": {
+   "b": "12 ay sonra dolar/TL",
+   "m": "2005'ten beri her ay başlayan 12 aylık dönemlere bakıldı.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "n": [
+    214,
+    251,
+    "dönemin",
+    "yükseldi"
+   ]
+  },
+  "gumus": {
+   "b": "Altının bir günde %1'den çok düştüğü günlerde",
+   "m": "Mart 2024'ten beri 116 gün. Gümüş 110'unda birlikte düştü ve düşüşü daha sert oldu.",
+   "k": [
+    {
+     "ad": "Günlük fiyat kayıtları",
+     "u": "https://github.com/fawazahmed0/exchange-api"
+    }
+   ],
+   "s": [
+    [
+     "Altın",
+     -2.0
+    ],
+    [
+     "Gümüş",
+     -3.4
+    ]
+   ]
+  },
+  "son": {
+   "b": "ABD'nin 16 Eylül 2026 faiz artışından 30 gün sonra",
+   "m": "Gümüş, altından üç kat fazla düştü. Tek örnek olduğu için kural sayılmaz.",
+   "k": [
+    {
+     "ad": "ABD Merkez Bankası faiz kararları",
+     "u": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    {
+     "ad": "Günlük fiyat kayıtları",
+     "u": "https://github.com/fawazahmed0/exchange-api"
+    }
+   ],
+   "s": [
+    [
+     "Altın",
+     -3.4
+    ],
+    [
+     "Gümüş",
+     -10.6
+    ],
+    [
+     "Euro/dolar",
+     -2.7
+    ]
+   ]
+  },
+  "eurfed": {
+   "b": "ABD faiz artırırken euro/dolar",
+   "m": "2022 ve 2026'da zayıfladı, 2004 ve 2015'te başlayan dönemlerde güçlendi.",
+   "k": [
+    {
+     "ad": "ABD Merkez Bankası faiz kararları",
+     "u": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "s": [
+    [
+     "2004-2006",
+     5
+    ],
+    [
+     "2015-2018",
+     6
+    ],
+    [
+     "2022 şubat-eylül",
+     -13
+    ],
+    [
+     "2026 ağustos-kasım",
+     -4
+    ]
+   ]
+  },
+  "kotu": {
+   "b": "Altının %10'dan çok düştüğü yıllardan sonraki yıl",
+   "m": "Ons altın 1975'ten beri yedi kez böyle bir yıl geçirdi. Sonraki yıl dördünde yükseldi, üçünde düştü. Kötü bir yılın ardından toparlanma garanti değil.",
+   "k": [
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "s": [
+    [
+     "1982",
+     9
+    ],
+    [
+     "1984",
+     -18
+    ],
+    [
+     "1985",
+     1
+    ],
+    [
+     "1989",
+     -2
+    ],
+    [
+     "1998",
+     1
+    ],
+    [
+     "2014",
+     -2
+    ],
+    [
+     "2016",
+     8
+    ]
+   ]
+  },
+  "kur3": {
+   "b": "3 ay sonra dolar/TL",
+   "m": "2005'ten beri her ay başlayan üç aylık dönemlere bakıldı. Tipik artış %3.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "n": [
+    184,
+    260,
+    "dönemin",
+    "yükseldi"
+   ]
+  },
+  "kur6": {
+   "b": "6 ay sonra dolar/TL",
+   "m": "2005'ten beri her ay başlayan altı aylık dönemlere bakıldı. Tipik artış %8.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "n": [
+    192,
+    257,
+    "dönemin",
+    "yükseldi"
+   ]
+  },
+  "gram6": {
+   "b": "6 ay sonra gram altın",
+   "m": "2005'ten beri her ay başlayan altı aylık dönemlere bakıldı. Tipik artış %14. Bunun büyük bölümü TL'nin değer kaybından geliyor.",
+   "k": [
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "n": [
+    206,
+    257,
+    "dönemin",
+    "yükseldi"
+   ]
+  },
+  "eur6": {
+   "b": "6 ay sonra euro/TL",
+   "m": "2005'ten beri her ay başlayan altı aylık dönemlere bakıldı. Tipik artış %8.",
+   "k": [
+    {
+     "ad": "Avrupa Merkez Bankası kurları",
+     "u": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+   ],
+   "n": [
+    192,
+    257,
+    "dönemin",
+    "yükseldi"
+   ]
+  },
+  "ceyrek": {
+   "b": "Yılın ilk üç ayında ons altın",
+   "m": "Son 20 yılın 16'sında mart ortalaması, önceki aralık ortalamasının üstündeydi. Bu yıl da tekrarlanacağı anlamına gelmez.",
+   "k": [
+    {
+     "ad": "Dünya Bankası aylık fiyatları",
+     "u": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "s": [
+    [
+     "2022",
+     9
+    ],
+    [
+     "2023",
+     6
+    ],
+    [
+     "2024",
+     7
+    ],
+    [
+     "2025",
+     13
+    ],
+    [
+     "2026",
+     13
+    ]
+   ],
+   "n": [
+    16,
+    20,
+    "yılın",
+    "yükseldi"
+   ]
+  }
+ },
+ "sinama": {
+  "a1": [
+   58,
+   572,
+   51
+  ],
+  "a3": [
+   55,
+   608,
+   53
+  ],
+  "a6": [
+   62,
+   607,
+   57
+  ],
+  "a12": [
+   61,
+   607,
+   60
+  ]
+ }
+}
