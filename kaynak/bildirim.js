@@ -83,7 +83,7 @@ window.Bildirim = (c) => {
   function tazele() { clearTimeout(zaman); zaman = setTimeout(() => { if (!D.hazir) return; hesapla(); }, 160); }
   // Fiyat alarmı ya da birikim varsa Harcama bölümündeyken de fiyatlar beş dakikada bir alınır.
   let sonIstek = 0;
-  function fiyatIste(zorla) { const d = Fiyat.durum().son, t = Date.now(); if (document.hidden || t - sonIstek < (zorla ? 4000 : 3e5) || (d && t - d.alindi < 3e5) || !(zorla || alarmlar().length || B.portfoy().acik.length)) return; sonIstek = t; Fiyat.yenile(); }
+  function fiyatIste(zorla) { const d = Fiyat.durum().son, t = Date.now(); if (arkada() || t - sonIstek < (zorla ? 4000 : 3e5) || (d && t - d.alindi < 3e5) || !(zorla || alarmlar().length || B.portfoy().acik.length)) return; sonIstek = t; Fiyat.yenile(); }
   function hesapla() {
     fiyatIste();
     try { liste = D.belgeler.size ? uret() : []; } catch (e) { liste = []; setTimeout(() => { throw e; }); } hatirlatmalar(); yinele();
@@ -116,7 +116,7 @@ window.Bildirim = (c) => {
   function duyur() {
     if (document.querySelector('dialog[open]') || $('#acilis')) { clearTimeout(bekSure); bekSure = setTimeout(() => { if (yeniler().some((x) => x.onem > 1 && !dr.gor.includes(x.id))) duyur(); }, 1500); return; }
     const l = yeniler().filter((x) => x.onem > 1 && !dr.gor.includes(x.id)); if (!l.length) return; dr.gor.push(...l.map((x) => x.id)); l.forEach((x) => { dr.son[x.id] = bugun(); }); sakla();
-    cihaza(l.filter(telefona)); if (!document.hidden) goster_(l);
+    cihaza(l.filter(telefona)); if (!arkada()) goster_(l);
   }
   function goster_(l) {
     const x = l[0], e = $('#duy'), kap_ = duyKapa; let y0 = null;
@@ -258,6 +258,6 @@ window.Bildirim = (c) => {
       grup('Neler eklensin?', a('kart', 'gun', 'Kart son ödeme günleri', ayar().gun > 1 ? `${ayar().gun} gün önce, bir gün önce ve o gün` : 'Bir gün önce ve o gün'), a('kredi', 'gelir', 'Kredi taksitleri', 'Bir gün önce ve o gün'), a('duzenli', 'yenile', 'Düzenli ödemeler', 'Abonelik ve faturaların tahmini günü'), a('ekstre', 'yukle', 'Ekstre yükleme', 'Hesap kesiminden bir gün sonra, her ay')), say, dg,
       h('p', {class: 'mut kk'}, ios ? 'İndirilen dosyayı açın, “Tümünü Ekle”ye dokunup bir takvim seçin. Dosya kendiliğinden açılmazsa Dosyalar uygulamasındaki İndirilenler klasöründen açın.' : 'İndirilen dosyayı açıp takviminize ekleyin.', ' Dosyada tutar yer almaz. Yeni ekstre yüklediğinizde dosyayı yeniden oluşturabilirsiniz.')), null, geri);
   }
-  setInterval(() => { if (!D.hazir) return; if (!document.hidden) fiyatIste(); if (Object.values(dr.hat).some((x) => !x.geldi && x.t <= an_())) hesapla(); }, 20000); setInterval(() => { if (D.hazir) hesapla(); }, 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); }); addEventListener('fiyat', tazele);
+  setInterval(() => { if (!D.hazir) return; if (!arkada()) fiyatIste(); if (Object.values(dr.hat).some((x) => !x.geldi && x.t <= an_())) hesapla(); }, 20000); setInterval(() => { if (D.hazir) hesapla(); }, 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); }); addEventListener('fiyat', tazele);
   return {gunlukAc, gunlukVeri, cihazIzni, tazele, merkez, ayarlari, takvimAc, icsIndir, olaylar, ics, sayi: () => yeniler().filter((x) => x.onem > 1).length, liste: () => gorunen(), sifirla: () => { dr = {ilk: {}, oku: [], sil: [], gor: [], yap: {}, son: {}, hat: {}}; sakla(); liste = []; sonAn = ''; rozet(); }, ios, evde};
 };

@@ -6,6 +6,10 @@
 // diğer ikisinden bulunan beklenen fiyata uymuyorsa ya da okunamıyorsa yerine o ikisinin ortalamasından hesaplanan fiyat geçer.
 // Altınkaynak tarayıcıdan doğrudan okumaya izin vermediği için herkese açık sayfası r.jina.ai okuyucusuyla alınır.
 // Son okunan fiyatlar cihazda tutulur; bağlantı yokken saatiyle birlikte gösterilir.
+// iPhone, ana ekrana eklenen uygulamada "sayfa gizli" bilgisini uykudan dönünce yanlış verebiliyor. Orada bu bilgiye güvenilmez;
+// uygulama gerçekten arka plandaysa telefon zaten bütün zamanlayıcıları durdurur.
+const evUyg = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.arkada = () => document.hidden && !evUyg();
 (() => {
   'use strict';
   const K = 'cuzdan-fiyat', KO = 'cuzdan-fiyat-oran';
@@ -44,8 +48,8 @@
       const [al, dv] = await Promise.all([cek(AK + 'Gold' + taze(), 8000, true).then(dizi), hafif && Date.now() - dvz.z < 110000 ? dvz.l : dovizAl()]), m = new Map([...al, ...dv].map((x) => [x.Kod, x])), g = m.get('GA'), z = /^(\d\d)\.(\d\d)\.(\d{4}) (.{8})/.exec(g.GuncellenmeZamani);
       return topla(`${z[3]}-${z[2]}-${z[1]} ${z[4]}`, (k) => { const x = m.get(ES[k][0]); return x && {al: say(x.Alis), sat: say(x.Satis)}; });
     },
-    async T() { const j = await cek('https://finans.truncgil.com/v4/today.json', 9000); return topla(j.Update_Date, (k) => { const x = j[ES[k][1]]; return x && {al: +x.Buying, sat: +x.Selling, deg: Number.isFinite(+x.Change) ? +x.Change : null}; }); },
-    async G() { const j = await cek('https://api.gramhane.com/v1/prices.json', 9000); return topla(j.meta && j.meta.tarih, (k) => { const n = ES[k][2], x = n && ((j.kurlar || {})[n] || (j.ziynet_ve_diger || {})[n]); return x && {al: +x.alis, sat: +x.satis, deg: Number.isFinite(+x.yuzde) ? +x.yuzde : null}; }); },
+    async T() { const j = await cek('https://finans.truncgil.com/v4/today.json', 8000); return topla(j.Update_Date, (k) => { const x = j[ES[k][1]]; return x && {al: +x.Buying, sat: +x.Selling, deg: Number.isFinite(+x.Change) ? +x.Change : null}; }); },
+    async G() { const j = await cek('https://api.gramhane.com/v1/prices.json', 8000); return topla(j.meta && j.meta.tarih, (k) => { const n = ES[k][2], x = n && ((j.kurlar || {})[n] || (j.ziynet_ve_diger || {})[n]); return x && {al: +x.alis, sat: +x.satis, deg: Number.isFinite(+x.yuzde) ? +x.yuzde : null}; }); },
   };
 
   // ---------- Birleştirme ----------
@@ -83,19 +87,22 @@
 
   // Aynı anda tek istek; sonuç ya da hata "fiyat" olayıyla duyurulur. Telefon uyurken yarım kalan istek sonrakileri bekletmesin: 20 saniyeyi geçen bırakılır.
   // hafif: kendiliğinden yenileme. Altınkaynak her seferinde, dakikada bir değişen diğer kaynaklar bir dakika dolunca okunur.
-  let basla = 0, sira = 0; const elde = {T: null, G: null};
+  let basla = 0, sira = 0, bos = 0, deneme = 0; const elde = {T: null, G: null};
   function yenile(hafif) {
     if (surer && Date.now() - basla < 20000) return surer; basla = Date.now(); const no = ++sira;
     return surer = (async () => {
       const dene = async (s) => {
         if (hafif === true && s !== 'A' && elde[s] && Date.now() - elde[s].z < 50000) return elde[s].x;
-        try { const x = await OKU[s](hafif === true); hal[s] = {ok: true, t: x.t}; if (s !== 'A') elde[s] = {z: Date.now(), x}; return x; } catch (e) { hal[s] = {ok: false, t: hal[s] && hal[s].t}; return null; }
+        try { const x = await OKU[s](hafif === true); hal[s] = {ok: true, t: x.t}; if (s !== 'A') elde[s] = {z: Date.now(), x}; return x; } catch (e) { hal[s] = {ok: false, t: hal[s] && hal[s].t, n: e.name === 'AbortError' ? 'yanıt vermedi' : e.message === 'durum' ? 'reddetti' : e.name === 'TypeError' ? 'bağlanamadı' : 'okunamadı'}; return null; }
       };
       let [A, T, G] = await Promise.all(['A', 'T', 'G'].map(dene));
-      if (!A) { await new Promise((o) => setTimeout(o, 1500)); A = await dene('A'); if (!T && !G) T = await dene('T'); }
+      if (!A) { await new Promise((o) => setTimeout(o, 1500)); const hic = !T && !G; [A, T] = await Promise.all([dene('A'), hic ? dene('T') : T]); }
+      deneme = Date.now();
+      // İnternet varken üst üste hiçbir kaynak yanıt vermiyorsa bağlantı uykudan dönüşte takılmış olabilir.
+      if (A || T || G) bos = 0; else if (++bos >= 2) dispatchEvent(new Event('fiyat-takildi'));
       if (no !== sira) return false;
       // Tek seferlik aksamada kuyumcunun üç dakikadan yeni fiyatı, hesaplanan fiyattan daha doğrudur.
-      if (!A && son && son.ham && son.ham.A && Date.now() - an(son.ham.A.t) < 3 * 60000) A = son.ham.A;
+      const okundu = !!(A || T || G); if (okundu && !A && son && son.ham && son.ham.A && Date.now() - an(son.ham.A.t) < 3 * 60000) A = son.ham.A;
       const yas = son ? Date.now() - son.alindi : Infinity;
       if (A || T || G) {
         const h = {...(A && {A}), ...(T && {T}), ...(G && {G})}, t = ele(h, son), b = birlestir(t, son);
@@ -114,5 +121,5 @@
   const turSec = (t) => { tur = t; try { localStorage.setItem('cuzdan-fiyat-turu', t); } catch { /* yalnız bu oturumda */ } };
   // Kuyumcu fiyatı o an Altınkaynak'tan mı okundu, yoksa diğer kaynaklardan mı hesaplandı?
   const dogrudan = () => tur === 'serbest' || !!(son && son.kul);
-  window.Fiyat = {yenile, dogrudan, hal: () => ['A', 'T', 'G'].map((s) => [AD[s], hal[s]]), durum: () => ({son, hata, suruyor: !!surer}), al, serbest, kaynaklar, yeni, tur: () => tur, turSec, hesapli: (k) => tur === 'kuyumcu' && !!son && (son.hes || []).includes(k), anahtar: () => (son ? son.alindi : 0) + tur, imza: () => JSON.stringify([tur, son && (tur === 'serbest' ? son.v : son.k)])};
+  window.Fiyat = {yenile, dogrudan, deneme: () => deneme, hal: () => ['A', 'T', 'G'].map((s) => [AD[s], hal[s]]), durum: () => ({son, hata, suruyor: !!surer}), al, serbest, kaynaklar, yeni, tur: () => tur, turSec, hesapli: (k) => tur === 'kuyumcu' && !!son && (son.hes || []).includes(k), anahtar: () => (son ? son.alindi : 0) + tur, imza: () => JSON.stringify([tur, son && (tur === 'serbest' ? son.v : son.k)])};
 })();

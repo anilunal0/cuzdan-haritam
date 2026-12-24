@@ -137,7 +137,8 @@ window.Birikim = (c) => {
       h('div', {class: 'hap duz'}, [['kuyumcu', 'Kuyumcu'], ['serbest', 'Serbest piyasa']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(t === k), onclick: () => { Fiyat.turSec(k); ciz(); kaynakAc(); }}, a))),
       h('p', {}, t === 'kuyumcu' ? 'Altınkaynak’ın canlı alış ve satış fiyatlarıdır. Bozdururken ve alırken karşılaşacağınız fiyata en yakın olan budur.' : 'Borsadaki fiyattır. Kuyumcuda geçerli değildir, alış ve satış arası çok dardır.'),
       t === 'kuyumcu' && h('p', {}, 'Her güncellemede Truncgil ve Gramhane ile karşılaştırılır. Altınkaynak’a ulaşılamazsa ya da fiyatı diğerlerine uymuyorsa, fiyat bu iki kaynağın ortalamasından hesaplanır.'),
-      h('dl', {class: 'bil'}, Fiyat.hal().map(([a, x]) => h('div', {}, h('dt', {}, a), h('dd', {class: x && !x.ok ? 'aza' : ''}, !x ? 'Henüz okunmadı' : x.ok ? `${x.t.slice(11, 16)} fiyatı okundu` : 'Şu an okunamıyor')))),
+      h('dl', {class: 'bil'}, Fiyat.hal().map(([a, x]) => h('div', {}, h('dt', {}, a), h('dd', {class: x && !x.ok ? 'aza' : ''}, !x ? 'Henüz okunmadı' : x.ok ? `${x.t.slice(11, 16)} fiyatı okundu` : `Şu an okunamıyor (${x.n})`)))),
+      Fiyat.deneme() > 0 && h('p', {class: 'mut kk'}, `Son deneme ${new Date(Fiyat.deneme()).toLocaleTimeString('tr-TR')}, ${evUyg() ? 'ana ekran uygulaması' : 'tarayıcı'}.`),
       h('p', {class: 'mut kk'}, 'Uygulama açıkken yarım dakikada bir yenilenir. Banka ve diğer kuyumcuların fiyatı farklı olabilir.'),
       h('div', {class: 'cift'}, dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'), dis('https://www.haremaltin.com/', 'Harem Altın'))]);
   }
@@ -332,8 +333,8 @@ window.Birikim = (c) => {
     const f = Fiyat.imza(), ayni = f === cizilenF; cizilenF = f; if (G.mod !== 'birikim') return;
     if (ayni && $('#fsaat')) { for (const e of [$('#fsaat'), $('#psaat')]) if (e) e.replaceChildren(...saatYazi()); } else ciz();
   }));
-  const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 28000)) Fiyat.yenile(true); };
-  setInterval(gerek, 5000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
+  const gerek = () => { const d = Fiyat.durum().son; if (!arkada() && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 28000)) Fiyat.yenile(true); };
+  setInterval(gerek, 5000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online', 'resume']) addEventListener(o, gerek); addEventListener('pointerdown', gerek, {passive: true, capture: true});
 
   return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: c.ongoru}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN, V};
 };
