@@ -1,4 +1,4 @@
-# Görünüm verisini güncelleme
+# Öngörü sekmesinin verisini güncelleme
 
 Hafta içi her sabah yapılan işin kuralları. Yalnız `gorunum.json` ve `piyasa.json` değişir. Depo herkese açıktır; kullanıcıya ait hiçbir bilgi yazılmaz.
 

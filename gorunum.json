@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24 10:43",
+ "t": "2026-12-24 11:04",
  "kur": {
   "simdi": 51.63,
   "on2": 61.89
@@ -39,9 +39,9 @@
    "ad": "Altın",
    "birim": "Gram altın",
    "kisa": {
-    "a1": "27 Ocak'taki ABD faiz kararı belirleyici. Artış altını zorlar, beklemek rahatlatır.",
-    "a3": "ABD faizi altını baskılıyor, zayıflayan TL gram fiyatını destekliyor.",
-    "a6": "Dünya fiyatında baskı bekleniyor, TL'deki değer kaybı gram altını ayakta tutuyor.",
+    "a1": "27 Ocak'ta ABD faizi artırırsa altın düşebilir, artırmazsa yükselebilir.",
+    "a3": "Yüksek ABD faizi altını düşürüyor, TL'nin değer kaybı ise gram altını yükseltiyor.",
+    "a6": "Altının dünya fiyatı düşebilir, TL'nin değer kaybı ise gram altını destekliyor.",
     "a12": "Bankaların 2027 sonu hedefleri bugünün üstünde. Aynı bankalar 2026'da yanılmıştı."
    },
    "gorus": {
@@ -979,8 +979,8 @@
    "ad": "Gümüş",
    "birim": "Gram gümüş",
    "kisa": {
-    "a1": "ABD faizi gümüşü altından daha sert etkiliyor.",
-    "a3": "Faiz baskısı sürüyor, kurumlar ise fiyatı bugünkünden yüksek bekliyor.",
+    "a1": "Yüksek ABD faizi gümüşü altından daha çok düşürüyor.",
+    "a3": "Yüksek ABD faizi gümüşü zorluyor, kurumlar ise bugünkünden yüksek fiyat bekliyor.",
     "a6": "Beklentiler yukarı yönlü, güneş panellerinde azalan kullanım ise risk.",
     "a12": "Banka hedefleri bugünün üstünde, ama aralarındaki fark çok büyük."
    },

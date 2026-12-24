@@ -1,13 +1,13 @@
-// Görünüm: 1, 3, 6 ay ve 1 yıl için tek bir genel görüş. Ağırlığı Türk ve yabancı kurumlarla uzmanların adıyla yazılan beklentileri taşır;
+// Öngörü sekmesi: 1, 3, 6 ay ve 1 yıl için tek bir genel görüş. Ağırlığı Türk ve yabancı kurumlarla uzmanların adıyla yazılan beklentileri taşır;
 // haberler, fiyatın gidişatı (canlı) ve geçmişte benzer durumlar da katılır. Araştırma gorunum.json'dan gelir. Yatırım tavsiyesi değildir; al ya da sat önerisi üretmez.
 window.Gundem = (c) => {
   'use strict';
-  const {h, s, ik, tl, gunAd, bugun, yerel, pencere, B, Fiyat, ciz} = c, K = 'cuzdan-gorunum', PY = window.Piyasa({yerel, bugun, Fiyat, duyur: () => { kaydet(); ciz(); tazele(); }});
+  const {h, s, ik, tl, gunAd, bugun, yerel, pencere, B, Fiyat, ciz} = c, K = 'cuzdan-gorunum', PY = window.Piyasa({yerel, bugun, Fiyat, duyur: () => { kaydet(); ciz(); }});
   let v = null; const gecerli = (j) => j && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(j.t || '') && j.emsal && j.grup && Object.values(j.grup).every((x) => Array.isArray(x.etken) && x.kisa && x.gorus && x.uzman && Array.isArray(x.uzman.a1));
   try { const j = JSON.parse(yerel.al(K)); if (gecerli(j)) v = j; } catch { /* önbellek yok */ }
   try { for (const x of ['cuzdan-gundem', 'cuzdan-gundem-karne', 'cuzdan-gorus', 'cuzdan-gorus-karne', 'cuzdan-gorus-vade']) localStorage.removeItem(x); } catch { /* eski sürümün kayıtları */ }
   let sonBak = 0;
-  function yukle() { PY.yukle(); if (Date.now() - sonBak < 30 * 60000) return; sonBak = Date.now(); fetch('gorunum.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((j) => { if (!gecerli(j)) return; const yeni = !v || j.t !== v.t; v = j; if (yeni) { yerel.yaz(K, JSON.stringify(j)); kaydet(); ciz(); tazele(); } }).catch(() => {}); }
+  function yukle() { PY.yukle(); if (Date.now() - sonBak < 30 * 60000) return; sonBak = Date.now(); fetch('gorunum.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((j) => { if (!gecerli(j)) return; const yeni = !v || j.t !== v.t; v = j; if (yeni) { yerel.yaz(K, JSON.stringify(j)); kaydet(); ciz(); } }).catch(() => {}); }
   const gun = (t) => Math.round((Date.parse(bugun()) - Date.parse(t.slice(0, 10))) / 864e5), tarih = (t) => gunAd(t.slice(0, 10)) + (t.slice(0, 4) !== bugun().slice(0, 4) ? ' ' + t.slice(0, 4) : '');
   const grupOf = (k) => B.ALTIN.has(k) || k === 'taki' ? 'altin' : ['gumus', 'usd', 'eur'].includes(k) ? k : null, ANA = {altin: 'gram', gumus: 'gumus', usd: 'usd', eur: 'eur'};
   // Süre: [düğme, veri sırası, cümle, araştırma en çok kaç gün geçerli, ay, gün]
@@ -61,11 +61,6 @@ window.Gundem = (c) => {
     const R = 54, X = (a, r) => (70 + r * Math.cos(a * Math.PI / 180)).toFixed(1), Y = (a, r) => (66 - r * Math.sin(a * Math.PI / 180)).toFixed(1), yay = (a, b, k) => s('path', {d: `M${X(a, R)} ${Y(a, R)}A${R} ${R} 0 0 1 ${X(b, R)} ${Y(b, R)}`, class: k}), a = 90 - sik(p) * 84;
     return s('svg', {viewBox: '0 0 140 76', class: 'gxg', role: 'img', 'aria-label': `Gösterge: ${YON[y][0]}`}, yay(180, 110, 'd' + (y < 0 ? ' s' : '')), yay(106, 74, 'k' + (y ? '' : ' s')), yay(70, 0, 'y' + (y > 0 ? ' s' : '')), s('path', {d: `M${X(a + 90, 4)} ${Y(a + 90, 4)}L${X(a, 42)} ${Y(a, 42)}L${X(a - 90, 4)} ${Y(a - 90, 4)}Z`, class: 'i'}), s('circle', {cx: 70, cy: 66, r: 5.5, class: 'i'}));
   }
-  function kivilcim(g, d) {
-    const r = PY.seri(g); if (!r) return h('i'); const bas = PY.ekle(r[r.length - 1].t, -VD[d][5]), l = r.filter((x) => x.t >= bas).filter((x, i, a) => i % Math.ceil(a.length / 42) === 0 || i === a.length - 1), p = l.map((x) => x.p), a = Math.min(...p), b = Math.max(...p), X = (i) => 2 + i / (l.length - 1) * 60, Y = (n) => 22 - (n - a) / (b - a || 1) * 18, son = p[p.length - 1];
-    return s('svg', {viewBox: '0 0 68 26', class: 'gxk ' + (renkS(son / p[0] - 1) || 'duz'), 'aria-hidden': 'true'}, s('path', {d: p.map((n, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(n).toFixed(1)}`).join('')}), s('circle', {cx: X(l.length - 1), cy: Y(son), r: 2.6}));
-  }
-  const vadeSec = (f) => h('div', {class: 'gxv', role: 'group', 'aria-label': 'Süre'}, Object.entries(VD).map(([k, x]) => h('button', {type: 'button', 'aria-pressed': String(k === vd), onclick: () => { if (k === vd) return; vd = k; yerel.yaz('cuzdan-gorunum-sure', k); f(); }}, x[0])));
   const sureAd = (ms) => { const s_ = ms / 36e5; return s_ < 1 ? `${Math.max(1, Math.round(ms / 6e4))} dakika` : s_ < 36 ? `${Math.round(s_)} saat` : `${Math.round(s_ / 24)} gün`; };
 
   // ——— Siz yokken
@@ -75,33 +70,51 @@ window.Gundem = (c) => {
 
   let girT = 0; function giris(p) { if (!Fiyat.yeni() || Date.now() - girT < 6e4) return; girT = Date.now(); if (PY.yokken()) yokken(p); PY.girisYaz(p.deger); }
 
-  // ——— Birikim ekranındaki kart: solda geçmişte ne oldu, sağda gelecek için görüş
-  function kart(p) {
-    yukle(); if (!v) return null; PY.haberAl(); giris(p); const l = elde(p), kap = h('section', {class: 'bol'});
-    const cizK = () => { const ad = VD[vd][0]; kap.replaceChildren(h('h2', {}, 'Görünüm'), vadeSec(cizK), h('div', {class: 'kutu gnd'}, ...[yokB(p)].filter(Boolean),
-      h('div', {class: 'gxs gxs0', 'aria-hidden': 'true'}, h('span'), h('span', {}, h('b', {}, 'Geçmiş'), h('small', {}, `son ${ad}`)), h('span', {}, h('b', {}, 'Gelecek'), h('small', {}, `${ad} sonrası`))),
-      ...l.map((g) => { const o = gorus(g, vd), b = PY.deg(g, VD[vd][5]); return h('button', {type: 'button', class: 'gxs', 'aria-label': `${v.grup[g].birim}. Geçmiş, son ${ad}: ${b == null ? 'bilinmiyor' : yz(b)}. Gelecek, ${ad} sonrası: ${o.tam ? YON[o.yon][0] : 'araştırma eski'}`, onclick: () => ac(g)}, h('span', {class: 'gxsa'}, arma(g), h('b', {}, v.grup[g].birim)), h('span', {class: 'gxsg'}, kivilcim(g, vd), b != null && h('b', {class: renkS(b)}, yz(b))), o.tam ? etiket(o.yon) : h('span', {class: 'gxe krs'}, 'Eski veri')); }),
-      h('button', {type: 'button', class: 'gna kk', onclick: () => ac()}, h('span', {class: 'mut'}, `Fiyatlar canlı, araştırma ${tarih(v.t)}`), h('b', {}, 'Ayrıntılar')))); };
-    cizK(); return kap;
+  // ——— Portföy ekranı: kazanç ve kayıp, birikimin gelişimi
+  const pzt = (t) => PY.ekle(t, -((new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7)), gt = (t, o) => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', o), rn = (n) => n > 0 ? 'art' : n < 0 ? 'aza' : '';
+  const secici = (l, k, f) => h('div', {class: 'gxv', st: {'--n': l.length}, role: 'group'}, l.map(([a, b]) => h('button', {type: 'button', 'aria-pressed': String(a === k), onclick: () => f(a)}, b)));
+  // Üstünde tutarı, altında tarihi yazan çubuklar. k: [[tarih, tutar]], alt: tarih yazısı, sec: dokunulan çubuk
+  function cubuklar(k, alt, sec, isr) {
+    const W = 340, g = W / Math.max(k.length, 5), art = Math.max(0, ...k.map((x) => x[1])), eks = Math.min(0, ...k.map((x) => x[1])), H = 92, bo = H / (art - eks || 1), y0 = 18 + art * bo, dip = y0 - eks * bo + (eks < 0 ? 18 : 4), im = [];
+    const kis = (n) => (n < 0 ? '−' : isr ? '+' : '') + (Math.abs(n) >= 9999.5 ? tl(Math.abs(n) / 1000) + ' bin' : tl(Math.abs(n))), yaz = (i) => { im.forEach((e, j) => e.classList.toggle('s', j === i)); sec(i); };
+    const svg = s('svg', {viewBox: `0 0 ${W} ${dip + 18}`, class: 'gxh_', role: 'img', 'aria-label': k.map(([t, d]) => `${alt(t)} ${tl(d)} TL`).join(', ')}, s('line', {x1: 0, x2: k.length * g, y1: y0, y2: y0, class: 'gxn'}), ...k.map(([t, d], i) => {
+      const x = i * g + g / 2, b = Math.max(2, Math.abs(d) * bo), gn = Math.min(g * 0.62, 36); return im[i] = s('g', {}, s('rect', {x: x - gn / 2, width: gn, y: d >= 0 ? y0 - b : y0, height: b, rx: 4, class: !isr && d >= 0 ? 'o' : d >= 0 ? 'y' : 'd'}), s('text', {x, y: d >= 0 ? y0 - b - 6 : y0 + b + 14, class: 'gxh1'}, Math.round(d) ? kis(d) : '0'), s('text', {x, y: dip + 14, class: 'gxh2'}, alt(t)));
+    }));
+    const tut = (e) => { const r = svg.getBoundingClientRect(); yaz(Math.max(0, Math.min(k.length - 1, Math.floor((e.clientX - r.left) / r.width * W / g)))); }; svg.addEventListener('pointerdown', tut); svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) tut(e); }); yaz(k.length - 1); return svg;
   }
-
-  // ——— Birikim ekranı: birikimin fiyat değişiminden gelen günlük, haftalık ve aylık artışı ya da azalışı
-  const SK = {gun: ['Günlük', 'gün', 15, (t) => t], hafta: ['Haftalık', 'hafta', 12, (t) => PY.ekle(t, -((new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7))], ay: ['Aylık', 'ay', 12, (t) => t.slice(0, 7)]}; let sk = SK[yerel.al('cuzdan-degisim')] ? yerel.al('cuzdan-degisim') : 'gun';
+  const ayKisa = (t) => t === bugun().slice(0, 7) ? 'Bu ay' : gt(t + '-15', {month: 'short'}), ayUzun = (t) => t === bugun().slice(0, 7) ? 'bu ay' : gt(t + '-15', {month: 'long', year: 'numeric'}) + ' ayında';
+  const SK = {gun: ['Günlük', 7, (t) => t, 'günün'], hafta: ['Haftalık', 5, pzt, 'haftanın'], ay: ['Aylık', 6, (t) => t.slice(0, 7), 'ayın']}; let sk = SK[yerel.al('cuzdan-degisim')] ? yerel.al('cuzdan-degisim') : 'gun';
   function degisim(p) {
-    PY.yukle(); if (!p.acik.length) return null; const {l, ilk} = hareket(p); if (!l.length) return null; const kap = h('section', {class: 'bol'});
+    yukle(); if (v) giris(p); if (!p.acik.length) return null; const {l} = hareket(p); if (!l.length) return null; const kap = h('section', {class: 'bol'});
     const cizD = () => {
-      const [, bi, N, an] = SK[sk], m = new Map(); for (const x of l) m.set(an(x.t), (m.get(an(x.t)) || 0) + x.d);
-      const k = [...m].slice(-N), art = Math.max(0, ...k.map((x) => x[1])), eks = Math.min(0, ...k.map((x) => x[1])), H = 110, bo = H / (art - eks || 1), y0 = 4 + art * bo, W = 340, g = W / Math.max(k.length, 6), oku = h('p', {class: 'gxx', 'aria-live': 'polite'}), im = [], bug = bugun();
-      const ad = (t) => sk === 'gun' ? t === bug ? 'Bugün' : tarih(t) : sk === 'hafta' ? t === an(bug) ? 'Bu hafta' : `${gunAd(t)} haftası` : t === bug.slice(0, 7) ? 'Bu ay' : new Date(t + '-15').toLocaleDateString('tr-TR', {month: 'long', year: 'numeric'}), rn = (n) => n > 0 ? 'art' : n < 0 ? 'aza' : '', yaz = (i) => { oku.replaceChildren(h('span', {class: 'mut'}, ad(k[i][0])), h('b', {class: rn(k[i][1])}, isk(k[i][1]))); im.forEach((e, j) => e.classList.toggle('s', j === i)); };
-      const kisaT = (t) => sk === 'ay' ? new Date(t + '-15').toLocaleDateString('tr-TR', {month: 'short'}) : new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', {day: 'numeric', month: 'short'});
-      const svg = s('svg', {viewBox: `0 0 ${W} 134`, class: 'gxh_', role: 'img', 'aria-label': `Birikiminizin ${SK[sk][0].toLocaleLowerCase('tr')} artışı ve azalışı`}, s('line', {x1: 0, x2: W, y1: y0, y2: y0, class: 'gxn'}), ...k.map(([, d], i) => im[i] = s('rect', {x: i * g + g * 0.14, width: Math.min(g * 0.72, 34), y: d >= 0 ? y0 - Math.max(1.5, d * bo) : y0, height: Math.max(1.5, Math.abs(d) * bo), rx: 3, class: d >= 0 ? 'y' : 'd'})),
-        s('text', {x: 0, y: 131, class: 'gtr'}, kisaT(k[0][0])), k.length > 1 && s('text', {x: Math.min(W, k.length * g), y: 131, class: 'gtr', 'text-anchor': 'end'}, ad(k[k.length - 1][0])));
-      const tut = (e) => { const r = svg.getBoundingClientRect(); yaz(Math.max(0, Math.min(k.length - 1, Math.floor((e.clientX - r.left) / r.width * W / g)))); }; svg.addEventListener('pointerdown', tut); svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) tut(e); }); yaz(k.length - 1);
-      const top = k.reduce((a, x) => a + x[1], 0), arti = k.filter((x) => x[1] > 0).length;
-      kap.replaceChildren(h('h2', {}, 'Artış ve azalış'), h('div', {class: 'gxv uc', role: 'group', 'aria-label': 'Aralık'}, Object.entries(SK).map(([a, x]) => h('button', {type: 'button', 'aria-pressed': String(a === sk), onclick: () => { sk = a; yerel.yaz('cuzdan-degisim', a); cizD(); }}, x[0]))), oku, svg,
-        h('p', {class: 'mut kk'}, k.length > 1 && [`Son ${k.length} ${bi}: ${arti} artış, ${k.length - arti} azalış, toplam `, h('b', {class: rn(top)}, isk(top)), '. '], `Yalnız fiyat değişimidir, yeni alımlar sayılmaz.${ilk && l.length < 15 ? ` İlk alımınız ${tarih(ilk)}.` : ''}`));
+      const [, N, an, ek] = SK[sk], bu = an(bugun()), m = new Map(); for (const x of l) m.set(an(x.t), (m.get(an(x.t)) || 0) + x.d); const k = [...m].slice(-N), top = k.reduce((a, x) => a + x[1], 0);
+      const alt = (t) => sk === 'gun' ? t === bu ? 'Bugün' : gt(t, {weekday: 'short'}) : sk === 'hafta' ? t === bu ? 'Bu hafta' : gt(t, {day: 'numeric', month: 'short'}) : ayKisa(t);
+      const uzun = (t) => sk === 'ay' ? ayUzun(t) : t === bu ? {gun: 'bugün', hafta: 'bu hafta'}[sk] : sk === 'gun' ? gt(t, {day: 'numeric', month: 'long', weekday: 'long'}) + ' günü' : `${gt(t, {day: 'numeric', month: 'long'})} haftasında`;
+      const oku = h('p', {class: 'gxx', 'aria-live': 'polite'}), sec = (i) => { const [t, d] = k[i]; oku.replaceChildren(`Birikiminiz ${uzun(t)} `, ...(Math.round(d) ? [h('b', {class: rn(d)}, `${tl(Math.abs(d))} TL`), d > 0 ? ' değer kazandı.' : ' değer kaybetti.'] : ['değişmedi.'])); }; if (k.length < 2) sec(0);
+      kap.replaceChildren(h('h2', {}, 'Kazanç ve kayıp'), h('p', {class: 'mut kk'}, 'Altın ve döviz fiyatları değiştikçe birikiminizin değeri ne kadar arttı ya da azaldı?'), secici(Object.entries(SK).map(([a, x]) => [a, x[0]]), sk, (a) => { sk = a; yerel.yaz('cuzdan-degisim', a); cizD(); }), oku,
+        ...(k.length > 1 ? [cubuklar(k, alt, sec, true), h('p', {class: 'gxtp'}, h('span', {}, `Son ${k.length} ${ek} toplamı`), h('b', {class: rn(top)}, isk(top)))] : [h('p', {class: 'mut kk'}, 'Grafik, birkaç gün sonra burada görünecek.')]));
     };
     cizD(); return kap;
+  }
+  // Her gün için: elde olanın o günkü değeri ve ona ödenen para (ortalama maliyetle)
+  function buyume(p) {
+    const ref = PY.seri('altin'); if (!ref) return null; const ilk = p.tum.reduce((a, x) => x.is.length && (!a || x.is[0].tarih < a) ? x.is[0].tarih : a, null), bas = PY.ekle(bugun(), -365), l = ref.filter((x) => x.t >= ilk && x.t >= bas).map((x) => ({t: x.t, d: 0, m: 0})); if (!ilk || l.length < 2) return null;
+    for (const x of p.tum) { const g = grupOf(x.k), r = g && x.f ? PY.seri(g) : null, fy = r && new Map(r.map((y) => [y.t, x.f * y.p / r[r.length - 1].p])); let a = 0, mik = 0, mal = 0; for (const q of l) { while (a < x.is.length && x.is[a].tarih <= q.t) { const i = x.is[a++]; if (i.yon === 'al') { mik += i.miktar; mal += i.tutar; } else { mal -= mik > 0 ? mal / mik * i.miktar : 0; mik -= i.miktar; } } if (mik > 1e-9) { q.d += x.f ? mik * ((fy && fy.get(q.t)) || x.f) : mal; q.m += mal; } } }
+    return l;
+  }
+  let gs = 'deger';
+  function gelisim(p, alim) {
+    const kap = h('section', {class: 'bol'}), l = buyume(p), ay = bugun().slice(0, 7);
+    const deger = () => {
+      if (!l) return [h('p', {class: 'mut kk'}, 'İlk alımınızdan birkaç gün sonra grafik burada görünecek.')];
+      const W = 340, H = 130, enb = Math.max(...l.map((x) => Math.max(x.d, x.m))), enk = Math.min(...l.map((x) => Math.min(x.d, x.m))) * 0.9, X = (i) => 3 + i / (l.length - 1) * (W - 6), Y = (n) => 8 + (enb - n) / (enb - enk || 1) * (H - 12), yol = (k) => l.map((x, i) => k === 'm' && i ? `H${X(i).toFixed(1)}V${Y(x.m).toFixed(1)}` : `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x[k]).toFixed(1)}`).join('');
+      const im = s('g', {class: 'gim'}), tr = h('p', {class: 'mut kk'}), a = h('b'), b = h('b'), c_ = h('b'), yaz = (i) => { const x = l[i], f = x.d - x.m; tr.textContent = i === l.length - 1 ? 'Bugün' : gunAd(x.t) + ' ' + x.t.slice(0, 4); a.textContent = `${tl(x.m)} TL`; b.textContent = `${tl(x.d)} TL`; c_.textContent = isk(f); c_.className = rn(f); im.replaceChildren(s('line', {x1: X(i), x2: X(i), y1: 4, y2: H}), s('circle', {cx: X(i), cy: Y(x.d), r: 4.5})); };
+      const svg = s('svg', {viewBox: `0 0 ${W} ${H + 20}`, class: 'ggr', role: 'img', 'aria-label': `Birikiminizin değeri ${tl(l[0].d)} TL’den ${tl(l[l.length - 1].d)} TL’ye geldi`}, s('path', {d: `${yol('d')}V${H}H3Z`, class: 'gxal'}), s('path', {d: yol('m'), class: 'gxod'}), s('path', {d: yol('d'), class: 'gxc'}), s('text', {x: 3, y: H + 16, class: 'gtr'}, gt(l[0].t, {day: 'numeric', month: 'short', year: l[0].t.slice(0, 4) !== ay.slice(0, 4) ? 'numeric' : undefined})), s('text', {x: W - 3, y: H + 16, class: 'gtr', 'text-anchor': 'end'}, 'Bugün'), im);
+      const tut = (e) => { const r = svg.getBoundingClientRect(); yaz(Math.max(0, Math.min(l.length - 1, Math.round(((e.clientX - r.left) / r.width * W - 3) / (W - 6) * (l.length - 1))))); }; svg.addEventListener('pointerdown', (e) => { try { svg.setPointerCapture(e.pointerId); } catch { /* yok */ } tut(e); }); svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) tut(e); }); svg.addEventListener('pointerup', () => yaz(l.length - 1)); svg.addEventListener('pointerleave', () => yaz(l.length - 1)); yaz(l.length - 1);
+      return [tr, h('dl', {class: 'gxbd'}, h('div', {}, h('dt', {}, h('i', {class: 'k'}), 'Ödediğiniz'), h('dd', {}, a)), h('div', {}, h('dt', {}, h('i', {class: 'd'}), 'Değeri'), h('dd', {}, b)), h('div', {}, h('dt', {}, 'Fark'), h('dd', {}, c_))), svg, h('p', {class: 'mut kk'}, 'Düz çizgi kesik çizginin üstündeyse kârdasınız, altındaysa zarardasınız. Önceki günler için grafiğe dokunup kaydırın.')];
+    };
+    const aylik = () => { const k = alim(), oku = h('p', {class: 'gxx', 'aria-live': 'polite'}), top = k.reduce((a, x) => a + x[1], 0); return [oku, cubuklar(k, ayKisa, (i) => { const [t, d] = k[i], A = ayUzun(t); oku.replaceChildren(A[0].toLocaleUpperCase('tr') + A.slice(1) + ' ', ...(Math.round(d) ? [h('b', {}, `${tl(Math.abs(d))} TL`), d > 0 ? ' birikim yaptınız.' : ' birikim bozdurdunuz.'] : ['birikim yapmadınız.'])); }, false), h('p', {class: 'gxtp'}, h('span', {}, 'Aylık ortalama'), h('b', {}, `${tl(top / k.length)} TL`))]; };
+    const cizG = () => kap.replaceChildren(h('h2', {}, 'Birikiminizin gelişimi'), secici([['deger', 'Toplam değer'], ['alim', 'Aylık birikim']], gs, (a) => { gs = a; cizG(); }), ...(gs === 'deger' ? deger() : aylik())); cizG(); return kap;
   }
 
   // ——— Grafik: geçmiş kayıtlar ve olası aralık. Bugünkü fiyat sıfır çizgisidir.
@@ -137,8 +150,8 @@ window.Gundem = (c) => {
       e.s && h('div', {class: 'gxt'}, e.s.map(([a, n]) => h('div', {}, h('span', {}, a), h('span', {class: 'gxq'}, h('i', {class: n > 0 ? 'y' : n < 0 ? 'd' : '', st: {left: (n < 0 ? sf - Math.abs(n) / enb * bir_ : sf) + '%', width: Math.max(1.5, Math.abs(n) / enb * bir_) + '%'}})), h('b', {class: n > 0 ? 'art' : n < 0 ? 'aza' : ''}, yz(n / 100))))), h('p', {}, e.m), h('p', {class: 'mut kk'}, 'Kaynak: ', kay(e.k)));
   }
 
-  // ——— Pencere: üstte görüş, olası fiyat ve bilinmesi gerekenler; ayrıntılar kendi sayfasında açılır
-  let acik = null;
+  // ——— Öngörü sayfası: üstte görüş, fiyatın dünü, bugünü ve olası yarını, bilinmesi gerekenler; ayrıntılar pencerede açılır
+  let sec = null; const secili = () => sec && v.grup[sec] ? sec : elde(B.portfoy())[0];
   function neden(e) { return h('details', {class: 'get gxf'}, h('summary', {}, sim(e.i), h('span', {class: 'gmt'}, h('b', {}, e.b), h('span', {class: 'gzn'}, e.z.map((n, k) => h('span', {}, k > 0 && h('i', {'aria-hidden': 'true'}, '→ '), n)))), ik(SIM.ok)), h('p', {}, e.a), h('p', {class: 'mut kk'}, 'Kaynak: ', kay(e.k), `, ${tarih(e.t)}`), e.o && emsal(e.o)); }
   function bek(b) {
     const enb = Math.max(b.ust, b.simdi) * 1.04, enk = Math.min(b.alt, b.simdi) * 0.96, X = (n) => (n - enk) / (enb - enk) * 100;
@@ -156,14 +169,15 @@ window.Gundem = (c) => {
     const x = v.grup[g], r = PY.seri(g), ks = h('button', {type: 'button', class: 'gxkb', onclick: () => sayfa('kaynak')}, ik(SIM.kitap), `Kaynaklar (${kaynaklar(g).length})`);
     if (!o.tam) return h('div', {class: 'kutu gxz'}, h('b', {}, `Araştırma ${gun(v.t)} gün önceye ait.`), h('p', {}, `${VD[vd][0]} için eski kaldığından görüş gösterilmiyor. Fiyatlar canlı hesaplanmaya devam ediyor.`), ks);
     const a = r && PY.once(r, v.t.slice(0, 10)), oy = PY.oynama(g), k = a && a.t < r[r.length - 1].t ? r[r.length - 1].p / a.p - 1 : 0;
-    return h('div', {class: 'kutu gxz'}, h('div', {class: 'gxj'}, ibre(o.p, o.yon), h('div', {}, h('small', {}, `${x.birim}, ${VD[vd][2]}`), h('b', {class: YON[o.yon][1]}, YON[o.yon][0]), h('span', {class: 'gxgv'}, h('span', {class: 'gxgn', 'aria-hidden': 'true'}, [0, 1, 2].map((i) => h('i', {class: i <= o.gv ? 'd' : ''}))), `Güven ${['düşük', 'orta', 'yüksek'][o.gv]}`))),
-      h('p', {class: 'gxks'}, x.kisa[vd]),
+    return h('div', {class: 'kutu gxz'}, h('div', {class: 'gxj'}, ibre(o.p, o.yon), h('div', {}, h('small', {}, `${x.birim}, ${VD[vd][2]}`), h('b', {class: YON[o.yon][1]}, YON[o.yon][0]), h('span', {class: 'gxgv'}, h('span', {class: 'gxgn', 'aria-hidden': 'true'}, [0, 1, 2].map((i) => h('i', {class: i <= o.gv ? 'd' : ''}))), `Güven: ${['düşük', 'orta', 'yüksek'][o.gv]}`))),
+      h('p', {class: 'gxks'}, x.kisa[vd]), serit(g),
       o.u.length > 1 ? h('div', {class: 'gxor'}, h('p', {}, h('b', {}, `${o.u.length} kurum ve uzman ne bekliyor?`)), cubuk(o), h('div', {class: 'gxoa'}, [['y', 'Artış'], ['k', 'Yatay'], ['d', 'Düşüş']].map(([c_, b], i) => o.say[i] > 0 && h('span', {}, h('i', {class: c_}), b)), ks)) : h('div', {class: 'gxor'}, h('p', {class: 'mut kk'}, 'Bu süre için yayımlanmış kurum tahmini az. Görüş, haberlere ve fiyatın gidişatına dayanıyor.'), h('div', {class: 'gxoa'}, ks)),
       oy && Math.abs(k) > oy * 2 && h('p', {class: 'gkn kk'}, h('b', {}, `Fiyat araştırmadan bu yana ${yz(k)} oynadı. `), 'Bu görüş son hareketi içermiyor.'));
   }
-  function olasi(g) {
-    const r = PY.seri(g), F = oran(g, VD[vd][4] / 12); if (!r || !F || gun(v.t) > 45) return null; const p = r[r.length - 1].p, m = !!v.grup[g].oynak, bs = VD[vd][4] > 3 ? 0 : 1, ku = (b, o, c_) => h('div', {class: c_}, h('span', {}, b), h('b', {}, fiy(p * o)), h('small', {}, o === 1 ? 'şu an' : yz(o - 1, bs)));
-    return h('section', {class: 'bol'}, h('h3', {}, `${VD[vd][0]} sonra fiyat ne olabilir?`), h('div', {class: 'gou gxou'}, ku(m ? 'Düşerse' : 'Düşük tahmin', F[0], F[0] < 0.9995 ? 'asa' : F[0] > 1.0005 ? 'cik' : ''), ku('Bugün', 1, 'gxbg'), ku(m ? 'Yükselirse' : 'Yüksek tahmin', F[2], F[2] > 1.0005 ? 'cik' : '')));
+  // Fiyat (TL): süre kadar önce → bugün → süre kadar sonra olası aralık
+  function serit(g) {
+    const r = PY.seri(g), F = oran(g, VD[vd][4] / 12); if (!r || !F) return null; const son = r[r.length - 1], e = PY.once(r, PY.ekle(son.t, -VD[vd][5])), p = son.p, b = e ? p / e.p - 1 : null, ad = VD[vd][0], hc = (a, n, m, c_) => h('span', {class: c_}, h('small', {}, a), h('b', {}, n), m), f = (n) => fiy(n).replace(' TL', '');
+    return h('div', {class: 'gxsc'}, hc(`${ad} önce`, e ? fiy(e.p) : '–'), hc('Bugün', fiy(p), b != null && h('small', {class: renkS(b)}, yz(b))), hc(`${ad} sonra`, `${f(p * F[0])} – ${f(p * F[2])}`, h('small', {}, 'olası aralık'), 'son'));
   }
   function bilin(g, o) {
     const i = VD[vd][1], enb = (y) => o.etken.filter((e) => e.y === y).sort((a, b) => b.v[i] - a.v[i])[0], a = enb(1), b = enb(-1), son = PY.ekle(bugun(), Math.max(45, VD[vd][5])), l = v.olay.filter((x) => x.t >= bugun() && x.t <= son && x.e.includes(g)).slice(0, 2);
@@ -191,14 +205,15 @@ window.Gundem = (c) => {
     return l;
   }
   const kutular = (g, o, p) => h('section', {class: 'bol'}, h('h3', {}, 'Ayrıntılar'), h('div', {class: 'gxkt'}, Object.entries(SAY).map(([k, [i, b, m]]) => { const t = m && m(g, o, p); return t && h('button', {type: 'button', onclick: () => sayfa(k)}, ik(SIM[i]), h('b', {}, b), h('small', {}, t)); })));
-  function ana() {
-    const p = B.portfoy(), {g} = acik, o = gorus(g, vd), l = elde(p), hep = Object.keys(v.grup);
-    return [vadeSec(() => tazele(true)), h('div', {class: 'gxas', role: 'group', 'aria-label': 'Varlık'}, [...l, ...hep.filter((a) => !l.includes(a))].map((a) => h('button', {type: 'button', 'aria-pressed': String(a === g), onclick: () => { acik.g = a; tazele(true); }}, arma(a), h('span', {}, v.grup[a].ad)))),
-      hero(g, o), olasi(g), bilin(g, o), kutular(g, o, p), h('p', {class: 'mut kk'}, 'Yatırım tavsiyesi değildir.')].filter(Boolean);
+  function sekme() {
+    yukle(); if (!v) return [h('section', {class: 'bol'}, h('h2', {}, 'Öngörü'), h('p', {class: 'mut'}, 'Öngörüler yükleniyor. İnternet bağlantınız yoksa bağlanınca burada görünecek.'))]; PY.haberAl();
+    const p = B.portfoy(), g = secili(), o = gorus(g, vd), l = elde(p), hep = Object.keys(v.grup);
+    return [h('section', {class: 'bol'}, h('h2', {}, 'Öngörü'), h('p', {class: 'mut kk'}, 'Kurumların ve uzmanların beklentisine göre fiyatlar nereye gidebilir?'), secici(Object.entries(VD).map(([k, x]) => [k, x[0]]), vd, (k) => { vd = k; yerel.yaz('cuzdan-gorunum-sure', k); ciz(); }),
+      h('div', {class: 'gxas', role: 'group', 'aria-label': 'Varlık'}, [...l, ...hep.filter((a) => !l.includes(a))].map((a) => { const y = gorus(a, vd); return h('button', {type: 'button', 'aria-pressed': String(a === g), onclick: () => { sec = a; ciz(); }}, arma(a), h('span', {}, v.grup[a].ad), y.tam && h('small', {class: ['aza', '', 'art'][y.yon + 1]}, YON[y.yon][3])); }))),
+    hero(g, o), bilin(g, o), kutular(g, o, p), h('p', {class: 'mut kk'}, `Fiyatlar canlı, araştırma ${tarih(v.t)}. Yatırım tavsiyesi değildir.`)].filter(Boolean);
   }
-  function sayfa(k) { const p = B.portfoy(), {g} = acik, o = gorus(g, vd); acik.kap = null; pencere([h('h2', {}, SAY[k][1]), h('span', {}, `${v.grup[g].birim}, ${VD[vd][0]}`)], [h('div', {class: 'gxkap'}, SAY[k][3](g, o, p))], null, () => ac(g)); }
-  function tazele(yeni) { if (!acik || !acik.kap || !acik.kap.isConnected) return; const d = acik.kap.closest('.dg'), y = d && d.scrollTop; acik.kap.replaceChildren(...ana()); if (d && !yeni) d.scrollTop = y; }
-  function ac(sec) { if (!v) return; const g = sec && v.grup[sec] ? sec : elde(B.portfoy())[0]; acik = {g, kap: h('div', {class: 'gxkap'})}; acik.kap.append(...ana()); pencere([h('h2', {}, 'Görünüm'), h('span', {}, `Fiyatlar canlı, araştırma ${tarih(v.t)}`)], [acik.kap]); }
-  addEventListener('fiyat', () => { if (!v) return; kaydet(); giris(B.portfoy()); tazele(); });
-  return {kart, degisim, ac, yukle, degisen, veri: () => v};
+  function sayfa(k) { const g = secili(); pencere([h('h2', {}, SAY[k][1]), h('span', {}, `${v.grup[g].birim}, ${VD[vd][0]}`)], [h('div', {class: 'gxkap'}, SAY[k][3](g, gorus(g, vd), B.portfoy()))]); }
+  function ac(g) { sec = g || sec; c.git(); }
+  addEventListener('fiyat', () => { if (!v) return; kaydet(); giris(B.portfoy()); });
+  return {sekme, degisim, gelisim, yokken: (p) => v && yokB(p), ac, degisen, veri: () => v};
 };

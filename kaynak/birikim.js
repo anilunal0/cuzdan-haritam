@@ -215,13 +215,13 @@ window.Birikim = (c) => {
   function portfoyB() {
     const p = portfoy(); if (bosMu(p)) return [oneri(p), baslat()];
     return [
-      oneri(p),
+      oneri(p), c.yokken(p),
       p.acik.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'Varlıklar'), h('div', {}, p.acik.map(varlikSatir)), p.fiyatsiz.length > 0 && h('p', {class: 'mut kk'}, 'Fiyatı bulunmayan varlıklar maliyet üzerinden gösterilir.')),
       c.degisim(p),
-      c.gundem(p),
       kzOzet(p),
+      c.gelisim(p, aylikAlim),
       hedefKart(p),
-      p.oran != null && h('p', {class: 'mut kk'}, 'Değerleme alış fiyatıyla, yani bozdurma tutarı üzerinden yapılır. Alış ile satış fiyatı arasındaki fark nedeniyle yeni alımlar başlangıçta zararda görünebilir.'),
+      p.oran != null && h('p', {class: 'mut kk'}, 'Değer, alış fiyatıyla yani bozdurduğunuzda elinize geçecek tutarla hesaplanır. Alış ve satış fiyatı farklı olduğu için yeni alımlar başlangıçta zararda görünebilir.'),
     ];
   }
   function islemB() {
@@ -241,23 +241,8 @@ window.Birikim = (c) => {
       h('section', {class: 'bol'}, h('h2', {}, 'Kuyumcu fiyatları'), h('p', {class: 'mut kk'}, 'Karşılaştırma için sağlayıcıların kendi ekranları. Fiyatlar kuyumcuya göre değişebilir; işlem öncesi teyit edin.'), h('div', {class: 'cift'}, dis('https://www.haremaltin.com/', 'Harem Altın'), dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'))),
     ];
   }
-  function gelisimB() {
-    const p = portfoy(); if (bosMu(p)) return [baslat()];
-    const gc = (D.belgeler.get('gecmis') || {}).gunler || [], ay = bugun().slice(0, 7), l = Array.from({length: 6}, (_, i) => { const a = ekleAy(ay, i - 5); return {a, t: belgeler().filter((b) => b.tarih.startsWith(a)).reduce((x, b) => x + (b.yon === 'al' ? b.tutar : -b.tutar), 0)}; });
-    const enb = Math.max(1, ...l.map((x) => Math.abs(x.t))), bu = l[5].t;
-    return [
-      h('section', {class: 'bol'}, h('h2', {}, 'Portföy değeri'), gc.length > 1 ? cizgi(gc) : h('p', {class: 'mut'}, 'Değer her gün bir kez kaydedilir. Grafik, ikinci günden itibaren burada görüntülenir.')),
-      h('section', {class: 'bol'}, h('h2', {}, 'Aylık birikim'), h('p', {class: 'mut'}, `${ayAd(ay)}: ${tl(bu)} TL.`), h('div', {class: 'kutu'}, h('div', {class: 'tak', st: {width: '100%'}}, l.map((x) => h('div', {}, h('b', {}, x.t ? c.kisa(Math.abs(x.t)) : '–'), h('u', {}, h('i', {st: {'--h': Math.max(3, Math.abs(x.t) / enb * 92) + 'px', background: x.t < 0 ? 'var(--bad)' : Tema.s.grafik}})), AYLAR[+x.a.slice(5) - 1].slice(0, 3)))))),
-      h('section', {class: 'bol'}, h('h2', {}, 'Hedef'), hedefKart(p)),
-    ];
-  }
-  function cizgi(g) {
-    const W = Math.min(560, $('#ic').clientWidth) - 32, H = 180, son = g.slice(-90), hep = son.flatMap((x) => [x.d, x.m]), en = Math.min(...hep) * 0.98, ey = Math.max(...hep) * 1.02 || 1, X = (i) => 6 + i / (son.length - 1) * (W - 12), Y = (n) => H - 26 - (n - en) / (ey - en || 1) * (H - 44);
-    const yol = (k) => son.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[k]).toFixed(1)).join(''), n = s('circle', {r: 7, fill: Tema.s.grafik, stroke: 'var(--bg)', 'stroke-width': 3, cx: X(son.length - 1), cy: Y(son[son.length - 1].d)}), yz = h('p', {class: 'mut', role: 'status'}, 'Ayrıntı için grafiğe dokunun. Kesikli çizgi maliyeti gösterir.');
-    const svg = s('svg', {id: 'cizgi', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Portföy değeri ${tl(son[0].d)} TL’den ${tl(son[son.length - 1].d)} TL’ye`}, s('path', {d: yol('d') + `L${X(son.length - 1)} ${H - 26}L6 ${H - 26}Z`, fill: Tema.s.grafik, opacity: 0.18}), s('path', {d: yol('m'), fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '4 6', opacity: 0.55}), s('path', {d: yol('d'), fill: 'none', stroke: Tema.s.grafik, 'stroke-width': 4, 'stroke-linejoin': 'round'}), n, s('text', {x: 6, y: H - 6, 'font-size': 13, fill: 'currentColor'}, gunAd(son[0].t)), s('text', {x: W - 6, y: H - 6, 'font-size': 13, 'text-anchor': 'end', fill: 'currentColor'}, gunAd(son[son.length - 1].t)));
-    const gez = (e) => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(son.length - 1, Math.round(((e.clientX - b.left) / b.width * W - 6) / (W - 12) * (son.length - 1)))); n.setAttribute('cx', X(i)); n.setAttribute('cy', Y(son[i].d)); yz.textContent = `${tarihYil(son[i].t)}: değer ${tl(son[i].d)} TL, maliyet ${tl(son[i].m)} TL`; };
-    svg.addEventListener('pointerdown', gez); svg.addEventListener('pointermove', gez); return h('div', {class: 'bol'}, yz, svg);
-  }
+  // Son altı ayın alımları (satışlar düşülür): [[ay, tutar]]
+  const aylikAlim = () => Array.from({length: 6}, (_, i) => { const a = ekleAy(bugun().slice(0, 7), i - 5); return [a, belgeler().filter((x) => x.tarih.startsWith(a)).reduce((t, x) => t + (x.yon === 'al' ? x.tutar : -x.tutar), 0)]; });
 
   // ---------- Pencereler ----------
   function bekleyenAc() { const b = bekleyen(); if (!b.length) { kapat(); return; } pencere([h('h2', {}, 'Kartla alınmış altınlar'), h('span', {}, 'Kredi kartı ekstresinden alındı')], [h('p', {class: 'mut'}, 'Eklemek istediğinizi seçin. Eklenmeyen alımlar yalnızca harcama olarak kalır.'), h('div', {}, b.map(bekSatir)), h('button', {class: 'dug sa', type: 'button', onclick: () => { kapat(); yokSay(b); }}, 'Tümünü yok say')]); }
@@ -331,5 +316,5 @@ window.Birikim = (c) => {
   const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 55000)) Fiyat.yenile(); };
   setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
 
-  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: gelisimB}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN, V};
+  return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: c.ongoru}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN, V};
 };
