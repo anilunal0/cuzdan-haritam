@@ -61,11 +61,11 @@ window.Gorunum = (c) => {
   function kutu(d) {
     const {W, H} = boy(), svg = tuval('Harcama kutuları');
     dose(birlestir(d.og, W > 460 ? 12 : 9, 0.028), 8, 8, W - 16, H - 12).forEach((k, i) => {
-      const o = k.o, x = k.x + 1.5, y = k.y + 1.5, w = Math.max(2, k.w - 3), b = Math.max(2, k.h - 3), z = dolgu(o, d, i), r = yazi(z), f = Math.min(17, Math.max(13, w / 8)), g = s('g', {class: 'gzk', st: {'--n': i}}, s('rect', {x, y, width: w, height: b, rx: Math.min(14, w / 3, b / 3), fill: z}));
+      const o = k.o, x = k.x + 1.5, y = k.y + 1.5, w = Math.max(2, k.w - 3), b = Math.max(2, k.h - 3), z = dolgu(o, d, i), r = yazi(z), f = Math.min(17, Math.max(13, w / 8)), g = s('g', {class: 'gzk', st: {'--n': i}}, s('rect', {x, y, width: w, height: b, rx: Math.min(10, w / 3, b / 3), fill: z}));
       const ust = karli() && w > 34 && b > 34 ? 4 : 0; if (ust) g.append(karUstu(x + 5, y + 1, w - 10));
       if (w > 54 && b > 40) {
-        const si = w > 92 && b > 92; if (si && o.simge) g.append(simge(o, x + 11, y + 12 + ust, 24, r));
-        g.append(metin(x + 11, si ? y + b - 32 : y + 21 + ust, f, sigdir(si && !o.kalan && o.ad.length * f * 0.54 < w - 18 ? o.ad : o.kisa || o.ad, w - 18, f), {r, k: 700}), metin(x + 11, si ? y + b - 13 : y + 21 + ust + f + 3, f + 1, w > 84 ? `${tl(o.t)} TL` : kisa(o.t), {r, k: 800}));
+        const si = w > 92 && b > 92, ya = b < 56 ? y + b / 2 - 4 : y + 21 + ust; if (si && o.simge) g.append(simge(o, x + 11, y + 12 + ust, 24, r));
+        g.append(metin(x + 11, si ? y + b - 32 : ya, f, sigdir(si && !o.kalan && o.ad.length * f * 0.54 < w - 18 ? o.ad : o.kisa || o.ad, w - 18, f), {r, k: 700}), metin(x + 11, si ? y + b - 13 : ya + f + 3, f + 1, w > 84 ? `${tl(o.t)} TL` : kisa(o.t), {r, k: 800}));
         if (si && w > 120) g.append(metin(x + w - 11, y + 30 + ust, 14, yuz(o.t / (d.t || 1)), {r, a: 'end', k: 800}));
       } else if (w > 24 && b > 24) g.append(o.simge ? simge(o, x + w / 2 - 10, y + b / 2 - 10 + ust / 2, 20, r) : metin(x + w / 2, y + b / 2 + 5, 13, o.kalan ? '+' + o.kalan.length : sigdir(o.kisa || o.ad, w - 6, 13), {r, a: 'middle'}));
       svg.append(dokun(g, etiket(o), git(o, d)));
@@ -129,13 +129,13 @@ window.Gorunum = (c) => {
     // En yüksek bina ortada durur, diğerleri iki yana sıralanır. Ay, alçak kenarın üstündedir.
     const sira = []; l.forEach((o, i) => i % 2 ? sira.push([o, i]) : sira.unshift([o, i]));
     const uc = (o) => o.t / enb * boyH, sagda = uc(sira[sira.length - 1][0]) <= uc(sira[0][0]), acik = d.on !== '#ffffff', ay = [sagda ? W - 40 : 40, 34];
-    if (yer - Math.min(uc(sira[0][0]), uc(sira[sira.length - 1][0])) > 96) svg.append(s('circle', {cx: ay[0], cy: ay[1], r: 17, fill: acik ? d.act : '#fff4cf', opacity: acik ? 0.3 : 0.95}), acik ? '' : s('circle', {cx: ay[0] - 8, cy: ay[1] - 6, r: 14.5, fill: d.zemin}));
+    if (yer - Math.min(uc(sira[0][0]), uc(sira[sira.length - 1][0])) > 96) svg.append(s('circle', {cx: ay[0], cy: ay[1], r: 17, fill: acik ? '#d7bc66' : '#f1e6c4', opacity: acik ? 0.75 : 0.9}), acik ? '' : s('circle', {cx: ay[0] - 8, cy: ay[1] - 6, r: 14.5, fill: d.zemin}));
     if (!acik) for (let i = 0; i < 14; i++) svg.append(s('circle', {class: 'yld_', cx: (sagda ? 12 : 78) + kars(i) * (W - 90), cy: 8 + kars(i + 40) * 74, r: 1 + kars(i + 9), fill: '#fff', st: {'--n': i % 5}}));
     for (let i = 0, x = -6; x < W; i++) { const w = 24 + kars(i + 70) * 26; const b = 34 + kars(i + 20) * 74; svg.append(s('rect', {x, y: yer - b, width: Math.min(w, W + 6 - x), height: b, fill: d.on, opacity: 0.07})); x += w + 3; } // uzaktaki binalar
     sira.forEach(([o, i], n) => {
-      const x = 7 + n * yuv + (yuv - bw) / 2, b = Math.max(34, o.t / enb * boyH), y = yer - b, z = d.kat && o.renk ? Tema.s.koyu : dolgu(o, d, i), r = yazi(z), koyuB = Tema.kont('#ffffff', z) > 4.5, isikR = Tema.kont('#fff3b8', z) >= 1.22 ? '#fff3b8' : '#ffab00', g = s('g', {class: 'bna', st: {'--n': n}});
+      const x = 7 + n * yuv + (yuv - bw) / 2, b = Math.max(34, o.t / enb * boyH), y = yer - b, z = d.kat && o.renk ? o.renk : dolgu(o, d, i), r = yazi(z), koyuB = Tema.kont('#ffffff', z) > 4.5, isikR = Tema.kont('#f6e7b4', z) >= 1.35 ? '#f6e7b4' : '#a8741a', g = s('g', {class: 'bna', st: {'--n': n}});
       const cati = b > 60 ? i % 4 : 3;
-      if (cati === 0) g.append(s('path', {d: `M${x + bw / 2} ${y - 15}V${y}`, stroke: z, 'stroke-width': 3}), s('circle', {class: 'ant', cx: x + bw / 2, cy: y - 16, r: 3, fill: '#ff6b5e'}));
+      if (cati === 0) g.append(s('path', {d: `M${x + bw / 2} ${y - 15}V${y}`, stroke: z, 'stroke-width': 3}), s('circle', {class: 'ant', cx: x + bw / 2, cy: y - 16, r: 3, fill: z}));
       if (cati === 1) g.append(s('path', {d: `M${x} ${y + 1}L${x + bw / 2} ${y - 12}L${x + bw} ${y + 1}Z`, fill: z})); if (cati === 2) g.append(s('rect', {x: x + bw * 0.2, y: y - 9, width: bw * 0.6, height: 12, rx: 2, fill: z}));
       g.append(s('rect', {x, y, width: bw, height: b + 2, rx: 4, fill: z})); if (karli()) g.append(cati === 2 ? karUstu(x + bw * 0.2, y - 9, bw * 0.6, 3) : cati === 1 ? s('path', {d: `M${x - 2} ${y + 3}L${x + bw / 2} ${y - 14}L${x + bw + 2} ${y + 3}l-7 1-6-5-6 2-${bw / 2 - 19} -7-${bw / 2 - 19} 7-6-2-6 5z`, fill: '#fff'}) : karUstu(x, y, bw));
       const sut = Math.max(2, Math.floor((bw - 8) / 12)), py = y + 14, sat = Math.max(0, Math.floor((yer - 36 - py) / 15)), pen = sut * sat, bos = (bw - sut * 12 + 4) / 2, yan = Math.min(o.k, pen), dizi = Array.from({length: pen}, (_, q) => q).sort((a, q) => kars(a + i * 31) - kars(q + i * 31)), acikP = new Set(dizi.slice(0, yan));
@@ -170,13 +170,13 @@ window.Gorunum = (c) => {
   // ---------- Ayarlardaki küçük önizlemeler ----------
   const K_ = ['alisveris', 'yeme', 'market', 'yakit', 'fatura', 'ev'];
   function onizle(t) {
-    const on = Tema.s.on, z = Tema.s.v['--hero'], act = Tema.s.v['--act'], R = K_.map(renk), o = (...k) => s('svg', {viewBox: '0 0 140 84', 'aria-hidden': 'true'}, ...k), q = (x, y, w, b, f, r = 4, p = 1) => s('rect', {x, y, width: w, height: b, rx: r, fill: f, opacity: p});
+    const on = Tema.s.on, z = Tema.s.v['--hero'], act = Tema.s.v['--olc'], R = K_.map(renk), o = (...k) => s('svg', {viewBox: '0 0 140 84', 'aria-hidden': 'true'}, ...k), q = (x, y, w, b, f, r = 4, p = 1) => s('rect', {x, y, width: w, height: b, rx: r, fill: f, opacity: p});
     if (t === 'balon') return o([[46, 42, 25], [88, 30, 18], [96, 64, 14], [22, 18, 10], [120, 48, 9]].map(([x, y, r], i) => s('circle', {cx: x, cy: y, r, fill: R[i]})));
     if (t === 'halka') { let a = 0; return o([0.36, 0.26, 0.18, 0.12, 0.08].map((p, i) => { const e = s('circle', {cx: 70, cy: 42, r: 25, fill: 'none', stroke: R[i], 'stroke-width': 13, pathLength: 100, 'stroke-dasharray': `${p * 100 - 2} 100`, 'stroke-dashoffset': -a, transform: 'rotate(-90 70 42)'}); a += p * 100; return e; })); }
     if (t === 'kutu') return o(q(12, 10, 52, 64, R[0], 7), q(67, 10, 61, 33, R[1], 7), q(67, 46, 28, 28, R[2], 7), q(98, 46, 30, 15, R[3], 5), q(98, 64, 30, 10, R[4], 4));
     if (t === 'takvim') return o(Array.from({length: 28}, (_, i) => q(16 + i % 7 * 15.6, 11 + Math.floor(i / 7) * 16, 13.5, 13.5, Tema.kar(z, act, [0.12, 0.3, 0.12, 0.75, 0.2, 0.5, 1, 0.12, 0.2, 0.6][i * 7 % 10]), 4)));
     if (t === 'akis') return o(s('path', {d: 'M12 70L40 60 62 50 92 34 128 26', fill: 'none', stroke: on, 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: 0.7}), s('path', {d: 'M12 72L30 66 46 46 70 42 90 24 112 16V72Z', fill: act, opacity: 0.25}), s('path', {d: 'M12 72L30 66 46 46 70 42 90 24 112 16', fill: 'none', stroke: act, 'stroke-width': 4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
-    if (t === 'sehir') return o(s('circle', {cx: 120, cy: 16, r: 7, fill: on, opacity: 0.8}), [[14, 34], [38, 50], [62, 62], [86, 42], [110, 26]].map(([x, b], i) => [q(x, 74 - b, 20, b, R[(i + 3) % 6], 2), Array.from({length: Math.floor(b / 11) * 2}, (_, n) => q(x + 4 + n % 2 * 7, 79 - b + Math.floor(n / 2) * 10, 4.5, 5.5, n % 3 ? '#fff3b8' : '#14141c', 1, n % 3 ? 1 : 0.25))]), s('path', {d: 'M8 75H134', stroke: on, 'stroke-width': 2.5, opacity: 0.6}));
+    if (t === 'sehir') return o(s('circle', {cx: 120, cy: 16, r: 7, fill: on, opacity: 0.8}), [[14, 34], [38, 50], [62, 62], [86, 42], [110, 26]].map(([x, b], i) => [q(x, 74 - b, 20, b, R[(i + 3) % 6], 2), Array.from({length: Math.floor(b / 11) * 2}, (_, n) => q(x + 4 + n % 2 * 7, 79 - b + Math.floor(n / 2) * 10, 4.5, 5.5, n % 3 ? '#f6e7b4' : '#14141c', 1, n % 3 ? 1 : 0.25))]), s('path', {d: 'M8 75H134', stroke: on, 'stroke-width': 2.5, opacity: 0.6}));
     return o(q(26, 6, 34, 7, act, 3), q(20, 16, 46, 62, on, 11, 0.14), q(22, 58, 42, 18, R[0], 8), q(22, 48, 42, 16, R[1], 0), q(22, 40, 42, 9, R[2], 0), s('rect', {x: 20, y: 16, width: 46, height: 62, rx: 11, fill: 'none', stroke: on, 'stroke-width': 2.5}), [0, 1, 2].map((i) => [q(78, 26 + i * 16, 8, 8, R[i], 2), q(90, 27 + i * 16, 36 - i * 8, 6, on, 3, 0.7)]));
   }
   return {gorSimge, TUR, SIRA, cizer: {kutu, takvim, akis, sehir, kavanoz}, onizle, seri};

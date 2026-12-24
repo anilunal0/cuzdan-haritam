@@ -184,8 +184,8 @@ window.Birikim = (c) => {
       y -= yk; const a = x0, b = x0 + X;
       const uy = yk > 54;
       g.append(s('path', {d: `M${a} ${y + yk}L${a + egim * 0.5} ${y + ust_}H${b - egim * 0.5}L${b} ${y + yk}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: 'rgba(255,255,255,.42)'}),
-        s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + (uy ? -3 : 5), 'font-size': 16, 'font-weight': 800, fill: Tema.s.koyu}, x.ad.length > 20 ? x.ad.slice(0, 19) + '…' : x.ad), uy && s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + 16, 'font-size': 14, 'font-weight': 600, fill: Tema.s.koyu}, x.alt),
-        s('text', {x: b - 26, y: y + ust_ + (yk - ust_) / 2 + 5, 'font-size': 17, 'font-weight': 800, 'text-anchor': 'end', fill: Tema.s.koyu}, tl(x.t)));
+        s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + (uy ? -3 : 5), 'font-size': 16, 'font-weight': 800, fill: Tema.oku(x.r, Tema.s.koyu)}, x.ad.length > 20 ? x.ad.slice(0, 19) + '…' : x.ad), uy && s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + 16, 'font-size': 14, 'font-weight': 600, fill: Tema.oku(x.r, Tema.s.koyu)}, x.alt),
+        s('text', {x: b - 26, y: y + ust_ + (yk - ust_) / 2 + 5, 'font-size': 17, 'font-weight': 800, 'text-anchor': 'end', fill: Tema.oku(x.r, Tema.s.koyu)}, tl(x.t)));
       if (!AZ) g.style.animationDelay = i * 35 + 'ms'; svg.append(g); y -= bos_;
     });
     return svg;

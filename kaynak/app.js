@@ -2,23 +2,23 @@
 {
 // ---------- Kategoriler ve simgeler ----------
 const KAT = {
-  yeme: ['Yeme içme', '#ff8552', 'M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17 3c-2 1.5-2.5 4-2.5 7H17m0-7v18'],
-  alisveris: ['Alışveriş ve giyim', '#ff7aa8', 'M5 8h14l1 12H4L5 8zM9 8a3 3 0 0 1 6 0'],
-  yakit: ['Araç ve akaryakıt', '#ffc93c', 'M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M5 11h9M14 13h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3'],
-  kuyum: ['Kuyum ve döviz', '#a98bff', 'M6 4h12l3 5-9 11L3 9l3-5zM3 9h18M9 9l3 11 3-11'],
-  market: ['Market', '#3ccab8', 'M3 4h2l2.4 11h10L20 7H6M9 20h.01M16 20h.01'],
-  fatura: ['Fatura ve abonelik', '#5c9dff', 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6'],
-  ev: ['Ev ve yaşam', '#8fd14f', 'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6'],
-  ulasim: ['Ulaşım ve belediye', '#56cff2', 'M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM5 11h14M7 17v3M17 17v3M8.5 14h.01M15.5 14h.01'],
-  saglik: ['Sağlık', '#ff6b6b', 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z'],
-  eglence: ['Eğlence', '#e98bff', 'M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3V7zM14 7v2M14 11v2M14 15v2'],
-  egitim: ['Eğitim', '#d9b86c', 'M2 9l10-5 10 5-10 5L2 9zM6 11v5c3 3 9 3 12 0v-5'],
-  kredi: ['Krediler', '#7d8cff', 'M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18'],
-  seyahat: ['Seyahat ve konaklama', '#4fe0b0', 'M4 8h16v12H4V8zM9 8V5h6v3M9 8v12M15 8v12'],
-  bakim: ['Kişisel bakım', '#ffb39e', 'M5 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM19 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM7 15.500L17 3M17 15.500L7 3'],
-  evcil: ['Evcil hayvan', '#d3e36a', 'M12 13c-3 0-5 3-5 5s2 3 5 2c3 1 5 0 5-2s-2-5-5-5zM6 11h.01M18 11h.01M9.500 6.500h.01M14.500 6.500h.01'],
-  diger: ['Diğer', '#c9ad92', 'M5 12h.01M12 12h.01M19 12h.01'],
-  belirsiz: ['Sınıflandırılmamış', '#aab3cf', 'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M12 18h.01'],
+  yeme: ['Yeme içme', '#d9916f', 'M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17 3c-2 1.5-2.5 4-2.5 7H17m0-7v18'],
+  alisveris: ['Alışveriş ve giyim', '#c98ba3', 'M5 8h14l1 12H4L5 8zM9 8a3 3 0 0 1 6 0'],
+  yakit: ['Araç ve akaryakıt', '#d8b667', 'M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M5 11h9M14 13h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3'],
+  kuyum: ['Kuyum ve döviz', '#a897cf', 'M6 4h12l3 5-9 11L3 9l3-5zM3 9h18M9 9l3 11 3-11'],
+  market: ['Market', '#6fb3a6', 'M3 4h2l2.4 11h10L20 7H6M9 20h.01M16 20h.01'],
+  fatura: ['Fatura ve abonelik', '#7ba0d0', 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6'],
+  ev: ['Ev ve yaşam', '#93b57a', 'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6'],
+  ulasim: ['Ulaşım ve belediye', '#84b6c9', 'M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM5 11h14M7 17v3M17 17v3M8.5 14h.01M15.5 14h.01'],
+  saglik: ['Sağlık', '#cf7f7c', 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z'],
+  eglence: ['Eğlence', '#bd93c9', 'M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3V7zM14 7v2M14 11v2M14 15v2'],
+  egitim: ['Eğitim', '#c4ab7c', 'M2 9l10-5 10 5-10 5L2 9zM6 11v5c3 3 9 3 12 0v-5'],
+  kredi: ['Krediler', '#8b93cf', 'M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18'],
+  seyahat: ['Seyahat ve konaklama', '#79b89f', 'M4 8h16v12H4V8zM9 8V5h6v3M9 8v12M15 8v12'],
+  bakim: ['Kişisel bakım', '#d6ab9c', 'M5 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM19 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM7 15.500L17 3M17 15.500L7 3'],
+  evcil: ['Evcil hayvan', '#b3b974', 'M12 13c-3 0-5 3-5 5s2 3 5 2c3 1 5 0 5-2s-2-5-5-5zM6 11h.01M18 11h.01M9.500 6.500h.01M14.500 6.500h.01'],
+  diger: ['Diğer', '#b3a08c', 'M5 12h.01M12 12h.01M19 12h.01'],
+  belirsiz: ['Sınıflandırılmamış', '#a3aabf', 'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M12 18h.01'],
 };
 const IK = {sol: 'M15 5l-7 7 7 7', sag: 'M9 5l7 7-7 7', ayar: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z', kapa: 'M6 6l12 12M18 6L6 18', arti: 'M12 5v14M5 12h14',
   ozet: 'M9 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM17 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM7 20h.01', gun: 'M4 6h16v14H4V6zM4 11h16M8 3v4M16 3v4', firma: 'M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-5h4v5', aylar: 'M5 20V11M12 20V4M19 20v-6',
@@ -32,11 +32,13 @@ const GUNLER = 'Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi'.split
 // ---------- Yardımcılar ----------
 const $ = (s) => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
+// Kategori renginin üstündeki yazı ve simge: koyu renkte beyaz, açık renkte koyu.
+const kyazi = (r) => r && r[0] === '#' && r.length === 7 ? Tema.oku(r, Tema.s.koyu) : r === 'var(--act)' ? 'var(--actk)' : 'var(--navy)';
 const koy = (e, o, c) => {
   for (const [k, v] of Object.entries(o || {})) {
     if (v == null || v === false) continue;
     if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else if (k === 'st') for (const [a, b] of Object.entries(v)) e.style.setProperty(a, b);
+    else if (k === 'st') for (const [a, b] of Object.entries(v)) { e.style.setProperty(a, b); if (a === '--k') e.style.setProperty('--ky', kyazi(b)); }
     else e.setAttribute(k, v === true ? '' : v);
   }
   e.append(...c.flat(3).filter((x) => x != null && x !== false));
@@ -216,7 +218,7 @@ function balonlar(ogeler, tikla, koyuZemin) {
     const r = Math.max(taban, k * olc * Math.sqrt(o.t)), a = i * 2.4;
     const g = s('g', {class: 'b', tabindex: 0, role: 'button', 'aria-label': `${o.ad}, ${tl(o.t)} TL`});
     const ic = s('g', {class: 'ic'}, s('circle', {r, fill: o.renk}));
-    const kel = o.ad.split(/[ ,]+/).filter((w) => !['ve'].includes(w)), yazi = koyuZemin ? '#fff' : Tema.s.koyu;
+    const kel = o.ad.split(/[ ,]+/).filter((w) => !['ve'].includes(w)), yazi = Tema.oku(o.renk, Tema.s.koyu);
     if (r > 30) {
       const b = Math.min(17, Math.max(13, r / 3.6)), sig = Math.floor(r * 1.72 / (b * 0.58));
       let l1 = o.kisa || kel[0]; if (!o.kisa && kel[1] && (l1 + ' ' + kel[1]).length <= sig) l1 += ' ' + kel[1];
@@ -225,7 +227,7 @@ function balonlar(ogeler, tikla, koyuZemin) {
       ic.append(s('text', {y: r > 46 ? 2 : -1, fill: yazi, 'font-size': b}, l1), s('text', {y: (r > 46 ? 2 : -1) + b * 1.25, fill: yazi, 'font-size': b + 1}, r > 40 ? tl(o.t) : kisa(o.t)));
     } else if (o.simge) { const ii = sim(o.kat), b = Math.min(22, r * 1.15); koy(ii, {x: -b / 2, y: -b / 2, st: {color: yazi, width: b + 'px', height: b + 'px'}}, []); ii.setAttribute('width', b); ii.setAttribute('height', b); ic.append(ii); }
     else if (r > 17) ic.append(s('text', {y: 4.5, fill: yazi, 'font-size': 13}, kisa(o.t)));
-    Efekt.susle(ic, r); g.append(ic); svg.append(g);
+    Efekt.susle(ic, r, yazi); g.append(ic); svg.append(g);
     if (!AZ) { ic.style.transform = 'scale(0)'; setTimeout(() => { ic.style.transform = ''; }, 16 + i * 12); }
     const n = {o, g, r, x: W / 2 + Math.cos(a) * (40 + i * 9), y: H / 2 + Math.sin(a) * (30 + i * 7), vx: 0, vy: 0, tut: false};
     let bas = null;
@@ -270,12 +272,13 @@ function halka(ogeler, tikla, merkez, koyuZemin) {
   const {W, H} = boy(), R = Math.min(W, H) / 2 - 26, C = 2 * Math.PI * R;
   const og = ogeler.filter((o) => o.t > 0), T = og.reduce((a, o) => a + o.t, 0) || 1;
   const svg = s('svg', {class: 'sv', role: 'group', 'aria-label': 'Harcama dağılımı'});
-  const yazi = koyuZemin ? Tema.s.koyu : Tema.s.on; let o0 = 0;
+  const yazi = koyuZemin ? Tema.oku(renk(G.kat), Tema.s.koyu) : Tema.s.on, simgeler = []; let o0 = 0;
   const y1 = s('text', {x: W / 2, y: H / 2 - 4, fill: yazi, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700}, merkez[0]);
   const y2 = s('text', {x: W / 2, y: H / 2 + 26, fill: yazi, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800}, merkez[1]);
   let secili = null;
   const segler = og.map((o, i) => {
     const L = o.t / T * C, bas = o0; o0 += L;
+    if (o.simge && L > 34) { const a = (bas + L / 2) / R - Math.PI / 2, i_ = sim(o.kat); koy(i_, {x: W / 2 + Math.cos(a) * R - 10, y: H / 2 + Math.sin(a) * R - 10, width: 20, height: 20, st: {color: Tema.oku(o.renk, Tema.s.koyu), width: '20px', height: '20px', 'pointer-events': 'none'}}, []); simgeler.push(i_); }
     const c = s('circle', {class: 'seg', cx: W / 2, cy: H / 2, r: R, stroke: o.renk, 'stroke-width': 38, transform: `rotate(-90 ${W / 2} ${H / 2})`, tabindex: 0, role: 'button', 'aria-label': `${o.ad}, ${tl(o.t)} TL`, 'stroke-dasharray': `0 ${C}`, 'stroke-dashoffset': 0});
     if (koyuZemin) c.style.opacity = 1 - (i % 2) * 0.32;
     setTimeout(() => { c.setAttribute('stroke-dasharray', `${Math.max(1, L - 2.5)} ${C}`); c.setAttribute('stroke-dashoffset', -bas); }, AZ ? 0 : 40);
@@ -289,7 +292,7 @@ function halka(ogeler, tikla, merkez, koyuZemin) {
     return c;
   });
   const y3 = s('text', {x: W / 2, y: H / 2 + 50, fill: yazi, 'text-anchor': 'middle', 'font-size': 13}, 'Ayrıntı için dilime dokunun');
-  svg.append(...segler, y1, y2, y3); return svg;
+  svg.append(...segler, ...simgeler, y1, y2, y3); return svg;
 }
 
 // ---------- Üst alan ----------
@@ -302,27 +305,32 @@ function sayac(hedef) {
   requestAnimationFrame(f); setTimeout(() => { if (sonTutar === hedef) yaz(hedef); }, 600);
 }
 let ustKat = null;
+// Kategori açıkken üst alan o kategorinin rengini alır; yazılar rengin açıklığına göre beyaz ya da koyu olur.
+function katZemin(H, z) {
+  const y = z && Tema.oku(z, Tema.s.koyu), v = {'--on': y, '--onmut': z && Tema.yeter(Tema.kar(y, z, 0.14), z), '--cam': y && (y === '#ffffff' ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.12)')};
+  for (const [a, b] of Object.entries(v)) if (z) H.style.setProperty(a, b); else H.style.removeProperty(a);
+}
 function ustCiz(v) {
   const dl = donemler(), i = dl.indexOf(G.ay), H = $('#hero');
   $('#geri').disabled = !G.kat && i <= 0; $('#ileri').disabled = i < 0 || i >= dl.length - 1; $('#ileri').style.visibility = G.kat ? 'hidden' : '';
   $('#geri').setAttribute('aria-label', G.kat ? 'Tüm harcamalara dön' : 'Önceki ay');
-  H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat);
+  katZemin(H, G.kat && renk(G.kat)); H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat);
   if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; altCiz(null); if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
   const r = G.kat ? v.r.filter((x) => x.kat === G.kat) : v.r, t = G.kat ? top_(r) : v.toplam;
   $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `${v.es.length > 1 ? `${v.es.length} ekstre` : 'Ekstre'} ${gunK(v.bas)} – ${gunK(v.bitis)}` : `${gunK(v.bas)} – ${gunK(v.bitis)}`));
   sayac(t);
   $('#mb').hidden = !!G.kat || !v.maas;
-  $('#mb i').style.width = Math.min(100, v.maas ? t / v.maas * 100 : 0) + '%';
+  $('#mb').classList.toggle('asim', v.maas > 0 && t > v.maas); $('#mb i').style.width = Math.min(100, v.maas ? t / v.maas * 100 : 0) + '%';
   const kalan = v.maas - t;
   $('#om').textContent = G.kat ? `${kez(r) ? kez(r) + ' işlem, ' : ''}toplam harcamadaki payı ${yuz(t / (v.toplam || 1))}`
     : v.maas ? `Gelir kullanımı ${yuz(t / v.maas)}, ${kalan >= 0 ? `kalan ${tl(kalan)} TL` : `aşım ${tl(-kalan)} TL`}` : `${kez(v.r)} işlem. Gelir bilgisi Ayarlar bölümünden eklenebilir.`;
   const gor = gorSec(); H.dataset.gor = G.kat ? 'balon' : gor; altCiz(v);
   const an = [gizli, Tema.s.id, JSON.stringify(Tema.s.v), G.ay, G.kat, gor, boy().W, boy().H, v.maas, JSON.stringify(ayarlar().limitler || 0), (onceki(v) || {}).toplam, bugun(), v.r.map((x) => x.kat + x.tarih + x.tutar).join()].join('|');
   if (an === sahneAnahtar) return; sahneAnahtar = an;
-  const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: Tema.s.koyu})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
+  const ogeler = G.kat ? grupla(r, (x) => x.firma).map((g) => ({...g, renk: Tema.oku(renk(G.kat), Tema.s.koyu) === '#ffffff' ? Tema.kar(renk(G.kat), '#ffffff', 0.86) : Tema.s.koyu})) : grupla(v.r, (x) => x.kat).map((g) => ({...g, kat: g.ad, ad: ad(g.ad), kisa: KISA[g.ad], renk: renk(g.ad), simge: true}));
   const tikla = (o, n) => { if (G.kat) firmaAc(o.ad); else katAc(o.kat, n); };
   cancelAnimationFrame(anim); anim = 0; const koyuZ = !!G.kat, zemin = koyuZ ? renk(G.kat) : Tema.s.hero, lim = koyuZ && (ayarlar().limitler || []).find((l) => l.kat === G.kat), once = onceki(v);
-  const og = ogeler.filter((o) => o.t > 0), d = {v, r, t, og, tikla, zemin, kat: G.kat, on: koyuZ ? Tema.s.koyu : Tema.s.on, act: koyuZ ? Tema.s.koyu : Tema.s.v['--act'], once, onceR: once && (koyuZ ? once.r.filter((x) => x.kat === G.kat) : once.r), gunAc: (g) => gunAc(g, v), kalanAc: (o) => kalanAc(o),
+  const og = ogeler.filter((o) => o.t > 0), d = {v, r, t, og, tikla, zemin, kat: G.kat, on: koyuZ ? Tema.oku(zemin, Tema.s.koyu) : Tema.s.on, act: koyuZ ? Tema.oku(zemin, Tema.s.koyu) : Tema.s.v['--olc'], once, onceR: once && (koyuZ ? once.r.filter((x) => x.kat === G.kat) : once.r), gunAc: (g) => gunAc(g, v), kalanAc: (o) => kalanAc(o),
     kap: koyuZ ? (lim ? {t: lim.tutar, ad: 'Limit', kalan: 'Limitten kalan', asim: 'Limit aşımı'} : null) : v.maas ? {t: v.maas, ad: 'Gelir', kalan: 'Gelirden kalan', asim: 'Gelir aşımı'} : null, gelirAc: koyuZ ? null : gelirAc};
   $('#sahne').replaceChildren(!og.length ? h('p', {class: 'syok'}, 'Bu dönemde gösterilecek harcama yok.') : gor === 'balon' ? balonlar(ogeler, tikla, koyuZ) : gor === 'halka' ? halka(ogeler, tikla, [G.kat ? 'Toplam' : 'Harcanan', tl(t)], koyuZ) : GR.cizer[gor](d));
 }
@@ -844,7 +852,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '9.7';
+const SURUM = '9.8';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -981,7 +989,7 @@ function kuralAc() {
 }
 
 // ---------- Temalar ----------
-const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), t.efekt === 'turk' && h('span', {class: 'ontr'}), t.efekt === 'muhur' && h('span', {class: 'onmh'}, Efekt.desen(['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9972b'], 0.75)), (t.grup === 'Marka' ? [[0, 17, 6, 8], [2, 13, 25, 6], [3, 10, 40, 14]] : [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]]).map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
+const onizleme = (t) => { const c = Tema.coz(t), c2 = Tema.coz(Tema.birikimi(t)), k = (i, o) => c.kat(i, KAT[KSIRA[i]][1]); return h('span', {class: 'onz', st: {background: `linear-gradient(118deg, ${c.v['--hero']} 62%, ${c2.v['--hero']} 62.5%)`}}, t.efekt === 'kar' && h('span', {class: 'onk'}, '❄ ❅ ❆'), t.efekt === 'yagmur' && h('span', {class: 'onr'}), t.efekt === 'turk' && h('span', {class: 'ontr'}), t.efekt === 'muhur' && h('span', {class: 'onmh'}, Efekt.desen(['#17616f', '#3d7c88', '#17616f', '#4c6f86'], 0.6)), (t.grup === 'Marka' ? [[0, 17, 6, 8], [2, 13, 25, 6], [3, 10, 40, 14]] : [[0, 32, 8, 10], [2, 23, 42, 8], [3, 19, 22, 42]]).map(([i, b, x, y]) => h('i', {st: {background: k(i), width: b + '%', left: x + '%', top: y + '%'}})), h('u', {st: {background: c.karan ? c.v['--bg'] || '#0c1130' : '#fff'}}, h('i', {st: {background: c.v['--act']}}), h('i', {st: {background: c2.v['--act']}}))); };
 // Tema seçilince pencere kapanır, sayfa yeni görünümüyle açılır.
 function temaSecildi(t) { kapat(); temaKoy({id: t.id}); scrollTo(0, 0); sahneAnahtar = ''; B.sifirla(); ciz(true); tost(`${t.ad} teması uygulandı.`); }
 function temaAc() {
@@ -996,7 +1004,7 @@ function temaKur(t) {
   if (!t && temalarim().length >= 8) { tost('En fazla 8 tema kaydedilebilir.'); return; }
   const y = {id: 'oz-' + Date.now().toString(36), ad: '', mod: 'oto', hero: '#38265f', act: '#ffd15e', duzen: 'cok', efekt: 'yok', ...t}, on = h('div', {class: 'onb'}), uy = hataP();
   const adi = h('input', {id: 'tAd', autocomplete: 'off', maxlength: 24, placeholder: 'Örn. Gece moru', value: y.ad});
-  const goz = () => { const c = Tema.coz(y), b2 = Tema.coz(Tema.birikimi(y)), v = c.v, z = v['--bg'], u = [['yeme', '4.820', 62], ['alisveris', '3.150', 50], ['market', '2.040', 42], ['yakit', '980', 30]]; on.replaceChildren(h('div', {st: {...v, background: v['--hero'], color: v['--on']}, class: 'onh'}, h('b', {}, '12.480 TL'), h('span', {st: {color: v['--onmut']}}, 'Örnek görünüm'), h('div', {}, u.map(([k, , b]) => h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: c.koyu, width: b + 'px', height: b + 'px'}}, sim(k))))), h('div', {st: {background: z, color: v['--ink']}, class: 'onp'}, u.slice(0, 2).map(([k, m]) => h('span', {}, h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: c.koyu}}, sim(k)), ad(k), h('b', {}, m))), h('em', {st: {background: v['--act'], color: v['--actk']}}, 'Kaydet')), h('div', {class: 'on2', st: {background: b2.v['--hero'], color: b2.v['--on']}}, h('span', {}, 'Birikim bölümü'), h('b', {}, '59.170 TL'), h('em', {st: {background: b2.v['--act'], color: b2.v['--actk']}}, '+'))); };
+  const goz = () => { const c = Tema.coz(y), b2 = Tema.coz(Tema.birikimi(y)), v = c.v, z = v['--bg'], u = [['yeme', '4.820', 62], ['alisveris', '3.150', 50], ['market', '2.040', 42], ['yakit', '980', 30]]; on.replaceChildren(h('div', {st: {...v, background: v['--hero'], color: v['--on']}, class: 'onh'}, h('b', {}, '12.480 TL'), h('span', {st: {color: v['--onmut']}}, 'Örnek görünüm'), h('div', {}, u.map(([k, , b]) => h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: Tema.oku(c.kat(KSIRA.indexOf(k), KAT[k][1]), c.koyu), width: b + 'px', height: b + 'px'}}, sim(k))))), h('div', {st: {background: z, color: v['--ink']}, class: 'onp'}, u.slice(0, 2).map(([k, m]) => h('span', {}, h('i', {st: {background: c.kat(KSIRA.indexOf(k), KAT[k][1]), color: Tema.oku(c.kat(KSIRA.indexOf(k), KAT[k][1]), c.koyu)}}, sim(k)), ad(k), h('b', {}, m))), h('em', {st: {background: v['--act'], color: v['--actk']}}, 'Kaydet')), h('div', {class: 'on2', st: {background: b2.v['--hero'], color: b2.v['--on']}}, h('span', {}, 'Birikim bölümü'), h('b', {}, '59.170 TL'), h('em', {st: {background: b2.v['--act'], color: b2.v['--actk']}}, '+'))); };
   const renkS = (b, alan, l) => { const g = h('input', {type: 'color', value: y[alan] || '#0f3f3b', 'aria-label': b + ', özel renk', oninput: () => { y[alan] = g.value; isle(); }}), kutular = l.map((r) => h('button', {type: 'button', class: 'rk', st: {background: r}, 'aria-label': r, onclick: () => { y[alan] = r; g.value = r; isle(); }})), isle = () => { kutular.forEach((k, i) => k.setAttribute('aria-pressed', String(l[i] === y[alan]))); goz(); }; kutular.forEach((k, i) => k.setAttribute('aria-pressed', String(l[i] === y[alan]))); return h('div', {class: 'al'}, b, h('div', {class: 'rks'}, kutular, h('label', {class: 'rk oz'}, '+', g))); };
   const secS = (b, alan, l) => { const k = h('div', {class: 'hap duz'}, l.map(([d, a]) => h('button', {type: 'button', 'aria-pressed': String(y[alan] === d), onclick: (e) => { y[alan] = d; k.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === e.currentTarget))); goz(); }}, a))); return h('div', {class: 'al'}, b, k); };
   goz();
@@ -1131,7 +1139,7 @@ $('#goz').append(ik(gizli ? IK.gozk : IK.goz)); $('#goz').setAttribute('aria-pre
 function ogretici() {
   const d = $('#ogr'); let i = 0, x0 = null; yerel.yaz('tanitim', '1');
   const bit = (is) => { d.close(); kilit(); if (is) setTimeout(is, 60); };
-  const bal = (k, r, x, y, n) => h('i', {class: 'ob', st: {background: renk(k), color: Tema.s.koyu, width: r + 'px', height: r + 'px', left: x + 'px', top: y + 'px', '--n': n}}, sim(k));
+  const bal = (k, r, x, y, n) => h('i', {class: 'ob', st: {background: renk(k), color: Tema.oku(renk(k), Tema.s.koyu), width: r + 'px', height: r + 'px', left: x + 'px', top: y + 'px', '--n': n}}, sim(k));
   const kul = (ad_, t, r, n) => h('i', {class: 'ok_', st: {background: r, '--n': n}}, h('b', {}, ad_), t);
   const tema = () => h('div', {class: 'ot'}, ['banknot', 'oto', 'renkli', 'siyah', 'okyanus', 'yagmur'].map((id) => { const t = Tema.HAZIR.find((x) => x.id === (id === 'oto' ? Tema.mevsim() : id)); return h('button', {type: 'button', 'aria-pressed': String(temaKayit().id === id), onclick: () => { temaKoy({id}); yaz(); }}, onizleme(t), id === 'oto' ? 'Otomatik' : t.ad); }));
   const S_ = [

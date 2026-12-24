@@ -68,12 +68,14 @@
   // Desenin ortası, baloncukların ya da külçelerin durduğu alanın ortasıdır; çizgiler yazı ve düğmelerin arkasına geçmeden söner.
   function yerles(k = sus.querySelector('.mhr')) { const t = document.getElementById('sahne'); if (!k || !t) return; k.style.setProperty('--sy', t.offsetTop + 'px'); k.style.setProperty('--sh', t.offsetHeight + 'px'); }
   function muhur() {
-    const k = document.createElement('div'), d = document.createElement('div'), a = desen(['#0d8574', '#2b6cb8', '#8a4fc0', '#d2406e', '#d9772b'], 0.4), b = desen(['#ffd98a', '#e9a94d', '#fff0cc', '#e8b04b'], 0.5);
+    const k = document.createElement('div'), d = document.createElement('div'), a = desen(['#17616f', '#3d7c88', '#17616f', '#4c6f86'], 0.2), b = desen(['#ffd98a', '#e9a94d', '#fff0cc', '#e8b04b'], 0.5);
     k.className = 'mhr'; a.className = 'mh1'; b.className = 'mh2'; d.append(a, b); k.append(d); yerles(k); return k;
   }
   // Baloncuklara tema dokunuşu: yılbaşında top süsü, yağmurda damla parlaklığı.
-  window.Efekt = {desen: (r, k) => desen(r, k), susle(ic, yr) {
-    if (tur === 'yok' || yr < 16) return;
+  window.Efekt = {desen: (r, k) => desen(r, k), susle(ic, yr, renk = '#ffffff') {
+    if (yr < 16) return;
+    // Madeni paranın kenarı gibi tek ince halka; parlama yok.
+    if (tur === 'yok' || tur === 'muhur') { if (yr > 24) ic.append(s('circle', {r: yr - Math.max(3.5, yr * 0.07), fill: 'none', stroke: renk, 'stroke-opacity': 0.32, 'stroke-width': 1})); return; }
     if (tur === 'turk') { ic.append(s('circle', {r: yr * 0.92, fill: 'none', stroke: '#7a0c18', 'stroke-opacity': 0.34, 'stroke-width': Math.max(1.4, yr * 0.035), 'stroke-dasharray': `0 ${(yr * 0.92 * 2 * Math.PI / Math.max(14, Math.round(yr * 0.62))).toFixed(3)}`, 'stroke-linecap': 'round', class: 'boncuk'})); return; }
     const isilti = s('ellipse', {cx: -yr * 0.36, cy: -yr * 0.5, rx: yr * 0.26, ry: yr * 0.13, fill: '#fff', opacity: 0.62, transform: `rotate(-34 ${-yr * 0.36} ${-yr * 0.5})`});
     if (tur === 'kar') ic.prepend(s('circle', {cx: 0, cy: -yr - 5, r: 3.6, fill: 'none', stroke: '#e9c46a', 'stroke-width': 2}), s('rect', {x: -6, y: -yr - 2.5, width: 12, height: 6, rx: 1.5, fill: '#e9c46a'}));
