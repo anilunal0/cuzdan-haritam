@@ -1,58 +1,101 @@
-// Canlı altın, gümüş ve döviz fiyatları. Birincil kaynak Truncgil, yanıt vermezse Gramhane.
-// Canlı kaynaklar serbest piyasa (spot) fiyatı verir; kuyumcu fiyatı bundan farklıdır. Altınkaynak'ın herkese açık servisi
-// tarayıcıdan okunamadığı için aynı dakikada alınmış Altınkaynak fiyatları (kuyumcu.json) esas alınır ve gram altının
-// o andan bu yana değişimi oranında güncellenir.
-// Son okunan fiyatlar cihazda tutulur; bağlantı yokken tarihiyle birlikte gösterilir.
+// Canlı altın, gümüş ve döviz fiyatları. Üç bağımsız kaynak aynı anda okunur:
+//   Altınkaynak  kuyumcunun kendi alış ve satış fiyatı (asıl fiyat)
+//   Truncgil     serbest piyasa fiyatı ve günlük değişim
+//   Gramhane     ikinci serbest piyasa kaynağı
+// Kuyumcu ile borsa fiyatının düz ortalaması hiçbir yerde geçmeyen bir fiyat verir. Bu yüzden ekrana Altınkaynak'ın fiyatı yazılır;
+// diğer ikisinden bulunan beklenen fiyata uymuyorsa ya da okunamıyorsa yerine o ikisinin ortalamasından hesaplanan fiyat geçer.
+// Altınkaynak tarayıcıdan doğrudan okumaya izin vermediği için herkese açık sayfası r.jina.ai okuyucusuyla alınır.
+// Son okunan fiyatlar cihazda tutulur; bağlantı yokken saatiyle birlikte gösterilir.
 (() => {
   'use strict';
-  const K = 'cuzdan-fiyat';
-  // kod: [Truncgil anahtarı, Gramhane anahtarı]
-  const ESLEME = {
-    gram: ['GRA', 'ALTIN'], ceyrek: ['CEYREKALTIN', 'Çeyrek (Yeni)'], yarim: ['YARIMALTIN', 'Yarım (Yeni)'], tam: ['TAMALTIN', 'Ziynet Lira (Yeni)'],
-    cumhuriyet: ['CUMHURIYETALTINI', 'Cumhuriyet'], gremse: ['GREMSEALTIN', '2.5\'luk (Yeni)'], resat: ['RESATALTIN'], bilezik: ['YIA', '22 Ayar Bilezik'],
-    ayar18: ['18AYARALTIN', '18 Ayar'], ayar14: ['14AYARALTIN', '14 Ayar'], gumus: ['GUMUS', 'GUMUS'], platin: ['GPL'],
-    usd: ['USD', 'USD'], eur: ['EUR', 'EUR'], gbp: ['GBP', 'GBP'], chf: ['CHF', 'CHF'],
+  const K = 'cuzdan-fiyat', KO = 'cuzdan-fiyat-oran';
+  // kod: [Altınkaynak, Truncgil, Gramhane]
+  const ES = {
+    gram: ['GA', 'GRA', 'ALTIN'], ceyrek: ['C', 'CEYREKALTIN', 'Çeyrek (Yeni)'], yarim: ['Y', 'YARIMALTIN', 'Yarım (Yeni)'], tam: ['T', 'TAMALTIN', 'Ziynet Lira (Yeni)'],
+    cumhuriyet: ['A_T', 'CUMHURIYETALTINI', 'Cumhuriyet'], gremse: ['G', 'GREMSEALTIN', '2.5\'luk (Yeni)'], besli: ['A5', 'BESLIALTIN'], resat: ['PR', 'RESATALTIN'], hamit: ['PH', 'HAMITALTIN'],
+    bilezik: ['PB', 'YIA', '22 Ayar Bilezik'], ajda: ['PB', 'YIA', '22 Ayar Bilezik'], ayar18: ['18', '18AYARALTIN'], ayar14: ['14', '14AYARALTIN'], has: ['HH_T', 'HAS', 'Has'],
+    gumus: ['AG_T', 'GUMUS', 'GUMUS'], platin: [null, 'GPL'], usd: ['USD', 'USD', 'USD'], eur: ['EUR', 'EUR', 'EUR'], gbp: ['GBP', 'GBP', 'GBP'], chf: ['CHF', 'CHF', 'CHF'],
   };
-  const KAYNAK = [
-    {ad: 'Truncgil Finans', url: 'https://finans.truncgil.com/v4/today.json', oku: (j) => ({t: j.Update_Date, al: (k) => { const x = j[ESLEME[k][0]]; return x && {al: +x.Buying, sat: +x.Selling, deg: +x.Change}; }})},
-    {ad: 'Gramhane', url: 'https://api.gramhane.com/v1/prices.json', oku: (j) => ({t: j.meta && j.meta.tarih, al: (k) => { const n = ESLEME[k][1], x = n && ((j.kurlar || {})[n] || (j.ziynet_ve_diger || {})[n]); return x && {al: +x.alis, sat: +x.satis, deg: +x.yuzde}; }})},
-  ];
-  let kuy = {"t":"2026-12-22 18:46","kaynak":"Altınkaynak","ref":{"Truncgil Finans":{"altin":5969.96,"gumus":68.8},"Gramhane":{"altin":6047.53,"gumus":70.36}},"v":{"gram":[6008,6101],"ceyrek":[9814,10100],"yarim":[19531,20185],"tam":[38954,40393],"cumhuriyet":[40043,40922],"gremse":[96483,99930],"resat":[39628,42890],"bilezik":[5506,5910],"ayar18":[4164,4559],"ayar14":[3412,3556],"gumus":[65.5,75.82]}};
-  let son = null, surer = null, hata = false, tur = 'kuyumcu';
-  try { if (localStorage.getItem('cuzdan-fiyat-turu') === 'serbest') tur = 'serbest'; } catch { /* varsayılan */ }
-  const gecerli = (j) => j && /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(j.t || '') && j.ref && j.ref['Truncgil Finans'] && j.ref['Truncgil Finans'].altin > 0 && j.v && Array.isArray(j.v.gram) && Object.values(j.v).every((x) => x[0] > 0 && x[1] >= x[0]);
-  const kuyOku = () => fetch('kuyumcu.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((j) => { if (gecerli(j) && j.t > kuy.t) { kuy = j; dispatchEvent(new Event('fiyat')); } }).catch(() => {});
-  kuyOku(); setInterval(kuyOku, 10 * 60000);
-  try { son = JSON.parse(localStorage.getItem(K)); } catch { /* önbellek yok */ }
-  async function birinden(k) {
-    const c = new AbortController(), s = setTimeout(() => c.abort(), 9000);
-    try {
-      const r = await fetch(k.url, {cache: 'no-store', signal: c.signal, credentials: 'omit'}); if (!r.ok) throw new Error('durum');
-      const o = k.oku(await r.json()), v = {};
-      for (const x of Object.keys(ESLEME)) { const f = o.al(x); if (f && f.al > 0 && f.sat > 0) v[x] = {al: f.al, sat: f.sat, deg: Number.isFinite(f.deg) ? f.deg : null}; }
-      if (!v.gram || !/^\d{4}-\d\d-\d\d \d\d:\d\d/.test(o.t || '')) throw new Error('bicim');
-      return {kaynak: k.ad, t: o.t, alindi: Date.now(), v};
-    } finally { clearTimeout(s); }
+  const KOD = Object.keys(ES), DOVIZ = ['usd', 'eur', 'gbp', 'chf'], AK = 'https://r.jina.ai/https://static.altinkaynak.com/public/', AD = {A: 'Altınkaynak', T: 'Truncgil', G: 'Gramhane'};
+  // Altınkaynak fiyatının serbest piyasadaki gram altına (gümüşte grama, dövizde kura) oranı. Kaynaklar birlikte okundukça cihazda yenilenir.
+  const ILK = {
+    A: {gram: [6073, 6173], ceyrek: [9920, 10219], yarim: [19741, 20422], tam: [39373, 40868], cumhuriyet: [40474, 41403], gremse: [97521, 101104], besli: [200492, 208844], resat: [40054, 43385], hamit: [40054, 43385], bilezik: [5565, 5980], ajda: [5565, 5980], ayar18: [4209, 4613], ayar14: [3449, 3598], has: [6102, 6150], gumus: [67.24, 77.84], usd: [51.459, 51.63], eur: [54.834, 55.092], gbp: [65.309, 66.086], chf: [58.918, 59.692]},
+    T: {gram: 6068.04, gumus: 70.82, usd: 51.628, eur: 55.176, gbp: 65.99, chf: 59.737}, G: {gram: 6112.5, gumus: 72.209, usd: 51.512, eur: 54.915, gbp: 65.544, chf: 59.283},
+  };
+  const orta = (x) => (x.al + x.sat) / 2, dayanak = (k) => DOVIZ.includes(k) || k === 'gumus' ? k : 'gram', depo = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { /* yalnız bellekte */ } return null; };
+  let oranlar = {T: {}, G: {}}; for (const s of ['T', 'G']) for (const [k, [a, b]] of Object.entries(ILK.A)) oranlar[s][k] = [a / ILK[s][dayanak(k)], b / ILK[s][dayanak(k)]];
+  const kay = depo(KO); if (kay && kay.T && kay.G) oranlar = {T: {...oranlar.T, ...kay.T}, G: {...oranlar.G, ...kay.G}};
+  let son = depo(K), surer = null, hata = false, tur = 'kuyumcu'; try { if (localStorage.getItem('cuzdan-fiyat-turu') === 'serbest') tur = 'serbest'; } catch { /* varsayılan */ }
+
+  // ---------- Kaynakların okunması ----------
+  const an = (t) => Date.parse(t.slice(0, 19).replace(' ', 'T') + (t.length < 19 ? ':00' : '') + '+03:00'), TAR = /^\d{4}-\d\d-\d\d \d\d:\d\d/;
+  async function cek(u, ms, metin) {
+    const c = new AbortController(), s = setTimeout(() => c.abort(), ms);
+    try { const r = await fetch(u, {cache: 'no-store', signal: c.signal, credentials: 'omit'}); if (!r.ok) throw new Error('durum'); return metin ? await r.text() : await r.json(); } finally { clearTimeout(s); }
   }
+  const gecer = (x) => x && x.al > 0 && x.sat >= x.al && x.sat < x.al * 1.6 ? x : null;
+  function topla(t, bul) { const v = {}; for (const k of KOD) { const x = gecer(bul(k)); if (x) v[k] = x; } if (!v.gram || !TAR.test(t || '')) throw new Error('bicim'); return {t: t.slice(0, 19), v}; }
+  const say = (m) => +String(m).replace(/\./g, '').replace(',', '.'), taze = () => '?_=' + Math.floor(Date.now() / 2e4);
+  const dizi = (m) => JSON.parse(m.slice(m.indexOf('[{'), m.lastIndexOf('}]') + 2));
+  const OKU = {
+    async A() {
+      const [al, dv] = await Promise.all([cek(AK + 'Gold' + taze(), 8000, true).then(dizi), cek(AK + 'Currency' + taze(), 8000, true).then(dizi).catch(() => [])]), m = new Map([...al, ...dv].map((x) => [x.Kod, x])), g = m.get('GA'), z = /^(\d\d)\.(\d\d)\.(\d{4}) (.{8})/.exec(g.GuncellenmeZamani);
+      return topla(`${z[3]}-${z[2]}-${z[1]} ${z[4]}`, (k) => { const x = m.get(ES[k][0]); return x && {al: say(x.Alis), sat: say(x.Satis)}; });
+    },
+    async T() { const j = await cek('https://finans.truncgil.com/v4/today.json', 9000); return topla(j.Update_Date, (k) => { const x = j[ES[k][1]]; return x && {al: +x.Buying, sat: +x.Selling, deg: Number.isFinite(+x.Change) ? +x.Change : null}; }); },
+    async G() { const j = await cek('https://api.gramhane.com/v1/prices.json', 9000); return topla(j.meta && j.meta.tarih, (k) => { const n = ES[k][2], x = n && ((j.kurlar || {})[n] || (j.ziynet_ve_diger || {})[n]); return x && {al: +x.alis, sat: +x.satis, deg: Number.isFinite(+x.yuzde) ? +x.yuzde : null}; }); },
+  };
+
+  // ---------- Birleştirme ----------
+  // Serbest piyasa kaynaklarından Altınkaynak'ta beklenen fiyat (okunan kaynakların ortalaması)
+  function beklenen(k, h) { const l = ['T', 'G'].map((s) => { const r = oranlar[s][k], d = h[s] && h[s].v[dayanak(k)]; return r && d && [r[0] * orta(d), r[1] * orta(d)]; }).filter(Boolean); return l.length ? {n: l.length, al: l.reduce((a, x) => a + x[0], 0) / l.length, sat: l.reduce((a, x) => a + x[1], 0) / l.length} : null; }
+  const uzak = (a, b, o) => Math.abs(orta(a) / orta(b) - 1) > o, yuvar = (n) => n < 1000 ? Math.round(n * 1000) / 1000 : Math.round(n);
+  // İki piyasa kaynağı birbirini tutmuyorsa Altınkaynak'a (yoksa son bilinen fiyata) uzak kalan o turda kullanılmaz.
+  function ele(h, once) {
+    const y = {...h, ...(h.T && {T: {...h.T, v: {...h.T.v}}}), ...(h.G && {G: {...h.G, v: {...h.G.v}}})};
+    for (const d of ['gram', 'gumus', ...DOVIZ]) {
+      const b = ['T', 'G'].map((s) => [s, beklenen(d, {[s]: h[s]})]).filter((x) => x[1]), o = (h.A && h.A.v[d]) || (once && once.k && once.k[d]); if (!o || !b.length) continue;
+      const at = b.length > 1 ? uzak(b[0][1], b[1][1], 0.03) ? b.sort((p, q) => Math.abs(orta(q[1]) / orta(o) - 1) - Math.abs(orta(p[1]) / orta(o) - 1))[0][0] : null : h.A && uzak(b[0][1], o, 0.06) && once && once.k && once.k[d] && !uzak(o, once.k[d], 0.06) ? b[0][0] : null;
+      if (at) for (const k of KOD) if (dayanak(k) === d) delete y[at].v[k];
+    }
+    return y;
+  }
+  function birlestir(h, once) {
+    const v = {}, A = h.A, simdi = Date.now(), bg = beklenen('gram', h), hes = [];
+    // Altınkaynak'ın saati yarım saatten eskiyse (hafta sonu ya da kesinti) ancak piyasa o fiyattan uzaklaşmadıysa kullanılır.
+    const kul = A && (simdi - an(A.t) < 30 * 60000 || !bg || !uzak(A.v.gram, bg, 0.01));
+    for (const k of KOD) {
+      const p = (h.T && h.T.v[k]) || (h.G && h.G.v[k]), b = beklenen(k, h), a = kul && A.v[k], e = once && once.k && once.k[k], dg = (h.T && h.T.v[dayanak(k)]) || (h.G && h.G.v[dayanak(k)]) || e, deg = dg && dg.deg != null ? dg.deg : null;
+      // Tek karşılaştırma kaynağı varsa hangisinin yanıldığına son bilinen fiyat karar verir.
+      const kotu = a && b && uzak(a, b, 0.06) && (b.n > 1 || (e && uzak(a, e, 0.06)));
+      if (a && !kotu) v[k] = {al: a.al, sat: a.sat, deg}; else if (b) { v[k] = {al: yuvar(b.al), sat: yuvar(b.sat), deg}; hes.push(k); } else if (p || e) v[k] = p || e;
+    }
+    if (kul && simdi - an(A.t) < 10 * 60000) { for (const s of ['T', 'G']) if (h[s] && Math.abs(an(h[s].t) - an(A.t)) < 10 * 60000) for (const k of KOD) { const x = A.v[k], d = h[s].v[dayanak(k)]; if (x && d && !hes.includes(k) && !uzak(x, beklenen(k, {[s]: h[s]}) || x, 0.04)) oranlar[s][k] = [x.al / orta(d), x.sat / orta(d)]; } depo(KO, oranlar); }
+    return {k: v, hes, kul: !!kul && hes.length < 5};
+  }
+  // Önceki sürümün kaydı: yalnız serbest piyasa fiyatı vardır.
+  if (son && son.v && !son.k) { const h = {[son.kaynak === 'Gramhane' ? 'G' : 'T']: {t: son.t, v: son.v}}; son = {...son, ham: h, ...birlestir(h)}; } if (son && !(son.v && son.v.gram)) son = null;
+
   // Aynı anda tek istek; sonuç ya da hata "fiyat" olayıyla duyurulur.
   function yenile() {
     return surer ||= (async () => {
-      const yas = () => son ? Date.now() - son.alindi : Infinity, dene = (k) => birinden(k).catch(() => null);
-      // Kaynaklar birbirinden farklı olduğundan, sahte kâr/zarar olmasın diye kısa kesintilerde son fiyat korunur. Kuyumcu fiyatı
-      // her kaynağın kendi gram altınına oranlandığı için yedeğe on dakikada, serbest piyasada bir saatte geçilir.
-      let r = await dene(KAYNAK[0]); if (!r) { await new Promise((o) => setTimeout(o, 1500)); r = await dene(KAYNAK[0]); }
-      if (!r && (yas() > (tur === 'kuyumcu' ? 6e5 : 36e5) || son.kaynak !== KAYNAK[0].ad)) r = await dene(KAYNAK[1]);
-      hata = !r && yas() > 5 * 60000; if (r) { son = r; try { localStorage.setItem(K, JSON.stringify(r)); } catch { /* yalnız bellekte */ } }
-      surer = null; dispatchEvent(new Event('fiyat')); return !!r;
+      const dene = (s) => OKU[s]().catch(() => null); let [A, T, G] = await Promise.all(['A', 'T', 'G'].map(dene));
+      if (!A && !T && !G) { await new Promise((o) => setTimeout(o, 1500)); [A, T] = await Promise.all(['A', 'T'].map(dene)); }
+      const yas = son ? Date.now() - son.alindi : Infinity;
+      if (A || T || G) {
+        const h = {...(A && {A}), ...(T && {T}), ...(G && {G})}, t = ele(h, son), b = birlestir(t, son);
+        // Serbest piyasa fiyatı kısa kesintide kaynak değiştirmez: iki kaynağın farkı sahte kazanç gibi görünür.
+        const v = T ? {...(son && son.v), ...(t.G && t.G.v), ...t.T.v} : son && son.vt && Date.now() - son.vt < 36e5 ? son.v : G ? G.v : son ? son.v : A.v, zaman = [A, T, G].filter(Boolean).map((x) => x.t).sort().pop();
+        son = {t: b.kul && Date.now() - an(A.t) < 20 * 60000 ? A.t : zaman, alindi: Date.now(), v, vt: T ? Date.now() : son ? son.vt : 0, ham: h, kaynak: b.kul ? AD.A : T ? AD.T : AD.G, ...b}; hata = false; depo(K, son);
+      } else hata = yas > 5 * 60000;
+      surer = null; dispatchEvent(new Event('fiyat')); return !!(A || T || G);
     })();
   }
-  function al(k) {
-    const x = son && son.v[k], o = kuy.v[k], ref = son && kuy.ref[son.kaynak]; if (tur === 'serbest' || !o || !ref) return x || null;
-    const g = son.v[k === 'gumus' ? 'gumus' : 'gram'], b = ref[k === 'gumus' ? 'gumus' : 'altin']; if (!g || !b) return x || null;
-    const c = (g.al + g.sat) / 2 / b, y = (n) => n * c < 1000 ? Math.round(n * c * 100) / 100 : Math.round(n * c); return {al: y(o[0]), sat: y(o[1]), deg: g.deg};
-  }
+  const serbest = (k) => (son && son.v[k]) || null, al = (k) => son ? (tur === 'serbest' ? son.v[k] : son.k[k]) || null : null;
+  // Bir ürünün kaynaklardaki fiyatı: [ad, saat, fiyat]
+  const kaynaklar = (k) => son && son.ham ? ['A', 'T', 'G'].filter((s) => son.ham[s] && son.ham[s].v[k]).map((s) => [AD[s], son.ham[s].t.slice(11, 16), son.ham[s].v[k]]) : [];
   // Veri, kaynağın kendi saatine göre de yeniyse canlı sayılır (kaynak saati Türkiye saatidir).
-  const yeni = () => !!son && !hata && Date.now() - son.alindi < 5 * 60000 && Math.abs(Date.now() - Date.parse(son.t.slice(0, 16).replace(' ', 'T') + ':00+03:00')) < 20 * 60000;
+  const yeni = () => !!son && !hata && Date.now() - son.alindi < 5 * 60000 && Math.abs(Date.now() - an(son.t)) < 20 * 60000;
   const turSec = (t) => { tur = t; try { localStorage.setItem('cuzdan-fiyat-turu', t); } catch { /* yalnız bu oturumda */ } };
-  window.Fiyat = {yenile, durum: () => ({son, hata, suruyor: !!surer}), al, yeni, tur: () => tur, turSec, kuyumcu: () => kuy, anahtar: () => (son ? son.alindi : 0) + tur + kuy.t};
+  window.Fiyat = {yenile, durum: () => ({son, hata, suruyor: !!surer}), al, serbest, kaynaklar, yeni, tur: () => tur, turSec, hesapli: (k) => tur === 'kuyumcu' && !!son && (son.hes || []).includes(k), anahtar: () => (son ? son.alindi : 0) + tur, imza: () => JSON.stringify([tur, son && (tur === 'serbest' ? son.v : son.k)])};
 })();

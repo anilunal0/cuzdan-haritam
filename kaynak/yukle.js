@@ -25,7 +25,7 @@ window.Yukle = (c) => {
         const id = await yaz(l.map((x) => ({tip: 'el', tarih: x.tarih, firma: x.firma, kat: x.kat, tutar: x.tutar, not: '', ...(odeme === 'kart' ? {kart: '?'} : {})})));
         gir.value = ''; goz(); if (id) tost(l.length > 1 ? `${l.length} harcama eklendi.` : `${l[0].firma}, ${ham(l[0].tutar, l[0].tutar % 1 ? 2 : 0)} TL eklendi.`, () => geriAl(id));
       }}, h('h3', {}, 'Ya da yazın'), h('div', {class: 'hzg al'}, gir, dg), on, iki([['kart', 'Kartla ödendi'], ['nakit', 'Nakit']], odeme, (x) => { odeme = x; yerel.yaz('odemeT', x); }, 'Ödeme türü')),
-      h('p', {class: 'mut kk'}, 'Görüntüler ve dosyalar yalnızca bu cihazda okunur, hiçbir sunucuya gönderilmez.'));
+      h('p', {class: 'mut kk'}, 'Görüntüler ve dosyalar telefonunuzdan çıkmaz.'));
     kap.addEventListener('paste', (e) => { const f = [...(e.clipboardData.files || [])].filter((x) => x.type.startsWith('image/')), t = e.clipboardData.getData('text/plain'); if (f.length) { e.preventDefault(); gorseller(f); } else if (/\n/.test(t.trim())) { e.preventDefault(); metinden(t); } });
     return kap;
   }
@@ -99,10 +99,10 @@ window.Yukle = (c) => {
     }
     const sc = h('select', {'aria-label': 'Banka', onchange: () => { banka = sc.value; }}, BKOD.map((k) => h('option', {value: k, selected: k === banka}, Ekstre.BANKA[k][0])));
     const blk = (b, z) => z.length > 0 && h('section', {class: 'bol'}, h('h3', {}, b), h('div', {class: 'grl'}, z.map(satir))); topla();
-    pencere([h('h2', {}, 'Okunan harcamalar'), h('span', {}, 'Düzeltmek için satıra dokunun')], [ozet, o.not && h('p', {class: 'kk', st: {color: 'var(--bad)'}}, o.not),
+    pencere([Bilgi(h('h2', {}, 'Okunan harcamalar'), 'Ekstresini sonradan yüklerseniz aynı harcamalar iki kez sayılmaz.'), h('span', {}, 'Düzeltmek için satıra dokunun')], [ozet, o.not && h('p', {class: 'kk', st: {color: 'var(--bad)'}}, o.not),
       h('div', {class: 'gkb_'}, h('label', {class: 'al'}, 'Banka', sc), h('div', {class: 'al'}, 'Kaynak', iki([['kart', 'Kart'], ['hesap', 'Hesap']], tur, (x) => { tur = x; }, 'Kaynak'))),
-      blk('Kontrol edin', uy), blk(uy.length ? 'Diğer harcamalar' : 'Eklenecekler', iyi), dis.length > 0 && h('details', {class: 'dty', open: !uy.length && !iyi.length}, h('summary', {}, `Eklenmeyecek ${dis.length} işlem`), h('p', {class: 'mut kk'}, 'Kayıtlı olanlar, gelen paralar, transferler ve kart ödemeleri. Eklemek istediğinizi işaretleyin.'), h('div', {class: 'grl'}, dis.map(satir))),
-      h('p', {class: 'mut kk'}, 'Kart harcamaları geçici kaydedilir. O dönemin ekstresini yüklerseniz eşleşenlerin yerini ekstredeki kayıt alır, iki kez sayılmaz.'), dg]);
+      blk('Kontrol edin', uy), blk(uy.length ? 'Diğer harcamalar' : 'Eklenecekler', iyi), dis.length > 0 && h('details', {class: 'dty', open: !uy.length && !iyi.length}, h('summary', {}, `Eklenmeyecek ${dis.length} işlem`), h('p', {class: 'mut kk'}, 'Zaten kayıtlı olanlar, gelen paralar ve transferler. İstediğinizi işaretleyin.'), h('div', {class: 'grl'}, dis.map(satir))),
+      dg]);
   }
 
   // ---------- Sabit ödemeler ----------
@@ -121,9 +121,9 @@ window.Yukle = (c) => {
   }
   function sabitAc(geri = ayarAc) {
     const l = acikS(), don = () => sabitAc(geri), t = l.reduce((a, x) => a + x.tutar, 0);
-    pencere([h('h2', {}, 'Sabit ödemeler'), l.length > 0 && h('span', {}, `Ayda toplam ${tl(t)} TL`)], [h('p', {class: 'mut'}, 'Kira, aidat ve internet gibi her ay yinelenen ödemeler. Her aya kendiliğinden eklenir.'),
+    pencere([Bilgi(h('h2', {}, 'Sabit ödemeler'), 'Kira, aidat ve internet gibi her ay yinelenen ödemeler. Her aya kendiliğinden eklenir.'), l.length > 0 && h('span', {}, `Ayda toplam ${tl(t)} TL`)], [
       l.length > 0 && h('div', {}, l.map((x) => h('button', {class: 'sat', onclick: () => pencere([h('h2', {}, 'Sabit ödemeyi düzenle')], sabitForm(x, geri), null, don)}, fis(x.kat), h('span', {}, h('b', {}, x.ad), h('span', {class: 'mut kk'}, `Her ayın ${x.gun}. günü`)), h('span', {class: 'sag'}, h('b', {}, tl(x.tutar)), h('span', {class: 'mut kk'}, 'aylık'))))),
-      h('p', {class: 'mut kk'}, 'Aynı ödeme kart ekstrenizde de görünüyorsa buraya eklemeyin, iki kez sayılır.'), h('button', {class: 'dug', onclick: () => pencere([h('h2', {}, 'Sabit ödeme ekle')], sabitForm(null, geri), null, don)}, ik(IK.arti), 'Sabit ödeme ekle')], null, geri);
+      h('p', {class: 'mut kk'}, 'Kart ekstrenizde görünenleri eklemeyin, iki kez sayılır.'), h('button', {class: 'dug', onclick: () => pencere([h('h2', {}, 'Sabit ödeme ekle')], sabitForm(null, geri), null, don)}, ik(IK.arti), 'Sabit ödeme ekle')], null, geri);
   }
 
   // ---------- İlk kurulum ----------
@@ -133,7 +133,7 @@ window.Yukle = (c) => {
       e.preventDefault(); const m = para(g.value), s = l.map((x) => ({...x, t: para(x.i.value)})).filter((x) => x.t); if (goster(uy, m || s.length ? '' : 'Gelirinizi ya da en az bir ödemeyi girin.')) return;
       if (m) await kaydet('ayarlar', {...ayarlar(), maas: m}); for (const [i, x] of s.entries()) await kaydet(`sb-${Date.now().toString(36)}-${i}`, {tip: 'sabit', ad: x.a, kat: x.k, tutar: x.t, gun: x.n, bas: bugun().slice(0, 7)});
       if (s.length) G.ay = bugun().slice(0, 7); ciz(true); ekleAc(); tost('Kaydedildi. Şimdi harcamalarınızı ekleyebilirsiniz.');
-    }}, h('label', {class: 'al'}, 'Aylık geliriniz (TL)', g), h('div', {class: 'bol'}, h('h3', {}, 'Her ay ödedikleriniz'), h('div', {}, l.map((x) => h('label', {class: 'lims'}, fis(x.k), h('span', {}, x.a), x.i))), h('p', {class: 'mut kk'}, 'Kartınızdan çekilenleri yazmayın, ekran görüntüsünden zaten gelecek. Diğer ödemeleri Ayarlar’daki “Sabit ödemeler”den ekleyebilirsiniz.')), uy, h('button', {class: 'dug'}, 'Devam'), h('button', {class: 'dug sa', type: 'button', onclick: () => ekleAc()}, 'Bu adımı geç')));
+    }}, h('label', {class: 'al'}, 'Aylık geliriniz (TL)', g), h('div', {class: 'bol'}, h('h3', {}, 'Her ay ödedikleriniz'), h('div', {}, l.map((x) => h('label', {class: 'lims'}, fis(x.k), h('span', {}, x.a), x.i))), h('p', {class: 'mut kk'}, 'Kartınızdan çekilenleri yazmayın, iki kez sayılır.')), uy, h('button', {class: 'dug'}, 'Devam'), h('button', {class: 'dug sa', type: 'button', onclick: () => ekleAc()}, 'Bu adımı geç')));
   }
   return {hizliForm, dosyalar, gorseller, metinden, onay, sabitAc, kurulum, acikS, IKN};
 };

@@ -22,13 +22,13 @@ Banka uygulamasının ekran görüntülerini ve PDF ekstreleri cihazda okuyan, m
 - Harcama ve Birikim arasında sağa sola kaydırarak geçiş
 - Hazır temalar, kullanıcı teması oluşturma, yılbaşı ve yağmur efektleri
 - Öğretici, tutar gizleme, tarihe göre değişen varsayılan tema (15 Aralık - 6 Ocak: Yılbaşı)
-- Kuyumcu fiyatı (Altınkaynak düzeyine oranlanır, `kuyumcu.json`) ya da serbest piyasa seçeneği
+- Altınkaynak'ın canlı alış ve satış fiyatı, Truncgil ve Gramhane ile doğrulanır; istenirse serbest piyasa fiyatı
 - Favori fiyatlar: seçilen altın ve döviz fiyatları Birikim ekranının üstünde
 - Yedekleme ve geri yükleme
 
 Tüm veriler kullanıcının cihazında saklanır. Bu depo kişisel veri içermez; yedek dosyaları ve ekstreler depoya eklenmemelidir.
 
-Fiyat verisi: [Truncgil Finans](https://finans.truncgil.com), yedek olarak [Gramhane](https://api.gramhane.com). Bu servislere yalnızca fiyat isteği gönderilir, kullanıcı verisi gönderilmez.
+Fiyat verisi: [Altınkaynak](https://www.altinkaynak.com) (tarayıcıdan okunabilmesi için [Jina Reader](https://jina.ai/reader) üzerinden), [Truncgil Finans](https://finans.truncgil.com) ve [Gramhane](https://api.gramhane.com). Bu servislere yalnızca fiyat isteği gönderilir, kullanıcı verisi gönderilmez.
 
 Görsel okuma: [Tesseract.js](https://github.com/naptha/tesseract.js) ve Türkçe dil verisi (Apache 2.0), `ocr/` klasöründe; yalnızca ilk kullanımda iner.
 

@@ -17,8 +17,8 @@ window.Piyasa = (c) => {
     const r = [t, +(1 / u.xau).toFixed(1), +(1 / u.xag).toFixed(2), +(+u.try).toFixed(3), +(1 / u.eur).toFixed(4)], o = [...g].reverse().find((x) => x[0] < t);
     return satirMi(r) && (!o || r.slice(1).every((n, i) => Math.abs(n / o[i + 1] - 1) < 0.35)) ? r : null; // bozuk kaydı alma
   }
-  async function yukle() {
-    if (Date.now() - sonBak < 30 * 60000) return; sonBak = Date.now();
+  async function yukle(zorla) {
+    if (!zorla && Date.now() - sonBak < 30 * 60000) return; sonBak = Date.now();
     const j = await al('piyasa.json', 12000); let d = j && Array.isArray(j.g) ? birlestir(j.g) : false;
     if (g.length) {
       const var_ = new Set(g.map((r) => r[0])), l = []; for (let t = ekle(bugun(), -1), ilk = g[0][0]; t > ilk && l.length < 60; t = ekle(t, -1)) if (!haftaSonu(t) && !var_.has(t) && t > ekle(bugun(), -120)) l.push(t);
@@ -32,7 +32,7 @@ window.Piyasa = (c) => {
   let onb = {}, onbA = '';
   // Fiyat kaynağının günlük yüzdesi, sabah erken saatlerde bir önceki kapanışa göre olabilir. Aynı hareket iki kez sayılmasın diye
   // yüzdenin hangi güne göre verildiği dolar kurundan bulunur.
-  function baz(l) { const n = l.length - 1, u = Fiyat.al('usd'); if (!u || !Number.isFinite(u.deg)) return n; const o = (u.al + u.sat) / 2 / (1 + u.deg / 100), e = (i) => Math.abs(o / l[i][3] - 1); return e(n) > 0.0006 && e(n - 1) < e(n) / 2 ? n - 1 : n; }
+  function baz(l) { const n = l.length - 1, u = Fiyat.serbest('usd'); if (!u || !Number.isFinite(u.deg)) return n; const o = (u.al + u.sat) / 2 / (1 + u.deg / 100), e = (i) => Math.abs(o / l[i][3] - 1); return e(n) > 0.0006 && e(n - 1) < e(n) / 2 ? n - 1 : n; }
   function seri(x) {
     const a = `${surum}|${Fiyat.anahtar()}|${bugun()}`; if (a !== onbA) { onb = {}; onbA = a; } if (onb[x]) return onb[x];
     const l = g.filter((r) => r[0] < bugun()), f = Fiyat.al(ANA[x]), n = l.length; if (n < 30) return onb[x] = null;
@@ -51,8 +51,8 @@ window.Piyasa = (c) => {
   const KONU = [['faiz', 'Faiz', /\bfaiz|\bfed\b|merkez bankası|\becb\b|\btcmb\b|\bppk\b|tahvil/, ['altin', 'gumus', 'usd', 'eur']], ['altin', 'Altın', /\baltın(?!d)|\bons\b|gümüş|değerli maden/, ['altin', 'gumus']], ['para', 'Kur', /\bdolar\/tl|dolar(?!lık|lik)\b|\beuro\b|\bkur(?:u|lar)?\b|\bdöviz|rezerv/, ['altin', 'usd', 'eur', 'gumus']], ['ucret', 'Enflasyon', /enflasyon|asgari ücret|\btüfe\b|\btüik\b|fiyat endeksi/, ['altin', 'usd', 'eur', 'gumus']], ['petrol', 'Petrol ve gerilim', /petrol|brent|hürmüz|\bsavaş|saldırı(?!s[ıi]nda)|ateşkes|yaptırım|\biran/, ['altin', 'gumus', 'usd']], ['dunya', 'ABD ekonomisi', /\babd\b.*(büyüme|istihdam|işsizlik|sipariş|konut|perakende|tarife)|küresel piyasa|piyasalar/, ['altin', 'gumus', 'usd', 'eur']]];
   const konu = (b) => { const k = b.toLocaleLowerCase('tr'); return KONU.find((x) => x[2].test(k)) || null; };
   let hab = oku(KH, []), habBak = 0, habOlmadi = false; if (!Array.isArray(hab)) hab = [];
-  async function haberAl() {
-    if (Date.now() - habBak < 15 * 60000) return; habBak = Date.now(); let d = false, gelen = 0;
+  async function haberAl(zorla) {
+    if (Date.now() - habBak < (zorla ? 60000 : 15 * 60000)) return; habBak = Date.now(); let d = false, gelen = 0;
     await Promise.all(AKIS.map(async ([ad, u, kok]) => {
       const j = await al('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u), 10000); if (!j || j.status !== 'ok' || !Array.isArray(j.items)) return; gelen++;
       for (const x of j.items) {

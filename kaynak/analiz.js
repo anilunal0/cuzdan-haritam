@@ -45,11 +45,11 @@ window.Analiz = (c) => {
   }
   function tumu(donem, al = 'kat') {
     const k = kiyas(donem + '|' + al), l = k.l.filter(onemli), cok = l.filter((x) => x.f > 0).slice(0, 25), az = l.filter((x) => x.f < 0).slice(0, 25), f = k.toplam - k.ort, blk = (b, y) => y.length > 0 && h('section', {class: 'bol'}, h('h3', {}, `${b}: ${tl(Math.abs(top_(y.map((x) => ({tutar: x.f})))))} TL`), h('div', {}, y.map((x) => kiyasAc(x, k, al === 'firma'))));
-    pencere([h('h2', {}, 'Ortalamanıza göre'), h('span', {}, `${ayAd(donem)}, ${k.es.map((e) => kisaAy(e.d)).join(', ')} ortalamasıyla`)], [
+    pencere([Bilgi(h('h2', {}, 'Ortalamanıza göre'), 'Aylara göre tutarlar için satıra dokunun. 50 TL’nin ya da %5’in altındaki farklar listelenmez.'), h('span', {}, `${ayAd(donem)}, ${k.es.map((e) => kisaAy(e.d)).join(', ')} ortalamasıyla`)], [
       sutunlar(k), h('span', {class: 'ksl mut'}, h('i'), `${k.n > 1 ? `Son ${k.n} ayın ortalaması` : `${kisaAy(k.es[0].d)} toplamı`}, ${tl(k.ort)} TL`),
       h('p', {}, h('b', {}, Math.abs(f) < 1 ? 'Toplam harcamanız ortalamanızla aynı.' : `Toplamda ${tl(Math.abs(f))} TL ${f > 0 ? 'fazla' : 'az'} harcadınız.`), ` Ortalama ${tl(k.ort)} TL, bu dönem ${tl(k.toplam)} TL.`),
       h('div', {class: 'hap duz'}, [['kat', 'Kategoriler'], ['firma', 'İşyerleri']].map(([x, a]) => h('button', {type: 'button', 'aria-pressed': String(x === al), onclick: () => tumu(donem, x)}, a))),
-      blk('Daha fazla harcadıklarınız', cok), blk('Daha az harcadıklarınız', az), !l.length && h('p', {class: 'mut'}, 'Ortalamanızdan belirgin bir sapma yok.'), notlar(k).map((m) => h('p', {class: 'mut kk'}, m)), h('p', {class: 'mut kk'}, 'Ay ay tutarlar için satıra dokunun. 50 TL’nin ya da %5’in altındaki farklar listelenmez.')]);
+      blk('Daha fazla harcadıklarınız', cok), blk('Daha az harcadıklarınız', az), !l.length && h('p', {class: 'mut'}, 'Ortalamanızdan belirgin bir sapma yok.'), notlar(k).map((m) => h('p', {class: 'mut kk'}, m))]);
   }
 
   // ---------- Düzenli ödemeler ----------
