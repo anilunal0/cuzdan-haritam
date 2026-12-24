@@ -188,7 +188,7 @@ async function baglan() {
       const yb = new Map(snap.docs.map((d) => [d.id, d.data()])), ayni = D.hazir && !D.hata && !!D.kol && yb.size === D.belgeler.size && [...yb].every(([i, b]) => D.belgeler.get(i) === b); if (ayni) return;
       D.belgeler = yb; surum++;
       if (!snap.metadata.fromCache) { clearTimeout(sure); D.kol = kol; D.hata = ''; }
-      const yr = D.hazir ? null : yerAl(); D.hazir = true; ciz(); if (yr) scrollTo({top: yr, behavior: 'instant'});
+      const yr = D.hazir ? null : yerAl(); D.hazir = true; ciz(); if (yr != null) scrollTo({top: G.kat ? yr : konumAl(yr), behavior: 'instant'});
     }, () => kes('Kayıtlara ulaşılamadı. Uygulamayı kapatıp yeniden açın.'));
   } catch { kes('Kayıtlara ulaşılamadı. Uygulamayı kapatıp yeniden açın.'); }
 }
@@ -843,7 +843,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '8.4';
+const SURUM = '8.5';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -995,10 +995,14 @@ YK = window.Yukle({h, ik, IK, $, D, G, KAT, ad, sim, renk, fis, tl, ham, gunAd, 
 BL = window.Bildirim({GN, RS, h, ik, IK, $, D, G, AZ, tl, yuz, ham, ad, renk, gunAd, ayAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, donemler, ayVeri, ekstreler, krediler, plan, borcu, bankaAd, kalanGun, ayarlar, ayarYaz, yerel, pencere, kapat, tost, sor, para, hataP, goster, anahtarA, satirA, grup, ayarAc, bankaAc, krediAc, firmaAc, katAc, listeAc, tanit, ekleAc, modSec, sekme, yedekAl, limitAc, gelirAc, ciz, AN, B, Fiyat, onceki});
 // Her sekmenin kaldığı yer saklanır. kal: kullanıcı geri döndü, kaldığı yerden sürsün; değilse sayfa baştan açılır.
 let KNM = {}, YER = {};
+// Açılan sekmenin içeriği ekranın başında durur. Saklanan konum daha yukarıdaysa (üst alan açıkta kaldıysa) içeriğin başı esas alınır; ilk sekmede üst alan içeriğin parçasıdır.
+// Ekranın üstündeki saat ve çentik payı; başlık bu alanın altında kalsın.
+const centik = () => { const e = $('#cek'); return e ? parseFloat(getComputedStyle(e).top) || 0 : 0; };
+const sekmeBas = () => G.sekme === 'ozet' || eW >= 900 ? 0 : Math.max(0, $('#panel').offsetTop - Math.max(20, centik() - 8)), konumAl = (y) => Math.max(y || 0, sekmeBas());
 const konumYaz = () => { const y = Math.max(0, Math.round(kilitY ?? scrollY)); if (!G.kat) KNM[G.mod + G.sekme] = y; YER[G.mod] = {sekme: G.sekme, kat: G.kat, y}; };
 function modSec(m, kal) {
   if (G.mod === m) return; konumYaz(); const e = kal && YER[m]; G.mod = m; yerel.yaz('mod', m); G.sekme = e ? e.sekme : 'ozet'; G.kat = e && KAT[e.kat] ? e.kat : null; sahneAnahtar = ''; B.sifirla(); $('#sahne').replaceChildren();
-  if (!e && scrollY > 0) scrollTo(0, 0); ciz(true); if (e) scrollTo({top: e.y, behavior: 'instant'}); if (m === 'birikim') setTimeout(() => B.gerek(), 60);
+  if (!e && scrollY > 0) scrollTo(0, 0); ciz(true); if (e) scrollTo({top: G.kat ? e.y : konumAl(e.y), behavior: 'instant'}); if (m === 'birikim') setTimeout(() => B.gerek(), 60);
 }
 // Kısa süre sonra yeniden açılan uygulama da aynı yerden sürer (iPhone arka plandaki uygulamayı kapatabilir).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1052,9 +1056,9 @@ for (const o of ['gesturestart', 'gesturechange']) document.addEventListener(o, 
 document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable && !e.target.closest('.syf')) e.preventDefault(); }, {passive: false});
 // ---------- Çizim ----------
 function sekme(k, kal) {
-  // Ölçüler çizimden önce okunur, kaydırma beklemeden yapılır: içerik dokunur dokunmaz görünür.
-  const ayni = G.sekme === k && !G.kat, ust = $('#panel').offsetTop, y = scrollY, genisE = eW >= 900; if (!ayni) konumYaz(); const eski = kal && !ayni ? KNM[G.mod + k] : null; G.sekme = k; G.kat = null; ciz(true);
-  const hedef = eski != null ? eski : genisE ? Math.min(y, Math.max(0, ust - 70)) : k === 'ozet' ? 0 : ust - 20; if (Math.abs(hedef - y) > 1) scrollTo({top: hedef, behavior: ayni && !AZ ? 'smooth' : 'instant'});
+  // Kaydırma beklemeden, çizimin hemen ardından yapılır: içerik dokunur dokunmaz görünür.
+  const ayni = G.sekme === k && !G.kat, y = scrollY, genisE = eW >= 900; if (!ayni) konumYaz(); const eski = kal && !ayni ? KNM[G.mod + k] : null; G.sekme = k; G.kat = null; ciz(true);
+  const hedef = genisE ? eski != null ? eski : Math.min(y, Math.max(0, $('#panel').offsetTop - 70)) : konumAl(eski); if (Math.abs(hedef - y) > 1) scrollTo({top: hedef, behavior: ayni && !AZ ? 'smooth' : 'instant'});
 }
 const NAV = {harcama: [['ozet', 'Özet', 'ozet'], ['gun', 'Günler', 'gun'], ['firma', 'İşyerleri', 'firma'], ['aylar', 'Aylar', 'aylar']], birikim: [['ozet', 'Portföy', 'kule'], ['gun', 'İşlemler', 'liste'], ['firma', 'Piyasa', 'piyasa'], ['aylar', 'Öngörü', 'ongoru']]};
 let navMod = '';
