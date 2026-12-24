@@ -843,7 +843,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '8.2';
+const SURUM = '8.3';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1139,16 +1139,22 @@ setTimeout(isin, 2200);
 const basla = (d) => { window.cuzdanAcik = true; if (d && d.sekme) Object.assign(G, {ay: d.ay, sekme: d.sekme}); ciz(); baglan(); pdfTara(); if (G.mod === 'birikim') Fiyat.yenile(); };
 // Çevrimdışı kullanım ve yeni sürüm denetimi. Açık kalan sayfa, yeni sürüm yayınlanınca yenilemeyi önerir.
 const YAYIN = (document.querySelector('script[src^="app.js"]').src.match(/v=(\d+)/) || [])[1];
-let sonBak = 0, sorulan = '';
+// Hazır olan yeni sürüme kendiliğinden geçilir: ekrana dokunulmuyorsa hemen, dokunuluyorsa ilk boşlukta ya da uygulamaya dönünce. Konum korunur.
+let sonBak = 0, hazirS = '', sonDok = 0; for (const o of ['pointerdown', 'touchmove', 'keydown', 'scroll']) addEventListener(o, () => { sonDok = Date.now(); }, {passive: true, capture: true});
+function gec() {
+  if (!hazirS) return; let once = null; try { once = sessionStorage.getItem('cuzdan-gecis'); } catch { /* yok */ } if (once === hazirS) { hazirS = ''; tost('Yeni sürüm hazır.', () => location.reload(), 'Yenile'); return; }
+  if (kilitY != null || document.hidden || Date.now() - sonDok < 4000 || !D.hazir || $('#ogr').open) { setTimeout(gec, 1500); return; }
+  try { sessionStorage.setItem('cuzdan-gecis', hazirS); } catch { return; } yerSakla(); location.reload();
+}
 async function surumBak() {
   sonBak = Date.now(); let y = null; try { y = ((await (await fetch('index.html?t=' + sonBak, {cache: 'no-store'})).text()).match(/app\.js\?v=(\d+)/) || [])[1]; } catch { /* bağlantı yok */ }
-  const yeni = y && +y > +YAYIN, sor_ = () => { if (sorulan === y) return; sorulan = y; tost('Yeni sürüm hazır.', () => location.reload(), 'Yenile'); };
+  const yeni = y && +y > +YAYIN, sor_ = () => { if (hazirS === y) return; hazirS = y; gec(); };
   if (!('serviceWorker' in navigator)) { if (yeni) sor_(); return; }
   try {
     const r = await navigator.serviceWorker.register('sw.js?v=' + (yeni ? y : YAYIN)); if (!yeni) return;
     const w = r.installing || r.waiting || r.active; if (w.state === 'activated') sor_(); else w.addEventListener('statechange', () => { if (w.state === 'activated') sor_(); });
   } catch { /* sonraki açılışta yeniden denenir */ }
 }
-if (YAYIN) { setTimeout(surumBak, 2500); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - sonBak > 20 * 60000) surumBak(); }); }
+if (YAYIN) { setTimeout(surumBak, 1200); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - sonBak > 60000) surumBak(); }); setInterval(() => { if (!document.hidden && Date.now() - sonBak > 15 * 60000) surumBak(); }, 60000); }
 if (sicak && sicak.ready) sicak.ready(basla); else basla(sicak && sicak.data);
 }

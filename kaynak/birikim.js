@@ -93,7 +93,7 @@ window.Birikim = (c) => {
     }
     return k.el;
   }
-  const saatYazi = () => [h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `Canlı fiyat, ${saat()}` : Fiyat.durum().son ? `Son fiyat ${saat()}` : saat()];
+  const saatYazi = () => [h('i', {class: 'nok' + (canli() ? ' ac' : '')}), canli() ? `${Fiyat.dogrudan() ? 'Canlı fiyat' : 'Yaklaşık fiyat'}, ${saat()}` : Fiyat.durum().son ? `Son fiyat ${saat()}` : saat()];
   const fyt = (n) => c.ham(n, n < 1000 ? 2 : 0), degis = (f) => f.deg == null ? '' : `${f.deg >= 0 ? '+' : '−'}%${c.ham(Math.abs(f.deg), 2)}`;
   // Küçük yenile düğmesi: fiyat gelene kadar simge döner, sonuç kısaca bildirilir.
   let taze = false;
@@ -137,7 +137,8 @@ window.Birikim = (c) => {
       h('div', {class: 'hap duz'}, [['kuyumcu', 'Kuyumcu'], ['serbest', 'Serbest piyasa']].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(t === k), onclick: () => { Fiyat.turSec(k); ciz(); kaynakAc(); }}, a))),
       h('p', {}, t === 'kuyumcu' ? 'Altınkaynak’ın canlı alış ve satış fiyatlarıdır. Bozdururken ve alırken karşılaşacağınız fiyata en yakın olan budur.' : 'Borsadaki fiyattır. Kuyumcuda geçerli değildir, alış ve satış arası çok dardır.'),
       t === 'kuyumcu' && h('p', {}, 'Her güncellemede Truncgil ve Gramhane ile karşılaştırılır. Altınkaynak’a ulaşılamazsa ya da fiyatı diğerlerine uymuyorsa, fiyat bu iki kaynağın ortalamasından hesaplanır.'),
-      h('p', {class: 'mut kk'}, 'Uygulama açıkken dakikada bir yenilenir. Kuyumcudan kuyumcuya küçük farklar olabilir.'),
+      h('dl', {class: 'bil'}, Fiyat.hal().map(([a, x]) => h('div', {}, h('dt', {}, a), h('dd', {class: x && !x.ok ? 'aza' : ''}, !x ? 'Henüz okunmadı' : x.ok ? `${x.t.slice(11, 16)} fiyatı okundu` : 'Şu an okunamıyor')))),
+      h('p', {class: 'mut kk'}, 'Uygulama açıkken yarım dakikada bir yenilenir. Banka ve diğer kuyumcuların fiyatı farklı olabilir.'),
       h('div', {class: 'cift'}, dis('https://www.altinkaynak.com/canli-kurlar/altin', 'Altınkaynak'), dis('https://www.haremaltin.com/', 'Harem Altın'))]);
   }
   function favFiyatAc(geri) {
@@ -255,7 +256,7 @@ window.Birikim = (c) => {
     if (!Fiyat.durum().son) return [h('section', {class: 'kutu'}, h('b', {}, Fiyat.durum().hata ? 'Fiyatlara ulaşılamadı' : 'Fiyatlar alınıyor'), Fiyat.durum().hata && h('p', {class: 'mut'}, 'İnternet bağlantınızı kontrol edin.'), h('button', {class: 'dug', type: 'button', onclick: tazele}, 'Yeniden dene'))];
     const F = al(fav), E = al([...el.keys()]), P = al(POPULER), D_ = al(FIYATLI);
     return [
-      h('button', {type: 'button', class: 'pkay', onclick: kaynakAc}, h('span', {id: 'psaat'}, saatYazi()), h('span', {}, Fiyat.tur() === 'kuyumcu' ? 'Kuyumcu fiyatı' : 'Serbest piyasa'), h('i', {class: 'bii', 'aria-hidden': 'true'}, 'i')),
+      h('button', {type: 'button', class: 'pkay', onclick: kaynakAc}, h('span', {id: 'psaat'}, saatYazi()), h('span', {}, Fiyat.tur() === 'serbest' ? 'Serbest piyasa' : Fiyat.dogrudan() ? 'Altınkaynak' : 'Hesaplanan'), h('i', {class: 'bii', 'aria-hidden': 'true'}, 'i')),
       bolum('Favoriler', F, h('button', {type: 'button', class: 'dzn', onclick: () => favFiyatAc()}, 'Düzenle')), bolum('Sizde olanlar', E), bolum('Popüler', P), bolum('Diğerleri', D_),
     ];
   }
@@ -331,8 +332,8 @@ window.Birikim = (c) => {
     const f = Fiyat.imza(), ayni = f === cizilenF; cizilenF = f; if (G.mod !== 'birikim') return;
     if (ayni && $('#fsaat')) { for (const e of [$('#fsaat'), $('#psaat')]) if (e) e.replaceChildren(...saatYazi()); } else ciz();
   }));
-  const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 55000)) Fiyat.yenile(); };
-  setInterval(gerek, 15000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
+  const gerek = () => { const d = Fiyat.durum().son; if (!document.hidden && G.mod === 'birikim' && (!d || Date.now() - d.alindi > 28000)) Fiyat.yenile(true); };
+  setInterval(gerek, 5000); document.addEventListener('visibilitychange', gerek); for (const o of ['pageshow', 'focus', 'online']) addEventListener(o, gerek);
 
   return {ust, sifirla, gerek, panel: () => ({ozet: portfoyB, gun: islemB, firma: piyasaB, aylar: c.ongoru}[G.sekme] || portfoyB)(), ekleAc: () => ekleAc(), hedefAc, favF, favFiyatAc, yoksay, yoksayAc, kartHarcama, portfoy, ALTIN, V};
 };

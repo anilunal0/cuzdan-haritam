@@ -37,9 +37,11 @@
   function topla(t, bul) { const v = {}; for (const k of KOD) { const x = gecer(bul(k)); if (x) v[k] = x; } if (!v.gram || !TAR.test(t || '')) throw new Error('bicim'); return {t: t.slice(0, 19), v}; }
   const say = (m) => +String(m).replace(/\./g, '').replace(',', '.'), taze = () => '?_=' + Math.floor(Date.now() / 2e4);
   const dizi = (m) => JSON.parse(m.slice(m.indexOf('[{'), m.lastIndexOf('}]') + 2));
+  let dvz = {z: 0, l: []}; const hal = {A: null, T: null, G: null}; // hal: kaynağın son okuma sonucu
+  const dovizAl = () => cek(AK + 'Currency' + taze(), 8000, true).then(dizi).then((l) => { dvz = {z: Date.now(), l}; return l; }).catch(() => Date.now() - dvz.z < 6e5 ? dvz.l : []);
   const OKU = {
-    async A() {
-      const [al, dv] = await Promise.all([cek(AK + 'Gold' + taze(), 8000, true).then(dizi), cek(AK + 'Currency' + taze(), 8000, true).then(dizi).catch(() => [])]), m = new Map([...al, ...dv].map((x) => [x.Kod, x])), g = m.get('GA'), z = /^(\d\d)\.(\d\d)\.(\d{4}) (.{8})/.exec(g.GuncellenmeZamani);
+    async A(hafif) {
+      const [al, dv] = await Promise.all([cek(AK + 'Gold' + taze(), 8000, true).then(dizi), hafif && Date.now() - dvz.z < 110000 ? dvz.l : dovizAl()]), m = new Map([...al, ...dv].map((x) => [x.Kod, x])), g = m.get('GA'), z = /^(\d\d)\.(\d\d)\.(\d{4}) (.{8})/.exec(g.GuncellenmeZamani);
       return topla(`${z[3]}-${z[2]}-${z[1]} ${z[4]}`, (k) => { const x = m.get(ES[k][0]); return x && {al: say(x.Alis), sat: say(x.Satis)}; });
     },
     async T() { const j = await cek('https://finans.truncgil.com/v4/today.json', 9000); return topla(j.Update_Date, (k) => { const x = j[ES[k][1]]; return x && {al: +x.Buying, sat: +x.Selling, deg: Number.isFinite(+x.Change) ? +x.Change : null}; }); },
@@ -79,11 +81,21 @@
   // Önceki sürümün kaydı: yalnız serbest piyasa fiyatı vardır.
   if (son && son.v && !son.k) { const h = {[son.kaynak === 'Gramhane' ? 'G' : 'T']: {t: son.t, v: son.v}}; son = {...son, ham: h, ...birlestir(h)}; } if (son && !(son.v && son.v.gram)) son = null;
 
-  // Aynı anda tek istek; sonuç ya da hata "fiyat" olayıyla duyurulur.
-  function yenile() {
-    return surer ||= (async () => {
-      const dene = (s) => OKU[s]().catch(() => null); let [A, T, G] = await Promise.all(['A', 'T', 'G'].map(dene));
-      if (!A && !T && !G) { await new Promise((o) => setTimeout(o, 1500)); [A, T] = await Promise.all(['A', 'T'].map(dene)); }
+  // Aynı anda tek istek; sonuç ya da hata "fiyat" olayıyla duyurulur. Telefon uyurken yarım kalan istek sonrakileri bekletmesin: 20 saniyeyi geçen bırakılır.
+  // hafif: kendiliğinden yenileme. Altınkaynak her seferinde, dakikada bir değişen diğer kaynaklar bir dakika dolunca okunur.
+  let basla = 0, sira = 0; const elde = {T: null, G: null};
+  function yenile(hafif) {
+    if (surer && Date.now() - basla < 20000) return surer; basla = Date.now(); const no = ++sira;
+    return surer = (async () => {
+      const dene = async (s) => {
+        if (hafif === true && s !== 'A' && elde[s] && Date.now() - elde[s].z < 50000) return elde[s].x;
+        try { const x = await OKU[s](hafif === true); hal[s] = {ok: true, t: x.t}; if (s !== 'A') elde[s] = {z: Date.now(), x}; return x; } catch (e) { hal[s] = {ok: false, t: hal[s] && hal[s].t}; return null; }
+      };
+      let [A, T, G] = await Promise.all(['A', 'T', 'G'].map(dene));
+      if (!A) { await new Promise((o) => setTimeout(o, 1500)); A = await dene('A'); if (!T && !G) T = await dene('T'); }
+      if (no !== sira) return false;
+      // Tek seferlik aksamada kuyumcunun üç dakikadan yeni fiyatı, hesaplanan fiyattan daha doğrudur.
+      if (!A && son && son.ham && son.ham.A && Date.now() - an(son.ham.A.t) < 3 * 60000) A = son.ham.A;
       const yas = son ? Date.now() - son.alindi : Infinity;
       if (A || T || G) {
         const h = {...(A && {A}), ...(T && {T}), ...(G && {G})}, t = ele(h, son), b = birlestir(t, son);
@@ -100,5 +112,7 @@
   // Veri, kaynağın kendi saatine göre de yeniyse canlı sayılır (kaynak saati Türkiye saatidir).
   const yeni = () => !!son && !hata && Date.now() - son.alindi < 5 * 60000 && Math.abs(Date.now() - an(son.t)) < 20 * 60000;
   const turSec = (t) => { tur = t; try { localStorage.setItem('cuzdan-fiyat-turu', t); } catch { /* yalnız bu oturumda */ } };
-  window.Fiyat = {yenile, durum: () => ({son, hata, suruyor: !!surer}), al, serbest, kaynaklar, yeni, tur: () => tur, turSec, hesapli: (k) => tur === 'kuyumcu' && !!son && (son.hes || []).includes(k), anahtar: () => (son ? son.alindi : 0) + tur, imza: () => JSON.stringify([tur, son && (tur === 'serbest' ? son.v : son.k)])};
+  // Kuyumcu fiyatı o an Altınkaynak'tan mı okundu, yoksa diğer kaynaklardan mı hesaplandı?
+  const dogrudan = () => tur === 'serbest' || !!(son && son.kul);
+  window.Fiyat = {yenile, dogrudan, hal: () => ['A', 'T', 'G'].map((s) => [AD[s], hal[s]]), durum: () => ({son, hata, suruyor: !!surer}), al, serbest, kaynaklar, yeni, tur: () => tur, turSec, hesapli: (k) => tur === 'kuyumcu' && !!son && (son.hes || []).includes(k), anahtar: () => (son ? son.alindi : 0) + tur, imza: () => JSON.stringify([tur, son && (tur === 'serbest' ? son.v : son.k)])};
 })();
