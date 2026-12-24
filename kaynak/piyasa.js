@@ -30,12 +30,15 @@ window.Piyasa = (c) => {
   // ——— Bugünkü fiyata bağlanmış günlük seri (TL). Son nokta canlı fiyattır, geçmiş günler kayıtlardaki yüzde değişimle geriye yürütülür.
   const HAM = {altin: (r) => r[1] * r[3] / ONS, gumus: (r) => r[2] * r[3] / ONS, usd: (r) => r[3], eur: (r) => r[3] * r[4]}, ANA = {altin: 'gram', gumus: 'gumus', usd: 'usd', eur: 'eur'};
   let onb = {}, onbA = '';
+  // Fiyat kaynağının günlük yüzdesi, sabah erken saatlerde bir önceki kapanışa göre olabilir. Aynı hareket iki kez sayılmasın diye
+  // yüzdenin hangi güne göre verildiği dolar kurundan bulunur.
+  function baz(l) { const n = l.length - 1, u = Fiyat.al('usd'); if (!u || !Number.isFinite(u.deg)) return n; const o = (u.al + u.sat) / 2 / (1 + u.deg / 100), e = (i) => Math.abs(o / l[i][3] - 1); return e(n) > 0.0006 && e(n - 1) < e(n) / 2 ? n - 1 : n; }
   function seri(x) {
     const a = `${surum}|${Fiyat.anahtar()}|${bugun()}`; if (a !== onbA) { onb = {}; onbA = a; } if (onb[x]) return onb[x];
     const l = g.filter((r) => r[0] < bugun()), f = Fiyat.al(ANA[x]), n = l.length; if (n < 30) return onb[x] = null;
-    const ham = l.map(HAM[x]), deg = f && Number.isFinite(f.deg) && Math.abs(f.deg) < 25 ? f.deg / 100 : null, simdi = f ? f.al : ham[n - 1];
-    const hs = haftaSonu(bugun()), k = f && !hs && deg != null ? simdi / (1 + deg) / ham[n - 1] : simdi / ham[n - 1];
-    const s = l.map((r, i) => ({t: r[0], p: ham[i] * k})); if (f && !hs) s.push({t: bugun(), p: simdi, canli: true}); return onb[x] = s;
+    const ham = l.map(HAM[x]), deg = f && Number.isFinite(f.deg) && Math.abs(f.deg) < 25 ? f.deg / 100 : null, simdi = f ? f.al : ham[n - 1], hs = haftaSonu(bugun());
+    if (!f || hs || deg == null) { const k = simdi / ham[n - 1], s = l.map((r, i) => ({t: r[0], p: ham[i] * k})); if (f && !hs) s.push({t: bugun(), p: simdi, canli: true}); return onb[x] = s; }
+    const b = baz(l), k = simdi / (1 + deg) / ham[b], s = l.slice(0, b + 1).map((r, i) => ({t: r[0], p: ham[i] * k})); s.push({t: bugun(), p: simdi, canli: true}); return onb[x] = s;
   }
   const once = (s, t) => { let a = 0, b = s.length - 1; if (!s.length || s[0].t > t) return null; while (a < b) { const o = (a + b + 1) >> 1; if (s[o].t <= t) a = o; else b = o - 1; } return s[a]; };
   const deg = (x, gun) => { const s = seri(x); if (!s) return null; const e = once(s, ekle(s[s.length - 1].t, -gun)); return e ? s[s.length - 1].p / e.p - 1 : null; };
