@@ -51,7 +51,7 @@ window.Gundem = (c) => {
   // Bildirim için: dünden beri eklenen ve bilinmesi gereken gelişmeler, eklendikleri ana göre bir arada
   function yeniler(p) {
     if (!v || !p.acik.length) return []; const e = elde(p), m = new Map(); for (const x of gelisme()) if (x.o >= 2 && gun(x.s) <= 1 && x.g.some((g) => e.includes(g))) m.set(x.s, [...(m.get(x.s) || []), x]);
-    return [...m].map(([s_, l]) => { l.sort((a, b) => b.o - a.o); const g = l[0].g.find((a) => e.includes(a)); return {s: s_, g, o: l[0].o, b: l.length > 1 ? `${l.length} yeni gelişme: ${l[0].b}` : l[0].b, m: l[0].m}; });
+    return [...m].map(([s_, l]) => { l.sort((a, b) => b.o - a.o); const g = l[0].g.find((a) => e.includes(a)); return {s: s_, g, o: l[0].o, b: l.length > 1 ? `Piyasada ${l.length} yeni gelişme` : `${v.grup[g].ad} için yeni gelişme`, m: l.length > 1 ? l.map((x) => x.b).join('. ') + '.' : `${l[0].b}. ${l[0].m}`}; });
   }
   // Ay özeti için: dönemdeki fiyat değişimi, önemli gelişmeler ve bir aylık öngörülerin sonucu
   function donem(bas, bit, p) {

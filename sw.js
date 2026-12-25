@@ -29,12 +29,12 @@ const AY = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Ka
 const oku = async (c, k) => { try { return await (await c.match(k)).json(); } catch { return null; } };
 function sec(v, dr, simdi) {
   const b = yerelGun(simdi), sn = yerelGun(new Date(+simdi + 36e5)) + 'T' + iki(new Date(+simdi + 36e5).getHours()) + ':' + iki(simdi.getMinutes()), l = [];
-  for (const x of v.hat || []) if (x.t <= sn && !dr[x.id]) l.push({...x, b: 'Hatırlatma: ' + x.b});
+  for (const x of v.hat || []) if (x.t <= sn && !dr[x.id]) l.push({...x, m: 'Hatırlatma. ' + (x.m || '')});
   for (const x of v.ol || []) if (x.t === b && !dr[x.id]) l.push(x);
   if (v.tekrar) for (const x of v.ac || []) if (!dr[x.id] || gunNo(b) - gunNo(dr[x.id]) >= v.tekrar) l.push(x);
   if (l.length) return l.slice(0, 3);
-  const s = (v.tar || []).find((x) => x.t > b), k = s ? gunNo(s.t) - gunNo(b) : 0, eski = gunNo(b) - gunNo(v.y) > 35;
-  return [{id: 'gunluk', b: eski ? 'Yeni ekstrenizi ekleme zamanı' : 'Bugün ilgilenmeniz gereken bir şey yok', m: [s && `Sıradaki: ${s.b}, ${k === 1 ? 'yarın' : `${+s.t.slice(8)} ${AY[+s.t.slice(5, 7) - 1]}`}.`, eski ? 'Uygulamayı bir süredir açmadınız.' : v.oz].filter(Boolean).join(' ') || 'Cüzdan günlük denetimini yaptı.'}];
+  const s = (v.tar || []).find((x) => x.t >= b), k = s ? gunNo(s.t) - gunNo(b) : 0, eski = gunNo(b) - gunNo(v.y) > 35;
+  return [{id: 'gunluk', b: eski ? 'Yeni ekstrenizi ekleyin' : 'Bugün yeni bir uyarı yok', m: [s && `Sıradaki ödeme: ${s.b}, ${k === 0 ? 'bugün' : k === 1 ? 'yarın' : `${+s.t.slice(8)} ${AY[+s.t.slice(5, 7) - 1]}`}.`, eski ? 'Uygulamayı bir süredir açmadınız.' : v.oz].filter(Boolean).join(' ') || 'Günlük kontrol tamam.'}];
 }
 // Öngörü araştırması önemli bir gelişme eklediyse o da bildirilir. Veri sitedeki herkese açık dosyadan okunur.
 async function gelisme(v, dr, simdi) {
@@ -42,14 +42,14 @@ async function gelisme(v, dr, simdi) {
   try {
     const j = await (await fetch('gorunum.json', {cache: 'no-store', signal: k.signal})).json(), m = new Map();
     for (const x of j.gelisme || []) { const yas = +simdi - Date.parse(String(x.s).replace(' ', 'T') + ':00+03:00'); if (x.o >= 2 && yas > -6e5 && yas < 12 * 36e5 && !dr['og-' + x.s]) m.set(x.s, [...(m.get(x.s) || []), x]); }
-    return [...m].slice(0, 2).map(([a, l]) => { l.sort((p, q) => q.o - p.o); return {id: 'og-' + a, b: l.length > 1 ? `${l.length} yeni gelişme: ${l[0].b}` : l[0].b, m: l[0].m}; });
+    return [...m].slice(0, 2).map(([a, l]) => { l.sort((p, q) => q.o - p.o); return {id: 'og-' + a, b: l.length > 1 ? `Piyasada ${l.length} yeni gelişme` : `${((j.grup || {})[l[0].g[0]] || {ad: 'Piyasa'}).ad} için yeni gelişme`, m: l.length > 1 ? l.map((x) => x.b).join('. ') + '.' : `${l[0].b}. ${l[0].m}`}; });
   } catch { return []; } finally { clearTimeout(s); }
 }
 async function gunluk() {
   const c = await caches.open(BV), v = await oku(c, './veri'), dr = await oku(c, './durum') || {}, simdi = new Date();
-  const g = await gelisme(v, dr, simdi), l = g.length ? [...g, ...(simdi.getHours() >= 19 && v ? sec(v, dr, simdi).filter((x) => x.id !== 'gunluk') : [])] : v ? sec(v, dr, simdi) : [{id: 'gunluk', b: 'Cüzdan', m: 'Güncel özet için uygulamayı açın.'}];
+  const g = await gelisme(v, dr, simdi), l = g.length ? [...g, ...(simdi.getHours() >= 19 && v ? sec(v, dr, simdi).filter((x) => x.id !== 'gunluk') : [])] : v ? sec(v, dr, simdi) : [{id: 'gunluk', b: 'Günlük kontrol zamanı', m: 'Güncel durumunuzu görmek için uygulamayı açın.'}];
   await Promise.all(l.map((x) => self.registration.showNotification(x.b, {body: x.m || '', tag: x.id, renotify: true, icon: 'ikon-192.png', lang: 'tr'})));
   const b = yerelGun(simdi); for (const x of l) if (x.id !== 'gunluk') dr[x.id] = b; for (const [k, t] of Object.entries(dr)) if (gunNo(b) - gunNo(t) > 120) delete dr[k];
   await c.put('./durum', new Response(JSON.stringify(dr)));
 }
-self.addEventListener('push', (e) => { e.waitUntil(gunluk().catch(() => self.registration.showNotification('Cüzdan', {body: 'Güncel özet için uygulamayı açın.', tag: 'gunluk', icon: 'ikon-192.png', lang: 'tr'}))); });
+self.addEventListener('push', (e) => { e.waitUntil(gunluk().catch(() => self.registration.showNotification('Günlük kontrol zamanı', {body: 'Güncel durumunuzu görmek için uygulamayı açın.', tag: 'gunluk', icon: 'ikon-192.png', lang: 'tr'}))); });
