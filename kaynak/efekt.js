@@ -33,7 +33,7 @@
   const cizim = (sinif, kutu, ad, hiza = 'xMidYMax meet') => { const x = new DOMParser().parseFromString(`<svg xmlns="${NS}" class="${sinif}" viewBox="${kutu}" preserveAspectRatio="${hiza}" aria-hidden="true">${window.TurkCizim[ad]}</svg>`, 'image/svg+xml').documentElement; return document.importNode(x, true); };
   const tanimlar = () => cizim('tnm', '0 0 1 1', 'tanim');
   // Sayfanın sonundaki ay yıldızlı gece
-  function altSahne() { const p = document.getElementById('panel'), e = p.querySelector('.ksh'); if (tur !== 'turk') { if (e) e.remove(); } else if (!e) p.append(cizim('ksh', '0 0 390 280', 'sahne', 'xMidYMid slice')); }
+  function altSahne() { const p = document.getElementById('panel'), e = p.querySelector('.ksh'); if (tur !== 'turk') { if (e) e.remove(); } else if (!e) p.append(cizim('ksh', '0 0 390 280', 'sahne', 'xMidYMid slice')); const m = p.querySelector('.tgs'); if (tur !== 'tugla') { if (m) m.remove(); } else if (!m) p.append(Tugla.sahne()); }
   function bogaz() {
     const KO = '#4d121b', KO2 = '#702029', KR = '#fdeedb', g = s('svg', {class: 'mnz hrc', viewBox: '0 0 390 150', preserveAspectRatio: 'xMidYMax slice'});
     g.append(s('circle', {cx: 205, cy: 92, r: 34, fill: '#e9b95c', opacity: 0.92}), yol('M0 96Q40 78 88 88T170 90Q230 80 280 88T390 80V112H0Z', KO2));
@@ -66,13 +66,14 @@
     halka(214, 36, n, 20, gir * 2, 0.035); halka(140, 27, n * kat, 12, gir, 0.03); halka(80, 25, n, 14, gir, 0.05); return e;
   }
   // Desenin ortası, baloncukların ya da külçelerin durduğu alanın ortasıdır; çizgiler yazı ve düğmelerin arkasına geçmeden söner.
-  function yerles(k = sus.querySelector('.mhr')) { const t = document.getElementById('sahne'); if (!k || !t) return; k.style.setProperty('--sy', t.offsetTop + 'px'); k.style.setProperty('--sh', t.offsetHeight + 'px'); }
+  function yerles(k = sus.querySelector('.mhr') || (tur === 'tugla' && sus)) { const t = document.getElementById('sahne'); if (!k || !t) return; k.style.setProperty('--sy', t.offsetTop + 'px'); k.style.setProperty('--sh', t.offsetHeight + 'px'); }
   function muhur() {
     const k = document.createElement('div'), d = document.createElement('div'), a = desen(['#17616f', '#3d7c88', '#17616f', '#4c6f86'], 0.2), b = desen(['#ffd98a', '#e9a94d', '#fff0cc', '#e8b04b'], 0.5);
     k.className = 'mhr'; a.className = 'mh1'; b.className = 'mh2'; d.append(a, b); k.append(d); yerles(k); return k;
   }
   // Baloncuklara tema dokunuşu: yılbaşında top süsü, yağmurda damla parlaklığı.
   window.Efekt = {desen: (r, k) => desen(r, k), susle(ic, yr, renk = '#ffffff') {
+    if (tur === 'tugla') { Tugla.yuvarlak(ic, yr); return; }
     if (yr < 16) return;
     // Madeni paranın kenarı gibi tek ince halka; parlama yok.
     if (tur === 'yok' || tur === 'muhur') { if (yr > 24) ic.append(s('circle', {r: yr - Math.max(3.5, yr * 0.07), fill: 'none', stroke: renk, 'stroke-opacity': 0.32, 'stroke-width': 1})); return; }
@@ -93,7 +94,7 @@
     tuval.hidden = !var_; tuval.width = var_ ? W * o : 1; tuval.height = var_ ? H * o : 1; tuval.style.height = H + 'px'; c.setTransform(o, 0, 0, o, 0, 0); c.clearRect(0, 0, W, H);
     sus.replaceChildren(...(tur === 'kar' ? [isikDizisi(), camlar()] : tur === 'turk' ? [tanimlar(), bogaz(), cizim('mnz brk', '0 0 390 250', 'anit'), cizim('mnk cyk', '-2 -34 124 170', 'cay'), cizim('mnk ayk', '0 0 268 200', 'ayy')] : tur === 'muhur' ? [muhur()] : []));
     const n = Math.min(60, Math.round(W * H / 5200)); p = tur === 'kar' ? Array.from({length: n}, () => kar(r(0, H))) : tur === 'yagmur' ? Array.from({length: n}, () => damla(r(0, H))) : []; cam = tur === 'yagmur' ? Array.from({length: 20}, camD) : [];
-    altSahne();
+    altSahne(); yerles();
     if (tuvalli()) { ciz(0); basla(); }
   }
   function yildiz(q) { c.save(); c.translate(q.x, q.y); c.rotate(q.d); c.strokeStyle = `rgba(255,255,255,${q.a})`; c.lineWidth = 1.1; c.beginPath(); const b = q.b * 1.75; for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3, x = Math.cos(a) * b, y = Math.sin(a) * b; c.moveTo(-x, -y); c.lineTo(x, y); } c.stroke(); c.restore(); }

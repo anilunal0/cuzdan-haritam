@@ -61,7 +61,8 @@ window.Gorunum = (c) => {
   function kutu(d) {
     const {W, H} = boy(), svg = tuval('Harcama kutuları');
     dose(birlestir(d.og, W > 460 ? 12 : 9, 0.028), 8, 8, W - 16, H - 12).forEach((k, i) => {
-      const o = k.o, x = k.x + 1.5, y = k.y + 1.5, w = Math.max(2, k.w - 3), b = Math.max(2, k.h - 3), z = dolgu(o, d, i), r = yazi(z), f = Math.min(17, Math.max(13, w / 8)), g = s('g', {class: 'gzk', st: {'--n': i}}, s('rect', {x, y, width: w, height: b, rx: Math.min(10, w / 3, b / 3), fill: z}));
+      const o = k.o, x = k.x + 1.5, y = k.y + 1.5, w = Math.max(2, k.w - 3), b = Math.max(2, k.h - 3), z = dolgu(o, d, i), r = yazi(z), f = Math.min(17, Math.max(13, w / 8)), g = s('g', {class: 'gzk', st: {'--n': i}}, s('rect', {x, y, width: w, height: b, rx: Tugla.acik() ? 3 : Math.min(10, w / 3, b / 3), fill: z}));
+      if (Tugla.acik()) g.append(Tugla.ust(x, y, w, b, 23, 0.55), s('path', {d: `M${x + 1} ${y + b - 2}H${x + w - 1}`, stroke: '#000', 'stroke-width': 4, opacity: 0.16}));
       const ust = karli() && w > 34 && b > 34 ? 4 : 0; if (ust) g.append(karUstu(x + 5, y + 1, w - 10));
       if (w > 54 && b > 40) {
         const si = w > 92 && b > 92, ya = b < 56 ? y + b / 2 - 4 : y + 21 + ust; if (si && o.simge) g.append(simge(o, x + 11, y + 12 + ust, 24, r));
@@ -134,14 +135,14 @@ window.Gorunum = (c) => {
     for (let i = 0, x = -6; x < W; i++) { const w = 24 + kars(i + 70) * 26; const b = 34 + kars(i + 20) * 74; svg.append(s('rect', {x, y: yer - b, width: Math.min(w, W + 6 - x), height: b, fill: d.on, opacity: 0.07})); x += w + 3; } // uzaktaki binalar
     sira.forEach(([o, i], n) => {
       const x = 7 + n * yuv + (yuv - bw) / 2, b = Math.max(34, o.t / enb * boyH), y = yer - b, z = d.kat && o.renk ? o.renk : dolgu(o, d, i), r = yazi(z), koyuB = Tema.kont('#ffffff', z) > 4.5, isikR = Tema.kont('#f6e7b4', z) >= 1.35 ? '#f6e7b4' : '#a8741a', g = s('g', {class: 'bna', st: {'--n': n}});
-      const cati = b > 60 ? i % 4 : 3;
+      const tg = Tugla.acik(), cati = tg ? 3 : b > 60 ? i % 4 : 3;
       if (cati === 0) g.append(s('path', {d: `M${x + bw / 2} ${y - 15}V${y}`, stroke: z, 'stroke-width': 3}), s('circle', {class: 'ant', cx: x + bw / 2, cy: y - 16, r: 3, fill: z}));
       if (cati === 1) g.append(s('path', {d: `M${x} ${y + 1}L${x + bw / 2} ${y - 12}L${x + bw} ${y + 1}Z`, fill: z})); if (cati === 2) g.append(s('rect', {x: x + bw * 0.2, y: y - 9, width: bw * 0.6, height: 12, rx: 2, fill: z}));
-      g.append(s('rect', {x, y, width: bw, height: b + 2, rx: 4, fill: z})); if (karli()) g.append(cati === 2 ? karUstu(x + bw * 0.2, y - 9, bw * 0.6, 3) : cati === 1 ? s('path', {d: `M${x - 2} ${y + 3}L${x + bw / 2} ${y - 14}L${x + bw + 2} ${y + 3}l-7 1-6-5-6 2-${bw / 2 - 19} -7-${bw / 2 - 19} 7-6-2-6 5z`, fill: '#fff'}) : karUstu(x, y, bw));
+      g.append(...(tg ? [...Tugla.yan(x, y, bw, b + 2, Math.max(2, Math.round(bw / 15)), z, {th: 5}), s('path', {d: Array.from({length: Math.max(0, Math.floor((b - 6) / 15))}, (_, q) => `M${x} ${y + 11.5 + q * 15}h${bw}`).join(''), stroke: '#000', 'stroke-width': 1, opacity: 0.13})] : [s('rect', {x, y, width: bw, height: b + 2, rx: 4, fill: z})])); if (karli()) g.append(cati === 2 ? karUstu(x + bw * 0.2, y - 9, bw * 0.6, 3) : cati === 1 ? s('path', {d: `M${x - 2} ${y + 3}L${x + bw / 2} ${y - 14}L${x + bw + 2} ${y + 3}l-7 1-6-5-6 2-${bw / 2 - 19} -7-${bw / 2 - 19} 7-6-2-6 5z`, fill: '#fff'}) : karUstu(x, y, bw));
       const sut = Math.max(2, Math.floor((bw - 8) / 12)), py = y + 14, sat = Math.max(0, Math.floor((yer - 36 - py) / 15)), pen = sut * sat, bos = (bw - sut * 12 + 4) / 2, yan = Math.min(o.k, pen), dizi = Array.from({length: pen}, (_, q) => q).sort((a, q) => kars(a + i * 31) - kars(q + i * 31)), acikP = new Set(dizi.slice(0, yan));
       for (let q = 0; q < pen; q++) { const isik = acikP.has(q); g.append(s('rect', {class: isik ? 'pnc' : null, x: x + bos + q % sut * 12, y: py + Math.floor(q / sut) * 15, width: 8, height: 10, rx: 1.5, fill: isik ? isikR : koyuB ? '#ffffff' : '#14141c', opacity: isik ? 1 : koyuB ? 0.16 : 0.24, st: {'--n': q % 9}})); }
       g.append(o.simge ? simge(o, x + bw / 2 - 11, yer - 28, 22, r) : metin(x + bw / 2, yer - 11, 14, o.kalan ? '···' : o.ad.slice(0, 1), {r, a: 'middle', k: 800}));
-      const e = s('g', {class: 'bne', st: {'--n': n}}, metin(x + bw / 2, y - (cati === 0 ? 24 : cati === 3 ? 9 : 17), 14, yuv > 74 ? tl(o.t) : kisa(o.t), {r: d.on, a: 'middle', k: 800}));
+      const e = s('g', {class: 'bne', st: {'--n': n}}, metin(x + bw / 2, y - (tg ? 13 : cati === 0 ? 24 : cati === 3 ? 9 : 17), 14, yuv > 74 ? tl(o.t) : kisa(o.t), {r: d.on, a: 'middle', k: 800}));
       const t = s('g', {}, s('rect', {x: 7 + n * yuv, y: y - 34, width: yuv, height: H - y + 34, fill: 'transparent'}), g, e, metin(x + bw / 2, H - 10, 12.5, o.kalan ? `+${o.kalan.length} diğer` : kisaAd(o, yuv - (o.simge ? 0 : 5), 12.5), {r: d.on, a: 'middle'}));
       svg.append(dokun(t, `${etiket(o)}, ${o.k} işlem`, git(o, d)));
     });

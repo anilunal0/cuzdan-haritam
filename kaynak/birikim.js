@@ -175,7 +175,7 @@ window.Birikim = (c) => {
     l.sort((a, b) => b.t - a.t); if (l.length > 6) { const k = l.slice(5); l = [...l.slice(0, 5), {ad: `Diğer ${k.length} varlık`, t: k.reduce((a, x) => a + x.t, 0), r: Tema.s.varlik(12, '#9fc3bd'), alt: '', git: () => c.sekme('ozet')}]; }
     const svg = s('svg', {class: 'sv kul', role: 'group', 'aria-label': 'Birikim dağılımı'});
     if (!l.length) { [0, 1, 2].forEach((i) => svg.append(s('path', {d: `M${W / 2 - 70 + (i === 2 ? 0 : i ? 78 : -78)} ${H - 60 - (i === 2 ? 52 : 0)}l12-38h92l12 38z`, fill: 'var(--cam)', stroke: 'currentColor', opacity: 0.6, 'stroke-width': 2, 'stroke-dasharray': '5 6'}))); return svg; }
-    const T = l.reduce((a, x) => a + x.t, 0), alan = H - 34, bos_ = 5, kul = alan - (l.length - 1) * bos_, enaz = Math.min(36, kul / l.length);
+    const T = l.reduce((a, x) => a + x.t, 0), alan = H - 34, bos_ = Tugla.acik() ? -ust_ + 3.6 : 5, kul = alan - (l.length - 1) * bos_, enaz = Math.min(36, kul / l.length);
     // Her külçe okunabilir bir taban yükseklik alır, kalan yer değerle orantılı bölünür.
     const kalan = kul - l.length * enaz;
     let y = H - 8;
@@ -183,9 +183,10 @@ window.Birikim = (c) => {
       const yk = Math.min(enaz + x.t / T * kalan, alan * 0.72), g = s('g', {class: 'kl', tabindex: 0, role: 'button', 'aria-label': `${x.ad}, ${tl(x.t)} TL`, onclick: x.git, onkeydown: (e) => { if (e.key === 'Enter') x.git(); }});
       y -= yk; const a = x0, b = x0 + X;
       const uy = yk > 54;
-      g.append(s('path', {d: `M${a} ${y + yk}L${a + egim * 0.5} ${y + ust_}H${b - egim * 0.5}L${b} ${y + yk}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: 'rgba(255,255,255,.42)'}),
-        s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + (uy ? -3 : 5), 'font-size': 16, 'font-weight': 800, fill: Tema.oku(x.r, Tema.s.koyu)}, x.ad.length > 20 ? x.ad.slice(0, 19) + '…' : x.ad), uy && s('text', {x: a + 26, y: y + ust_ + (yk - ust_) / 2 + 16, 'font-size': 14, 'font-weight': 600, fill: Tema.oku(x.r, Tema.s.koyu)}, x.alt),
-        s('text', {x: b - 26, y: y + ust_ + (yk - ust_) / 2 + 5, 'font-size': 17, 'font-weight': 800, 'text-anchor': 'end', fill: Tema.oku(x.r, Tema.s.koyu)}, tl(x.t)));
+      const tg = Tugla.acik(), n_ = Math.max(5, Math.round(X / 44)), ad_ = X / n_, tx = a + (l.length > 1 && i % 2 ? ad_ : 0), tw = X - (l.length > 1 ? ad_ : 0), sol = tg ? tx + 16 : a + 26, sag = tg ? tx + tw - 16 : b - 26;
+      g.append(...(tg ? Tugla.yan(tx, y + ust_ - 3, tw, yk - ust_ + 3, n_ - (l.length > 1 ? 1 : 0), x.r, {th: 10}) : [s('path', {d: `M${a} ${y + yk}L${a + egim * 0.5} ${y + ust_}H${b - egim * 0.5}L${b} ${y + yk}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: x.r}), s('path', {d: `M${a + egim * 0.5} ${y + ust_}L${a + egim * 1.6} ${y}H${b - egim * 1.6}L${b - egim * 0.5} ${y + ust_}Z`, fill: 'rgba(255,255,255,.42)'})]),
+        s('text', {x: sol, y: y + ust_ + (yk - ust_) / 2 + (uy ? -3 : 5), 'font-size': 16, 'font-weight': 800, fill: Tema.oku(x.r, Tema.s.koyu)}, x.ad.length > 20 ? x.ad.slice(0, 19) + '…' : x.ad), uy && s('text', {x: sol, y: y + ust_ + (yk - ust_) / 2 + 16, 'font-size': 14, 'font-weight': 600, fill: Tema.oku(x.r, Tema.s.koyu)}, x.alt),
+        s('text', {x: sag, y: y + ust_ + (yk - ust_) / 2 + 5, 'font-size': 17, 'font-weight': 800, 'text-anchor': 'end', fill: Tema.oku(x.r, Tema.s.koyu)}, tl(x.t)));
       if (!AZ) g.style.animationDelay = i * 35 + 'ms'; svg.append(g); y -= bos_;
     });
     return svg;
