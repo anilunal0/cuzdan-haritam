@@ -1,10 +1,13 @@
-# Günde bir kez, uygulamayı ekleyen telefona boş bir "uyan" sinyali gönderir.
+# Günde bir kez ve öngörü araştırması önemli bir gelişme eklediğinde, uygulamayı ekleyen telefona boş bir "uyan" sinyali gönderir.
 # Bildirimin içeriğini telefon kendi kayıtlarından hazırlar; burada harcama verisi bulunmaz ve gönderilmez.
 # Telefonun adresi, deponun gizli ayarlarında TELEFON adıyla durur.
 name: Günlük bildirim
 on:
   schedule:
     - cron: '47 16 * * *' # Türkiye saatiyle 19.47, bildirim 20.00 dolayında ulaşır
+  push: # Öngörü araştırması yayımlandığında; önemli bir gelişme yoksa sinyal gönderilmez
+    branches: [main]
+    paths: [gorunum.json]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +15,7 @@ concurrency: bildirim
 jobs:
   gonder:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,3 +24,4 @@ jobs:
         env:
           TELEFON: ${{ secrets.TELEFON }}
           ELLE: ${{ github.event_name == 'workflow_dispatch' }}
+          ARASTIRMA: ${{ github.event_name == 'push' }}

@@ -1,7 +1,12 @@
 // Telefona içeriksiz bir Web Push sinyali gönderir (RFC 8030, VAPID: RFC 8292). Dış paket kullanmaz.
 // Kayıtlar herkese açık olduğundan telefonun adresi ya da anahtarı hiçbir zaman yazdırılmaz.
 import {webcrypto} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 const b64 = (x) => Buffer.from(x).toString('base64url'), SITE = 'https://anilunal0.github.io/cuzdan-haritam/';
+const ar = process.env.ARASTIRMA === 'true';
+// Araştırma yayımlandıysa: yalnız son üç saatte eklenmiş önemli bir gelişme varsa sinyal gönderilir.
+const veri = ar ? JSON.parse(readFileSync('gorunum.json', 'utf8')) : null;
+if (ar && !(veri.gelisme || []).some((x) => { const y = Date.now() - Date.parse(`${x.s.replace(' ', 'T')}:00+03:00`); return x.o >= 2 && y > -6e5 && y < 3 * 36e5; })) { console.log('::notice::Yeni ve önemli bir gelişme yok, sinyal gönderilmedi.'); process.exit(0); }
 const l = (process.env.TELEFON || '').split(/\s+/).filter(Boolean);
 if (!l.length) {
   const m = 'TELEFON gizli ayarı henüz eklenmemiş. Uygulamada Ayarlar > Bildirim ayarları > Günlük bildirim adımlarını izleyin.';
@@ -9,7 +14,9 @@ if (!l.length) {
 }
 // GitHub zamanlanmış görevleri saatlerce geciktirebilir; gece bildirim gönderilmez.
 const saat = +new Intl.DateTimeFormat('tr-TR', {hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Istanbul'}).format(new Date());
-if (process.env.ELLE !== 'true' && !process.env.DENEME && (saat < 9 || saat >= 22)) { console.log(`::notice::Görev geç başladı (saat ${saat}), gece bildirim gönderilmedi.`); process.exit(0); }
+if (process.env.ELLE !== 'true' && !process.env.DENEME && (saat < (ar ? 8 : 9) || saat >= (ar ? 23 : 22))) { console.log(`::notice::Görev geç başladı (saat ${saat}), gece bildirim gönderilmedi.`); process.exit(0); }
+// Telefon veriyi siteden okuyacağı için yeni dosyanın yayına çıkması beklenir.
+if (ar) for (let i = 0; i < 20; i++) { const j = await fetch(`${SITE}gorunum.json?t=${Date.now()}`).then((r) => r.json()).catch(() => null); if (j && j.t >= veri.t) break; await new Promise((ok) => setTimeout(ok, 15000)); }
 let hata = 0;
 for (const [i, s] of l.entries()) {
   const n = `${i + 1}. telefon`;

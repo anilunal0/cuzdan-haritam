@@ -852,7 +852,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '9.8';
+const SURUM = '9.9';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1023,7 +1023,7 @@ const B = window.Birikim({yerel, h, s, ik, IK, $, D, G, AZ, tl, yuz, gunAd, ayAd
   ciz: (x) => ciz(x), sekme: (x) => sekme(x)});
 AN = window.Analiz({h, ik, IK, $, G, AZ, tl, kisa, yuz, ad, renk, sim, fis, gunAd, gunK, ayAd, AYLAR, GUNLER, ekleGun, ekleAy, bugun, top_, grupla, kez, donemler, ayVeri, bellekli, satir, pencere, kapat, firmaAc, katAc, ekleAc, kilit, B, Tema});
 DN = window.Denetim({tl, yuz, ad, gunAd, AYLAR, ekleGun, ekleAy, bugun, top_, grupla, kez, ayVeri, donemler, bellekli, ayarlar, krediler, plan, sabitler, borcListe: (d) => borcListe(d), borcu, bankaAd, kalanGun, AN, RS: {acik: (d) => RS.acik(d), faturaOzet: (d) => RS.faturaOzet(d)}, B});
-HK = window.Hikaye({h, ik, IK, $, AZ, tl, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, bugun, grupla, kez, kilit, yerel, ciz: () => ciz(), AN, DN, Tema, sutunlar: AN.sutunlar}); AN.hikaye = HK.ac;
+HK = window.Hikaye({h, ik, IK, $, AZ, tl, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, bugun, grupla, kez, kilit, yerel, ciz: () => ciz(), AN, DN, Tema, sutunlar: AN.sutunlar, piyasa: (a, b) => GN.donem(a, b, B.portfoy())}); AN.hikaye = HK.ac;
 GN = window.Gundem({h, s, ik, IK, D, tl, yuz, gunAd, bugun, yerel, pencere, B, Fiyat, ciz: () => { if (G.mod === 'birikim') sakin(() => ciz()); }, git: () => { if (G.mod !== 'birikim') modSec('birikim'); sekme('aylar'); }, Tema});
 RS = window.Risk({h, ik, IK, G, D, tl, yuz, ham, ad, fis, renk, gunAd, ayAd, top_, grupla, bugun, donemler, ayVeri, bellekli, ayarlar, ayarYaz: (o) => ayarYaz(o), pencere, kapat, tost, firmaAc, listeAc, Sinif, Goruntu});
 YK = window.Yukle({h, ik, IK, $, D, G, KAT, ad, sim, renk, fis, tl, ham, gunAd, ayAd, ekleAy, bugun, yerel, bankaSimge, Ekstre, BKOD, ayarlar, kaydet, kategoriYaz, pencere, kapat, ciz: (x) => ciz(x), tost, sor, para, hataP, goster, ayarAc: () => ayarAc(), ekleAc, yukleForm, kartDonem, kural, tahmin, kartSatirlari, hamEl, sabitler, topluSil,

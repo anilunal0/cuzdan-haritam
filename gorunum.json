@@ -1,5 +1,6 @@
 {
  "t": "2026-12-25 08:44",
+ "bak": "2026-12-25 08:44",
  "kur": {
   "simdi": 51.62,
   "on2": 61.89
@@ -42,6 +43,142 @@
    "e": [
     "eur"
    ]
+  }
+ ],
+ "gelisme": [
+  {
+   "t": "2026-11-20",
+   "s": "2026-11-20 20:00",
+   "g": [
+    "altin",
+    "gumus"
+   ],
+   "y": -1,
+   "o": 3,
+   "b": "Altın son 14 ayın en düşüğüne indi",
+   "m": "Ons altın 3.513 dolara kadar geriledi, haftalık kayıp %9 dolayında. Nedeni, ABD'de faiz artışı beklentisi ve güçlü dolar.",
+   "k": {
+    "ad": "Yahoo Finance",
+    "u": "https://finance.yahoo.com/markets/commodities/articles/gold-falls-14-month-low-095119261.html"
+   }
+  },
+  {
+   "t": "2026-12-03",
+   "s": "2026-12-03 20:00",
+   "g": [
+    "altin",
+    "usd",
+    "eur"
+   ],
+   "y": 1,
+   "o": 2,
+   "b": "Türkiye'de yıllık enflasyon %30'un üstüne çıktı",
+   "m": "Kasımda fiyatlar aylık %1,11, yıllık %30,08 arttı. Oran ekimde %29,77 idi.",
+   "k": {
+    "ad": "Forbes Türkiye",
+    "u": "https://www.forbes.com.tr/ekonomi/kasim-ayi-enflasyonu-yuzde-1-11-yillik-enflasyon-yuzde-30-08-oldu",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-09",
+   "s": "2026-12-09 20:00",
+   "g": [
+    "altin",
+    "gumus"
+   ],
+   "y": -1,
+   "o": 3,
+   "b": "ABD faizi %4,00-4,25 aralığına çıkardı",
+   "m": "Bu yılın ikinci artışıydı. Kararın ardından gram altın gün içindeki en yüksek değerinden %1,8 geriledi.",
+   "k": {
+    "ad": "Ekonomim",
+    "u": "https://www.ekonomim.com/ekonomi/fedin-faiz-karari-sonrasi-altin-fiyatlari-yon-degistirdi-haberi-936493",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-10",
+   "s": "2026-12-10 20:00",
+   "g": [
+    "usd",
+    "eur"
+   ],
+   "y": 0,
+   "o": 3,
+   "b": "Merkez Bankası faizi %36'da tuttu",
+   "m": "Karar beklentiye uygundu. Ekimdeki indirimin ardından faize dokunulmadı.",
+   "k": {
+    "ad": "Forbes Türkiye",
+    "u": "https://www.forbes.com.tr/ekonomi/merkez-bankasi-yilin-son-toplantisinda-politika-faizini-yuzde-36-da-sabit-tuttu",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-16",
+   "s": "2026-12-16 20:00",
+   "g": [
+    "altin"
+   ],
+   "y": -1,
+   "o": 2,
+   "b": "Citi altın hedefini 3.700 dolara indirdi",
+   "m": "Üç aylık hedef önceden 4.500 dolardı. Standard Chartered da üç aylık hedefini 3.700 dolar olarak açıkladı.",
+   "k": {
+    "ad": "YatırımX",
+    "u": "https://www.yatirimx.com.tr/piyasa/25-yabanci-kurumdan-2027-altin-tahmini-beklentiler-dustu/29867",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-17",
+   "s": "2026-12-17 20:00",
+   "g": [
+    "eur"
+   ],
+   "y": 1,
+   "o": 2,
+   "b": "Avrupa Merkez Bankası faizi artırdı",
+   "m": "Mevduat faizi %2,50'den %2,75'e çıktı. Bu yılın üçüncü artışıydı.",
+   "k": {
+    "ad": "Borsa Gündem",
+    "u": "https://www.borsagundem.com.tr/avrupa-merkez-bankasi-yilin-son-faiz-kararini-acikladi",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-22",
+   "s": "2026-12-22 20:00",
+   "g": [
+    "altin",
+    "usd",
+    "eur"
+   ],
+   "y": 1,
+   "o": 2,
+   "b": "Asgari ücret %30 arttı",
+   "m": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor. Fiyatları da artırabilir.",
+   "k": {
+    "ad": "Sözcü",
+    "u": "https://www.sozcu.com.tr/2027-asgari-ucret-belli-oldu-asgari-ucret-ne-kadar-oldu-yuzde-kac-zam-yapildi-p392755",
+    "tr": 1
+   }
+  },
+  {
+   "t": "2026-12-24",
+   "s": "2026-12-24 11:04",
+   "g": [
+    "altin",
+    "gumus"
+   ],
+   "y": 1,
+   "o": 2,
+   "b": "ABD ekonomisinden zayıf haberler geldi",
+   "m": "Kasımda dayanıklı mal siparişleri %1,6, yeni konut satışları %11 düştü. Bu veriler altına alıcı getirdi.",
+   "k": {
+    "ad": "Mitrade",
+    "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
+   }
   }
  ],
  "grup": {

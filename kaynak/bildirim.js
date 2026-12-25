@@ -67,6 +67,7 @@ window.Bildirim = (c) => {
     // Kartla yapılan yüksek altın alımı ve maliyetinin belirgin altına inen varlık
     if (son) { const v = ayVeri(son), t = top_(v.r.filter((x) => x.kat === 'kuyum' && x.tutar > 0)), o = v.maas ? t / v.maas : 0; if (t > 0 && kalanGun(v.bitis) >= -45 && (v.maas ? o >= 0.3 : t >= v.toplam * 0.4 && t >= 5000)) ek('birikim', o >= 0.5 ? 3 : 2, `ka-${son}-${Math.round(t)}`, 'Kartla yüksek altın ya da döviz alımı', `${ayAd(son)}: ${tl(t)} TL${v.maas ? `, gelirinizin ${yuz(o)} kadarı` : ''}. Ekstrenin tamamı ödenmezse bu tutara da faiz işler.`, () => { if (G.mod !== 'harcama') modSec('harcama'); G.ay = son; sekme('ozet'); katAc('kuyum'); }, 'İşlemleri gör'); }
     for (const x of p.acik) if (x.oran != null && x.oran <= -0.1 && x.mal >= 1000) { const b = Math.floor(-x.oran * 10); ek('birikim', b >= 2 ? 3 : 2, `zr-${x.an}-${b}`, `${x.ad}: maliyetinizin ${yuz(-x.oran)} altında`, `Maliyet ${tl(x.mal)} TL, bugünkü değer ${tl(x.deger)} TL.`, () => modSec('birikim'), 'Portföyü aç'); }
+    for (const x of GN.yeniler(p)) ek('birikim', x.o, `og-${x.s}`, x.b, x.m, () => { modSec('birikim'); GN.ac(x.g); }, 'Öngörüyü aç');
     for (const x of GN.degisen(p)) ek('birikim', 2, `gn-${x.t}-${x.g}`, `${x.ad} öngörüsü değişti`, `${x.yon > 0 ? 'Artık yukarı itenler ağır basıyor' : x.yon < 0 ? 'Artık aşağı çekenler ağır basıyor' : 'Yön artık belirsiz'}. ${x.ozet}`, () => { modSec('birikim'); GN.ac(x.g); }, 'Nedenleri gör');
     const hd = ayarlar().hedef; if (hd && hd.tutar > 0 && p.deger > 0) { const o = p.deger / hd.tutar, s = [1, 0.75, 0.5, 0.25].find((x) => o >= x); if (s) ek('birikim', s === 1 ? 2 : 1, `hd-${hd.tutar}-${s}`, s === 1 ? 'Birikim hedefinize ulaştınız' : `Birikim hedefinizin ${yuz(s)} kadarı tamam`, `${tl(p.deger)} TL / ${tl(hd.tutar)} TL`, () => modSec('birikim'), 'Portföyü aç'); }
     // Yedek
@@ -85,7 +86,7 @@ window.Bildirim = (c) => {
   let sonIstek = 0;
   function fiyatIste(zorla) { const d = Fiyat.durum().son, t = Date.now(); if (arkada() || t - sonIstek < (zorla ? 4000 : 3e5) || (d && t - d.alindi < 3e5) || !(zorla || alarmlar().length || B.portfoy().acik.length)) return; sonIstek = t; Fiyat.yenile(); }
   function hesapla() {
-    fiyatIste();
+    fiyatIste(); if (!arkada()) GN.bak();
     try { liste = D.belgeler.size ? uret() : []; } catch (e) { liste = []; setTimeout(() => { throw e; }); } hatirlatmalar(); yinele();
     const b = bugun(); let d = false; for (const x of liste) if (!dr.ilk[x.id]) { dr.ilk[x.id] = b; d = true; }
     // Artık üretilmeyen eski bildirimlerin izleri dört ay sonra silinir.
@@ -116,7 +117,7 @@ window.Bildirim = (c) => {
   function duyur() {
     if (document.querySelector('dialog[open]') || $('#acilis')) { clearTimeout(bekSure); bekSure = setTimeout(() => { if (yeniler().some((x) => x.onem > 1 && !dr.gor.includes(x.id))) duyur(); }, 1500); return; }
     const l = yeniler().filter((x) => x.onem > 1 && !dr.gor.includes(x.id)); if (!l.length) return; dr.gor.push(...l.map((x) => x.id)); l.forEach((x) => { dr.son[x.id] = bugun(); }); sakla();
-    cihaza(l.filter(telefona)); if (!arkada()) goster_(l);
+    cihaza(l.filter((x) => telefona(x) && !(x.id.startsWith('og-') && kayitP()))); if (!arkada()) goster_(l);
   }
   function goster_(l) {
     const x = l[0], e = $('#duy'), kap_ = duyKapa; let y0 = null;
@@ -125,7 +126,7 @@ window.Bildirim = (c) => {
     void e.offsetWidth; e.classList.add('ac'); clearTimeout(duySure); duySure = setTimeout(kap_, 6000);
   }
   // Seçilen önemdeki bildirimler telefonun bildirim paneline de düşer. Uygulama tamamen kapalıyken gönderim için sunucu gerekir.
-  const telefona = (x) => ayar().telefon === 'hepsi' || x.onem === 3 || x.hat;
+  const telefona = (x) => ayar().telefon === 'hepsi' || x.onem === 3 || x.hat || /^(og|gn)-/.test(x.id);
   async function cihaza(l) {
     if (!dr.cihaz || !('Notification' in window) || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
     try { const r = await navigator.serviceWorker.ready; for (const x of l.slice(0, 5)) await r.showNotification(x.hat ? `Hatırlatma: ${x.baslik}` : x.baslik, {body: x.metin, tag: x.id, renotify: true, icon: 'ikon-192.png', lang: 'tr'}); return l.length > 0; } catch { return false; /* izin geri alınmış olabilir */ }
@@ -168,7 +169,7 @@ window.Bildirim = (c) => {
     const a = ayar(), eski = $('#dlg .bay') ? $('#dlg .dg').scrollTop : 0, yeni = () => { ayarlari(geri); tazele(); };
     const tel = !!dr.cihaz && 'Notification' in window && Notification.permission === 'granted', sw_ = anahtarA('zil', 'Telefonda göster', 'Bildirim paneline düşer, simgede sayı görünür', tel, (x) => cihazIzni(x, yeni)); sw_.id = 'telB';
     pencere([Bilgi(h('h2', {}, 'Bildirim ayarları'), 'Bildirimler, uygulamayı açtığınızda ve harcama eklediğinizde hesaplanır. Kapalıyken haber almak için aşağıdaki günlük bildirimi ya da takvim hatırlatıcısını açın.')], h('div', {class: 'gkw bay'},
-      grup('Telefon bildirimi', sw_, tel && h('div', {class: 'tls'}, h('div', {class: 'hap duz iki gnk'}, [['onemli', 'Yalnızca önemli'], ['hepsi', 'Tümü']].map(([k, b]) => h('button', {type: 'button', 'aria-pressed': String((a.telefon || 'onemli') === k), onclick: () => { yaz({telefon: k}); yeni(); }}, b))), Bilgi(h('span', {class: 'kk'}, 'Hangileri önemli?'), 'Ödeme günü, banka kesintisi, çift çekim, tanınmayan yüksek tutar, büyük artış, aşılan limit ve fiyat alarmı.'), h('button', {type: 'button', class: 'dug sa', onclick: deneme}, 'Deneme bildirimi gönder'))),
+      grup('Telefon bildirimi', sw_, tel && h('div', {class: 'tls'}, h('div', {class: 'hap duz iki gnk'}, [['onemli', 'Yalnızca önemli'], ['hepsi', 'Tümü']].map(([k, b]) => h('button', {type: 'button', 'aria-pressed': String((a.telefon || 'onemli') === k), onclick: () => { yaz({telefon: k}); yeni(); }}, b))), Bilgi(h('span', {class: 'kk'}, 'Hangileri önemli?'), 'Ödeme günü, banka kesintisi, çift çekim, tanınmayan yüksek tutar, büyük artış, aşılan limit, fiyat alarmı, öngörüdeki değişim ve önemli piyasa gelişmeleri.'), h('button', {type: 'button', class: 'dug sa', onclick: deneme}, 'Deneme bildirimi gönder'))),
       grup('Ne zaman haber verilsin?', ...Object.entries(TUR).map(([k, [b, m, i]]) => { const e = anahtarA('zil', b, m, !a.kapali.includes(k), (x) => { yaz({kapali: x ? ayar().kapali.filter((y) => y !== k) : [...ayar().kapali, k]}); tazele(); }); e.querySelector('.ai').replaceChildren(ik(IKN[i])); return e; })),
       h('section', {class: 'grp'}, h('h3', {}, 'Ödeme gününden kaç gün önce?'), h('div', {class: 'hap duz bes gnk'}, [1, 3, 5, 7, 10].map((n) => h('button', {type: 'button', 'aria-pressed': String(a.gun === n), onclick: () => { yaz({gun: n}); yeni(); }}, `${n} gün`)))),
       h('section', {class: 'grp'}, h('h3', {}, 'Hatırlatma saatiniz'), h('div', {class: 'hta'}, h('span', {}, h('b', {}, 'Günün saati'), h('span', {class: 'mut kk'}, '“Hatırlat” dediğiniz bildirimler bu saatte gelir')), h('input', {type: 'time', id: 'hSaat', value: a.saat, 'aria-label': 'Günlük hatırlatma saati', onchange: (e) => { if (e.target.value) yaz({saat: e.target.value}); }}))),
@@ -203,7 +204,7 @@ window.Bildirim = (c) => {
     if (od) for (const k of krediler()) { const p = plan(k); p.forEach((s, i) => { if (s < b || kalanGun(s) > 100) return; tar.push({t: s, b: `${k.ad} taksiti`}); for (const n of [1, 0]) { const t = ekleGun(s, -n); if (t >= b) ol.push({t, id: `kr-${k.belge}-${s}-${n}`, b: `${k.ad}: taksit günü ${n ? 'yarın' : 'bugün'}`, m: tt(`${tl(k.tutar)} TL (${i + 1}/${p.length})`)}); } }); }
     if (!kapali.includes('hatirlat')) { const m = new Map(); for (const e of ekstreler()) m.set(e.banka + '|' + (e.kart || ''), e); for (const e of m.values()) { const y = ekleAy(e.bitis.slice(0, 7), 1), sg = new Date(Date.UTC(+y.slice(0, 4), +y.slice(5), 0)).getUTCDate(), t = ekleGun(`${y}-${String(Math.min(+e.bitis.slice(8), sg)).padStart(2, '0')}`, 3); if (t >= b) ol.push({t, id: `ye-${e.belge}`, b: `${bankaAd(e)}: yeni ekstre zamanı`, m: 'Ekstrenizi ya da hareketlerin ekran görüntüsünü ekleyin.'}); } }
     const sade = (x) => ({id: x.id, b: giz ? x.baslik.replace(/:? ?[\d.]+(,\d+)? TL/g, '') : x.baslik, m: giz ? 'Ayrıntı için uygulamayı açın.' : x.metin}), dl = donemler(), son = dl[dl.length - 1], v = son && ayVeri(son);
-    return {y: b, tekrar, ol, tar: tar.sort((x, y) => x.t < y.t ? -1 : 1).slice(0, 12), ac: gorunen().filter((x) => x.onem === 3 && !x.hat && !dr.yap[x.id] && !/^(od|kr)-/.test(x.id)).slice(0, 6).map(sade), hat: Object.entries(dr.hat).filter(([, x]) => !x.geldi).map(([id, x]) => ({...sade({...x, id}), t: x.t})), oz: v && !giz && kalanGun(v.bitis) >= -45 ? `${ayAd(son)} toplamı ${tl(v.toplam)} TL.` : ''};
+    return {y: b, tekrar, gl: !kapali.includes('birikim') && B.portfoy().acik.length > 0, ol, tar: tar.sort((x, y) => x.t < y.t ? -1 : 1).slice(0, 12), ac: gorunen().filter((x) => x.onem === 3 && !x.hat && !dr.yap[x.id] && !/^(od|kr)-/.test(x.id)).slice(0, 6).map(sade), hat: Object.entries(dr.hat).filter(([, x]) => !x.geldi).map(([id, x]) => ({...sade({...x, id}), t: x.t})), oz: v && !giz && kalanGun(v.bitis) >= -45 ? `${ayAd(son)} toplamı ${tl(v.toplam)} TL.` : ''};
   }
   async function gunlukYaz() {
     if (!kayitP() || !('caches' in window)) return;
@@ -225,7 +226,7 @@ window.Bildirim = (c) => {
     const k = kayitP(), tamam = !!k && !k.bozuk, uygun = 'PushManager' in window && 'Notification' in window && 'serviceWorker' in navigator, uy = hataP(), yeni = () => gunlukAc(geri); if (uygun && !tamam) anahtarUret().catch(() => {});
     const ad_ = (n, b, m, ...d) => h('li', {}, h('i', {class: 'kra no_', 'aria-hidden': 'true'}, String(n)), h('div', {}, h('b', {}, b), h('p', {class: 'mut kk'}, m), ...d)), git = (u, b) => h('a', {class: 'dug sa', href: u, target: '_blank', rel: 'noopener noreferrer'}, b);
     pencere([h('h2', {}, 'Günlük bildirim'), h('span', {}, tamam ? 'Bu telefon kayıtlı' : 'Uygulama kapalıyken de gelir')], [
-      h('p', {}, 'Her gün saat 20.00 dolayında telefonunuza boş bir sinyal gelir. Bildirimi telefonunuz kendi kayıtlarından hazırlar, harcama bilginiz dışarı çıkmaz.'),
+      h('p', {}, 'Her gün saat 20.00 dolayında ve önemli bir piyasa gelişmesi olduğunda telefonunuza boş bir sinyal gelir. Bildirimi telefonunuz kendi kayıtlarından hazırlar, harcama bilginiz dışarı çıkmaz.'),
       !uygun ? h('div', {class: 'kutu'}, h('b', {}, 'Önce telefonunuza ekleyin'), h('p', {class: 'mut kk'}, ios ? 'Günlük bildirim, yalnızca ana ekrana eklenen uygulamada çalışır.' : 'Bu tarayıcı günlük bildirimi desteklemiyor.')) : h('ol', {class: 'krl'},
         ad_(1, 'Bu telefonu kaydedin', tamam ? 'Kayıt tamam. Yenilerseniz anahtarı yeniden kopyalamanız gerekir.' : 'Bildirim adresi ve anahtarı bu telefonda oluşturulur.', uy, h('button', {type: 'button', class: 'dug' + (tamam ? ' sa' : ''), onclick: async (e) => { const g = e.currentTarget; g.disabled = true; goster(uy, ''); try { await telefonKaydet(); yeni(); tost('Telefon kaydedildi.'); } catch (x) { g.disabled = false; goster(uy, x.name === 'AbortError' || x.name === 'NotAllowedError' ? 'Telefon kaydedilemedi. Bağlantınızı ve bildirim iznini denetleyip yeniden deneyin.' : x.message || 'Telefon kaydedilemedi.'); } }}, tamam ? 'Kaydı yenile' : 'Telefonu kaydet')),
         tamam && ad_(2, 'Anahtarı kopyalayın', 'Bu anahtar yalnızca size bildirim göndermeye yarar. Kimseyle paylaşmayın, mesajla göndermeyin.', h('button', {type: 'button', class: 'dug', onclick: async () => { const {e, x, y, d} = kayitP(); try { await navigator.clipboard.writeText(b64u(new TextEncoder().encode(JSON.stringify({e, x, y, d})))); tost('Anahtar kopyalandı.'); } catch { tost('Kopyalanamadı. Yeniden deneyin.'); } }}, 'Anahtarı kopyala')),
@@ -258,6 +259,6 @@ window.Bildirim = (c) => {
       grup('Neler eklensin?', a('kart', 'gun', 'Kart son ödeme günleri', ayar().gun > 1 ? `${ayar().gun} gün önce, bir gün önce ve o gün` : 'Bir gün önce ve o gün'), a('kredi', 'gelir', 'Kredi taksitleri', 'Bir gün önce ve o gün'), a('duzenli', 'yenile', 'Düzenli ödemeler', 'Abonelik ve faturaların tahmini günü'), a('ekstre', 'yukle', 'Ekstre yükleme', 'Hesap kesiminden bir gün sonra, her ay')), say, dg,
       h('p', {class: 'mut kk'}, ios ? 'İndirilen dosyayı açın, “Tümünü Ekle”ye dokunup bir takvim seçin. Dosya kendiliğinden açılmazsa Dosyalar uygulamasındaki İndirilenler klasöründen açın.' : 'İndirilen dosyayı açıp takviminize ekleyin.', ' Dosyada tutar yer almaz. Yeni ekstre yüklediğinizde dosyayı yeniden oluşturabilirsiniz.')), null, geri);
   }
-  setInterval(() => { if (!D.hazir) return; if (!arkada()) fiyatIste(); if (Object.values(dr.hat).some((x) => !x.geldi && x.t <= an_())) hesapla(); }, 20000); setInterval(() => { if (D.hazir) hesapla(); }, 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); }); addEventListener('fiyat', tazele);
+  setInterval(() => { if (!D.hazir) return; if (!arkada()) fiyatIste(); if (Object.values(dr.hat).some((x) => !x.geldi && x.t <= an_())) hesapla(); }, 20000); setInterval(() => { if (D.hazir) hesapla(); }, 30 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); }); addEventListener('fiyat', tazele); addEventListener('ongoru', tazele);
   return {gunlukAc, gunlukVeri, cihazIzni, tazele, merkez, ayarlari, takvimAc, icsIndir, olaylar, ics, sayi: () => yeniler().filter((x) => x.onem > 1).length, liste: () => gorunen(), sifirla: () => { dr = {ilk: {}, oku: [], sil: [], gor: [], yap: {}, son: {}, hat: {}}; sakla(); liste = []; sonAn = ''; rozet(); }, ios, evde};
 };

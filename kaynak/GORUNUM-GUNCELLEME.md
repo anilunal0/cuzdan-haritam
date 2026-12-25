@@ -1,6 +1,6 @@
 # Öngörü sekmesinin verisini güncelleme
 
-Hafta içi her sabah yapılan işin kuralları. Yalnız `gorunum.json` ve `piyasa.json` değişir. Depo herkese açıktır; kullanıcıya ait hiçbir bilgi yazılmaz.
+Hafta içi 08.41, 13.41 ve 20.41'de yapılan işin kuralları. Sabah tam araştırma, öğlen ve akşam kısa kontrol yapılır. Yalnız `gorunum.json` ve `piyasa.json` değişir. Depo herkese açıktır; kullanıcıya ait hiçbir bilgi yazılmaz.
 
 ## Sıra
 1. `node kaynak/piyasa-guncelle.mjs` eksik günlerin fiyatını ekler. Son satır, güncel ons altın, ons gümüş, dolar/TL ve euro/doları verir.
@@ -9,8 +9,18 @@ Hafta içi her sabah yapılan işin kuralları. Yalnız `gorunum.json` ve `piyas
 4. `node kaynak/gorunum-denetle.mjs` "Uygun" diyene kadar düzeltilir. Denetim betiği kolaylaştırmak için değiştirilmez.
 5. `git diff --stat` yalnız iki veri dosyasını göstermelidir. Sonra commit ve `main` dalına push.
 
+## Kısa kontrol (öğlen ve akşam)
+En çok 12 web çağrısıyla yalnız son kontrolden beri çıkan önemli gelişmelere bakılır: faiz kararları ve açıklamaları, ABD ve Türkiye enflasyonu ile istihdam verileri, altın, gümüş ve kurda sert hareket, savaş, petrol, değişen banka hedefleri.
+- Önemli bir gelişme yoksa yalnız `bak` şimdiki saate alınır, başka hiçbir alan değişmez (`t` dahil).
+- Varsa `gelisme` listesine eklenir, etkilenen `kisa`, `gorus`, `etken`, `uzman`, `beklenti` alanları yenilenir, `t` ve `bak` şimdiki saat olur.
+
 ## Alanlar
-- `t`: Türkiye saatiyle araştırmanın bittiği an.
+- `t`: Türkiye saatiyle içeriğin son değiştiği an. Uygulamada "Güncelleme" saati olarak görünür.
+- `bak`: kaynaklara son bakılan an. Her çalışmada yenilenir, `t` değerinden önce olamaz.
+- `gelisme`: önemli gelişmelerin günlüğü. Uygulama son üç gündekileri "Bilmeniz gerekenler"de, dönemdekileri ay özetinde gösterir; `o` değeri 2 ya da 3 olan yeni kayıt telefona bildirim olarak gider. Bu yüzden yalnız gerçekten bilinmesi gereken eklenir: günde en çok 1-2, bir seferde en çok 3. Aynı olay yeniden eklenmez.
+  - `t` olayın günü, `s` eklendiği an (bir seferde eklenenlerin hepsinde aynı), `g` etkilediği varlıklar, `y` yön (TL fiyatına göre), `o` önem: 3 piyasayı belirgin oynatan (faiz kararı, sert hareket), 2 bilmekte yarar olan, 1 yalnız kayıt için.
+  - `b` en çok 60 karakter başlık, `m` ne olduğunu ve neden önemli olduğunu anlatan 1-2 kısa cümle (30-190 karakter), `k` kaynak.
+  - Yayımlanmış kayıt değiştirilmez. 70 günden eskiler silinir.
 - `kur.simdi`: güncel dolar/TL. `kur.on2`: son TCMB Piyasa Katılımcıları Anketi'ndeki 12 ay sonrası dolar/TL. `enf`: aynı anketteki 12 ay sonrası enflasyon. Yeni anket yoksa değişmez.
 - Süreler: `a1` 1 ay, `a3` 3 ay, `a6` 6 ay, `a12` 1 yıl.
 - `kisa`: ekranda ilk görünen tek cümle, en çok 100 karakter, günlük dille. Yönü değil nedeni anlatır, çünkü yönü uygulama hesaplar.

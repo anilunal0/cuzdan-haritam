@@ -13,6 +13,10 @@ const SURE = ['a1', 'a3', 'a6', 'a12'], KAYNAK = {a1: 35, a3: 75, a6: 110, a12: 
 const metin = (y, s, enaz, encok) => { if (typeof s !== 'string' || s.trim().length < enaz || s.length > encok) return hata(y, `metin ${enaz}-${encok} karakter olmalı (${s && s.length})`); if (/[<>]|—|https?:/.test(s)) hata(y, 'metinde etiket, uzun çizgi ya da adres olamaz'); if (TAVSIYE.test(s)) hata(y, `tavsiye gibi okunan ifade: ${s.match(TAVSIYE)[1]}`); };
 const kaynak = (y, k, t, enEski) => { if (!k || typeof k.ad !== 'string' || !k.ad || k.ad.length > 40 || !/^https:\/\/[\w.-]+\/\S*$/.test(k.u || '')) hata(y, 'kaynak adı ya da adresi geçersiz'); if (!GUN.test(t || '') || t > bugun) hata(y, `tarih geçersiz: ${t}`); else if (yas(t) > enEski) hata(y, `kaynak ${yas(t)} günlük, sınır ${enEski}`); };
 const yakin = (y, a, b, o) => { if (!(a > 0) || Math.abs(a / b - 1) > o) hata(y, `${a}, kayıtlardaki ${b} değerinden %${o * 100} fazla uzak`); };
+// Yeni gelişme bulunmayan ara kontrolde yalnız "bak" saati değişir.
+const AN = /^\d{4}-\d\d-\d\d \d\d:\d\d$/, baksiz = ({bak, ...x}) => x;
+if (!AN.test(j.bak || '') || j.bak > simdi || j.bak < j.t || (eski.bak && j.bak <= eski.bak)) hata('bak', `${j.bak} geçersiz; t değerinden önce, şimdiden ileri ya da öncekiyle aynı olamaz`);
+if (!H.length && ayni(baksiz(j), baksiz(eski))) { console.log(`Uygun. Yeni gelişme yok, yalnız kontrol saati yenilendi: ${j.bak}`); process.exit(0); }
 if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(j.t || '') || j.t > simdi || j.t <= eski.t) hata('t', `${j.t} geçersiz; şimdiden ileri olamaz ve öncekinden (${eski.t}) yeni olmalı`);
 if (yas(son[0]) > 6) hata('piyasa.json', `son kayıt ${son[0]}, önce piyasa-guncelle çalıştırın`);
 for (const a of ['emsal', 'sinama']) if (!ayni(j[a], eski[a])) hata(a, 'geçmiş örnekler ve sınama sonuçları bu görevde değiştirilemez');
@@ -31,5 +35,11 @@ for (const [g, x] of Object.entries(j.grup)) {
   const b = x.beklenti; if (!(b.alt > 0 && b.alt <= b.ust)) hata(`${g}.beklenti`, 'aralık geçersiz'); metin(`${g}.beklenti.m`, b.m, 10, 170); kaynak(`${g}.beklenti`, b.k, b.t, 90); yakin(`${g}.beklenti.simdi`, b.simdi, {altin: son[1], gumus: son[2], usd: son[3], eur: son[4]}[g], {altin: 0.06, gumus: 0.1, usd: 0.03, eur: 0.03}[g]);
 }
 if (!Array.isArray(j.olay) || !j.olay.length) hata('olay', 'en az bir tarih olmalı'); else j.olay.forEach((o, i) => { if (!GUN.test(o.t) || o.t < bugun) hata(`olay[${i}]`, `geçmiş tarih: ${o.t}`); metin(`olay[${i}]`, o.b, 5, 60); if (!o.e.every((g) => j.grup[g])) hata(`olay[${i}]`, 'varlık geçersiz'); });
+if (!Array.isArray(j.gelisme) || !j.gelisme.length || j.gelisme.length > 40) hata('gelisme', '1-40 kayıt olmalı'); else {
+  j.gelisme.forEach((x, i) => { const y = `gelisme[${i}]`; if (!AN.test(x.s || '') || x.s > simdi || x.s.slice(0, 10) < x.t) hata(y, `eklenme anı geçersiz: ${x.s}`); if (![-1, 0, 1].includes(x.y)) hata(y, 'yön -1, 0 ya da 1 olmalı'); if (![1, 2, 3].includes(x.o)) hata(y, 'önem 1, 2 ya da 3 olmalı'); if (!Array.isArray(x.g) || !x.g.length || !x.g.every((g) => j.grup[g])) hata(y, 'varlık geçersiz'); metin(y + '.b', x.b, 10, 60); metin(y + '.m', x.m, 30, 190); kaynak(y, x.k, x.t, 75); });
+  // Yayımlanmış kayıt değiştirilmez, yalnız 70 günden eskiler silinir; böylece ay özetleri tutarlı kalır.
+  for (const x of eski.gelisme || []) if (yas(x.t) <= 70 && !j.gelisme.some((q) => ayni(q, x))) hata('gelisme', `yayımlanmış kayıt silinmiş ya da değiştirilmiş: ${x.b}`);
+  const yn = j.gelisme.filter((x) => !(eski.gelisme || []).some((q) => ayni(q, x))); if (yn.length > 3) hata('gelisme', 'bir seferde en çok 3 yeni gelişme eklenir'); if (eski.gelisme && yn.some((x) => yas(x.t) > 3)) hata('gelisme', 'yeni gelişme en çok 3 günlük olabilir');
+}
 if (H.length) { console.log(`${H.length} sorun:\n- ` + H.join('\n- ')); process.exit(1); }
 console.log(`Uygun. ${j.t}, ${new Set(Object.values(j.grup).flatMap((x) => [...x.etken, ...Object.values(x.uzman).flat()].map((q) => q.k.u))).size} kaynak.`);

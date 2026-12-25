@@ -36,9 +36,18 @@ function sec(v, dr, simdi) {
   const s = (v.tar || []).find((x) => x.t > b), k = s ? gunNo(s.t) - gunNo(b) : 0, eski = gunNo(b) - gunNo(v.y) > 35;
   return [{id: 'gunluk', b: eski ? 'Yeni ekstrenizi ekleme zamanı' : 'Bugün ilgilenmeniz gereken bir şey yok', m: [s && `Sıradaki: ${s.b}, ${k === 1 ? 'yarın' : `${+s.t.slice(8)} ${AY[+s.t.slice(5, 7) - 1]}`}.`, eski ? 'Uygulamayı bir süredir açmadınız.' : v.oz].filter(Boolean).join(' ') || 'Cüzdan günlük denetimini yaptı.'}];
 }
+// Öngörü araştırması önemli bir gelişme eklediyse o da bildirilir. Veri sitedeki herkese açık dosyadan okunur.
+async function gelisme(v, dr, simdi) {
+  if (v && v.gl === false) return []; const k = new AbortController(), s = setTimeout(() => k.abort(), 8000);
+  try {
+    const j = await (await fetch('gorunum.json', {cache: 'no-store', signal: k.signal})).json(), m = new Map();
+    for (const x of j.gelisme || []) { const yas = +simdi - Date.parse(String(x.s).replace(' ', 'T') + ':00+03:00'); if (x.o >= 2 && yas > -6e5 && yas < 12 * 36e5 && !dr['og-' + x.s]) m.set(x.s, [...(m.get(x.s) || []), x]); }
+    return [...m].slice(0, 2).map(([a, l]) => { l.sort((p, q) => q.o - p.o); return {id: 'og-' + a, b: l.length > 1 ? `${l.length} yeni gelişme: ${l[0].b}` : l[0].b, m: l[0].m}; });
+  } catch { return []; } finally { clearTimeout(s); }
+}
 async function gunluk() {
   const c = await caches.open(BV), v = await oku(c, './veri'), dr = await oku(c, './durum') || {}, simdi = new Date();
-  const l = v ? sec(v, dr, simdi) : [{id: 'gunluk', b: 'Cüzdan', m: 'Güncel özet için uygulamayı açın.'}];
+  const g = await gelisme(v, dr, simdi), l = g.length ? [...g, ...(simdi.getHours() >= 19 && v ? sec(v, dr, simdi).filter((x) => x.id !== 'gunluk') : [])] : v ? sec(v, dr, simdi) : [{id: 'gunluk', b: 'Cüzdan', m: 'Güncel özet için uygulamayı açın.'}];
   await Promise.all(l.map((x) => self.registration.showNotification(x.b, {body: x.m || '', tag: x.id, renotify: true, icon: 'ikon-192.png', lang: 'tr'})));
   const b = yerelGun(simdi); for (const x of l) if (x.id !== 'gunluk') dr[x.id] = b; for (const [k, t] of Object.entries(dr)) if (gunNo(b) - gunNo(t) > 120) delete dr[k];
   await c.put('./durum', new Response(JSON.stringify(dr)));

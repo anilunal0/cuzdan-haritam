@@ -1,7 +1,7 @@
 // Ay özeti: denetimin (denetim.js) o ay için bulduklarını ekran ekran anlatır. Yeni ekstrede ana ekranda durur; okunup birkaç gün geçince Ayrıntılar'a taşınır.
 window.Hikaye = (c) => {
   'use strict';
-  const {h, ik, IK, $, AZ, tl, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, bugun, grupla, kez, kilit, yerel, ciz, AN, DN, Tema, sutunlar} = c;
+  const {h, ik, IK, $, AZ, tl, yuz, ad, renk, sim, gunAd, ayAd, AYLAR, GUNLER, bugun, grupla, kez, kilit, yerel, ciz, AN, DN, Tema, sutunlar, piyasa} = c;
   const K = 'cuzdan-ozet', oku = () => { try { return JSON.parse(yerel.al(K)) || {}; } catch { return {}; } }, yazK = (o) => yerel.yaz(K, JSON.stringify(o));
   const ayS = (d) => AYLAR[+d.slice(5) - 1], gunSay = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   // Özet ana ekranda mı görünsün?
@@ -20,6 +20,18 @@ window.Hikaye = (c) => {
   // Bir bulgunun ekranı
   const bulgu = (x, o) => [x.b, () => x.ana ? ana() : zemin(renk(x.kat)), () => [x.im ? h('i', {class: 'hks', 'aria-hidden': 'true'}, ik(IK[x.im])) : x.sim && sembol(x.sim), buyukS(x.buyuk()), x.m().filter(Boolean).map((m) => h('p', {}, m)), x.kutu && x.kutu().map((m) => h('p', {class: 'hku'}, m)), x.liste && liste(x.liste()), x.k && sutunlar(x.k), x.hf && hafta(x.hf), x.izgara && h('div', {class: 'hkg_', 'aria-hidden': 'true'}, o.gl.map((t, n) => h('i', {class: o.bosG.includes(t) ? 'bo' : '', st: {'--n': n}})))]];
 
+  // Piyasa ekranları: fiyatlar, önemli gelişmeler ve öngörülerin sonucu
+  const yzd = (o) => `${Math.abs(o) < 0.0005 ? '' : o > 0 ? '+' : '−'}%${Math.abs(o * 100).toLocaleString('tr-TR', {maximumFractionDigits: 1})}`;
+  function piyasaE(q) {
+    if (!q || !q.l.length) return []; const a = q.l[0], yon = (o) => o > 0 ? 'yükseldi' : 'düştü', sat = (l) => h('div', {class: 'hkk'}, l.map(([x, y], n) => h('div', {st: {'--n': n}}, h('span', {}, x), h('b', {}, y)))), ong = [...q.biten.map((x) => [x, x.tut ? 'Tuttu' : 'Tutmadı']), ...q.suren.map((x) => [x, x.tut ? 'Doğru yönde' : 'Ters yönde'])];
+    const bek = !ong.length && q.ilk && q.ilk >= bugun() ? `Bir aylık öngörülerimizin ilk sonuçları ${gunAd(q.ilk)} günü belli olacak. Tutanları ve tutmayanları özetinizde göreceksiniz.` : null;
+    return [
+      ['Piyasada bu dönem', () => zemin(renk('kuyum')), () => [buyukS(Math.abs(a.o) < 0.0005 ? `${a.ad} değişmedi` : `${a.ad} ${yzd(Math.abs(a.o)).slice(1)} ${yon(a.o)}`), q.l.length > 1 && sat(q.l.slice(1).map((x) => [x.ad, yzd(x.o)])), q.kz != null && Math.abs(q.kz) >= 1 && h('p', {}, `Fiyat değişimleri birikiminize ${tl(Math.abs(q.kz))} TL ${q.kz > 0 ? 'kazandırdı' : 'kaybettirdi'}. Yeni alımlarınız buna dahil değildir.`), bek && h('p', {class: 'hkbk'}, bek)]],
+      q.gl.length > 0 && ['Önemli gelişmeler', ana, () => [h('div', {class: 'hkn_ hkgl'}, q.gl.slice(0, innerHeight < 700 ? 3 : 4).map((x, n) => h('div', {st: {'--n': n}}, h('i', {'aria-hidden': 'true'}, ik(x.y > 0 ? 'M3 17l6-6 4 4 8-8M15 7h6v6' : x.y < 0 ? 'M3 7l6 6 4-4 8 8M15 17h6v-6' : 'M4 9h13M14 6l3 3-3 3M20 15H7M10 12l-3 3 3 3')), h('p', {}, h('b', {}, x.b), `${gunAd(x.t)}. ${x.m}`)))), h('p', {class: 'mut_ hksa'}, `Son güncelleme: ${q.saat}`)]],
+      ong.length > 0 && ['Öngörülerimiz tuttu mu?', () => zemin(renk('fatura')), () => [buyukS(q.biten.length ? `${q.biten.length} öngörüden ${q.biten.filter((x) => x.tut).length || 'hiçbiri'} ${q.biten.some((x) => x.tut) ? 'tuttu' : 'tutmadı'}` : 'Sonuç bekleniyor'), sat(ong.map(([x, s_]) => [[x.ad, h('small', {}, `${x.y > 0 ? 'Artış' : 'Düşüş'} bekledik, ${yzd(x.o)}`)], s_])), h('p', {}, q.top ? `Bir aylık öngörülerimiz, süresi dolunca gerçekleşen fiyatla karşılaştırılır.${q.top > q.biten.length ? ` Dönem boyunca her gün verilen ${q.top} görüşün ${q.n} tanesi tuttu.` : ''}` : `Bir aylık öngörülerimiz sürüyor, ilk sonuçlar ${gunAd(q.suren[0].b)} günü belli olacak. Yukarıda dönem sonundaki durumu görüyorsunuz.`), h('p', {class: 'mut_ hksa'}, `Son güncelleme: ${q.saat}`)]],
+    ].filter(Boolean);
+  }
+
   function ac(donem) {
     const o = DN.olcu(donem), {v, al, kt} = o, d = $('#ogr'); if (!al.length) return; let i = 0;
     const ay = ayS(donem), k = AN.kiyas(donem + '|kat'), f = k.n ? k.toplam - k.ort : 0, sc = DN.secim(donem), nt = DN.notlar(donem), sr = DN.sonrakiAy(donem), tb = DN.tablo(donem), tip = DN.tip(donem), y = DN.yuk(donem), odeme = v.r.filter((x) => ['kredi', 'sabit'].includes(x.tur) || x.say > 1).length;
@@ -30,7 +42,8 @@ window.Hikaye = (c) => {
         h('div', {class: 'hkc', 'aria-hidden': 'true'}, pay.map((q, n) => h('i', {st: {background: q[2], opacity: q[3], flex: `${q[1]} 0 0`, '--n': n}}))), h('div', {class: 'hkj'}, pay.map((q) => h('div', {}, h('i', {'aria-hidden': 'true', st: {opacity: q[3]}}), h('span', {}, q[0]), h('b', {}, `${tl(q[1])} TL`)))), h('p', {}, `En büyük alan ${ad(kt[0].ad)}, ${tl(kt[0].t)} TL.`)]],
       k.n && !sc.some((x) => x.k) && ['Ortalamanıza göre', ana, () => [h('p', {}, k.n > 1 ? `Son ${k.n} ayda ortalama ${tl(k.ort)} TL harcadınız. Bu dönem` : `${ayS(k.es[0].d)} ayında ${tl(k.ort)} TL harcadınız. Bu dönem`), buyukS(Math.abs(f) < 1 ? 'aynı düzeyde' : `${tl(Math.abs(f))} TL ${f > 0 ? 'fazla' : 'az'}`), sutunlar(k)]],
       ...sc.map((x) => bulgu(x, o)),
-      nt.length > 0 && ['Bilmeniz gerekenler', ana, () => [h('div', {class: 'hkn_'}, nt.map((x, n) => h('div', {st: {'--n': n}}, h('i', {'aria-hidden': 'true'}, ik(IK[x.im])), h('p', {}, h('b', {}, x.b), x.m))))]],
+      ...piyasaE(piyasa(v.bas, v.bitis)),
+      nt.length > 0 && ['Bilmeniz gerekenler', ana, () => [h('div', {class: 'hkn_'}, nt.map((x, n) => h('div', {st: {'--n': n}}, h('i', {'aria-hidden': 'true'}, ik(IK[x.im])), h('p', {}, h('b', {}, x.b), x.m)))), h('p', {class: 'mut_ hksa'}, `Son güncelleme: bugün ${new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})}`)]],
       sr && [`${sr.ay} ayına hazırlık`, () => zemin(renk('ulasim')), () => [sayi(sr.t), h('p', {}, sr.l.length ? `${sr.ay} ayında şimdiden belli olan ödemeleriniz.${Math.abs(sr.f) >= 1 ? ` Kredi, taksit ve sabit ödemeler bu aya göre ${tl(Math.abs(sr.f))} TL ${sr.f > 0 ? 'fazla' : 'az'}.` : ''}` : `${sr.ay} ayı için bekleyen bir ödemeniz yok.`), sr.l.length > 0 && h('div', {class: 'hkk'}, sr.l.map(([a, b], n) => h('div', {st: {'--n': n}}, h('span', {}, a), h('b', {}, `${tl(b)} TL`)))),
         sr.kalan != null && h('p', {}, sr.kalan > 0 ? `Gelirinizden bunlar çıkınca ${tl(sr.kalan)} TL kalıyor, günde yaklaşık ${tl(sr.gunluk)} TL.` : 'Belli olan ödemeler gelirinizin üzerinde.')]],
       ['Bu ayın karakteri', () => zemin(renk(tip[3])), () => [tip[4] ? h('i', {class: 'hks', 'aria-hidden': 'true'}, ik(IK[tip[4]])) : sembol(tip[3]), buyukS(tip[1]), h('p', {}, tip[2]())]],
