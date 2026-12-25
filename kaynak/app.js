@@ -198,7 +198,7 @@ async function baglan() {
 // Sahne ölçüsü bellekte tutulur; her çizimde sormak tarayıcıyı ara yerleşime zorlar.
 let boylar = {}, eW = innerWidth, eH = innerHeight;
 addEventListener('resize', () => { if (innerWidth !== eW || (innerWidth >= 900 && innerHeight !== eH)) boylar = {}; eW = innerWidth; eH = innerHeight; });
-function boy() { let b = boylar[G.mod]; if (!b || !b.W) { const e = $('#sahne'); b = boylar[G.mod] = {W: e.clientWidth, H: e.clientHeight}; } return b; }
+function boy() { const m = G.mod + ($('#hero').classList.contains('ayli') ? '-ayli' : ''); let b = boylar[m]; if (!b || !b.W) { const e = $('#sahne'); b = boylar[m] = {W: e.clientWidth, H: e.clientHeight}; } return b; }
 // Geçiş sürerken gelen fiyat gibi arka plan güncellemeleri, geçiş ya da açık pencere bitince uygulanır.
 let sonGecis = 0, bekSure = 0, bekIs = null;
 function sakin(f) { bekIs = f || bekIs; clearTimeout(bekSure); if (!bekIs || kilitY != null) return; const k = sonGecis + 650 - performance.now(); if (k <= 0) { const i = bekIs; bekIs = null; i(); } else bekSure = setTimeout(sakin, k); }
@@ -291,7 +291,7 @@ function halka(ogeler, tikla, merkez, koyuZemin) {
     c.addEventListener('click', sec); c.addEventListener('keydown', (e) => { if (e.key === 'Enter') sec(); });
     return c;
   });
-  const y3 = s('text', {x: W / 2, y: H / 2 + 50, fill: yazi, 'text-anchor': 'middle', 'font-size': 13}, 'Ayrıntı için dilime dokunun');
+  const y3 = s('text', {x: W / 2, y: H / 2 + 50, fill: yazi, 'text-anchor': 'middle', 'font-size': 13}, W < 320 ? 'Dilime dokunun' : 'Ayrıntı için dilime dokunun');
   svg.append(...segler, ...simgeler, y1, y2, y3); return svg;
 }
 
@@ -310,11 +310,72 @@ function katZemin(H, z) {
   const y = z && Tema.oku(z, Tema.s.koyu), v = {'--on': y, '--onmut': z && Tema.yeter(Tema.kar(y, z, 0.14), z), '--cam': y && (y === '#ffffff' ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.12)')};
   for (const [a, b] of Object.entries(v)) if (z) H.style.setProperty(a, b); else H.style.removeProperty(a);
 }
+// Kategori açıkken sağ kenarda üç ay durur: seçili ay büyüktür, ötekiler uzaklaştıkça küçülür.
+// Aya dokununca ya da liste yukarı aşağı kaydırılınca o aya geçilir; aylar büyüyüp küçülerek yer değiştirir.
+let aylAn = '', aylL = [];
+const AYB = [[84, 1, 1], [60, 0.78, 0.92], [50, 0.66, 0.8]]; // uzaklığa göre [yükseklik, ölçek, belirginlik]
+const ayGit = (d) => { if (d && d !== G.ay) { G.ay = d; ciz(true); } };
+const CARK = {p: 0, hedef: 0, raf: 0, sn: 0}; // p: çarkın yeri; tam sayı seçili ayı, ara değer iki ay arasını gösterir
+function carkYaz(p) {
+  const e = $('#ayl'), l = [...e.querySelectorAll('button')], son = l.length - 1, q = Math.max(0, Math.min(son, p)), bas = Math.max(0, Math.min(q - 1, son - 2)); CARK.p = p;
+  let y = 0; const yer = l.map((_, i) => {
+    const u = Math.min(2, Math.abs(i - q)), k = Math.min(1, u | 0), f = u - k, o = AYB[k].map((x, j) => x + (AYB[k + 1][j] - x) * f), g = Math.max(0, Math.min(1, i - bas + 1, bas + 3 - i)), m = y + o[0] * g / 2; y += o[0] * g; return [m, o, g, u];
+  });
+  const kay = (q - p) * 26; let sec = 0, top = 0;
+  l.forEach((b, i) => {
+    const [m, [, o, s_], g, u] = yer[i], Y = m - y / 2 + kay, w = Math.max(0, 1 - u); sec += Y * w; top += w;
+    b.style.transform = `translateY(${Y.toFixed(1)}px) translateY(-50%) scale(${(o * (0.8 + 0.2 * g)).toFixed(3)})`; b.style.opacity = (s_ * g).toFixed(3); b.style.visibility = g ? '' : 'hidden';
+    b.style.setProperty('--s', Math.min(1, u * 0.74).toFixed(3)); b.style.setProperty('--y', i < q ? 'to top' : 'to bottom');
+  });
+  // Kenardaki tırtık: dönen bir çarkın dişleri; seçili ayın hizasında uzar.
+  const R = 118, ar = 0.082, ot = ((p * 0.52) % ar + ar) % ar; let d = ''; sec = top ? sec / top : 0;
+  for (let a = -1.4 - ot; a < 1.4; a += ar) { const t = R * Math.sin(a); d += `M16 ${(t + 150).toFixed(1)}h${(-(3.5 + 9 * Math.exp(-(((t - sec) / 19) ** 2)))).toFixed(1)}`; }
+  $('#tir path')?.setAttribute('d', d);
+}
+const tirtik = (ac) => { clearTimeout(CARK.sn); if (ac) $('#ayl').classList.add('don'); CARK.sn = setTimeout(() => $('#ayl').classList.remove('don'), 650); };
+function carkGit(h_, hiz = 0) { // yaylanarak yerine oturur
+  cancelAnimationFrame(CARK.raf); CARK.hedef = h_; if (AZ || Math.abs(CARK.p - h_) < 0.002) { carkYaz(h_); return; }
+  let v = hiz, t0 = performance.now(); tirtik(true);
+  const adim = (t) => {
+    let s_ = Math.min(0.05, Math.max(0, (t - t0) / 1000)), p = CARK.p; t0 = t;
+    for (; s_ > 0; s_ -= 0.004) { const k = Math.min(0.004, s_); v += (-190 * (p - h_) - 22 * v) * k; p += v * k; }
+    if (Math.abs(p - h_) < 0.002 && Math.abs(v) < 0.02) { carkYaz(h_); tirtik(); return; }
+    carkYaz(p); CARK.raf = requestAnimationFrame(adim);
+  }; CARK.raf = requestAnimationFrame(adim);
+}
+function ayListe(v) {
+  const e = $('#ayl'), dl = donemler(), l = aylL = G.kat && v && dl.length > 1 ? [...dl].reverse() : [];
+  $('#hero').classList.toggle('ayli', l.length > 1); if (l.length < 2) { aylAn = ''; cancelAnimationFrame(CARK.raf); e.replaceChildren(); return; }
+  const t = l.map((x) => top_(ayVeri(x).r.filter((y) => y.kat === G.kat))), an = G.kat + gizli + l + t, n = l.indexOf(G.ay), ilk = !aylAn; if (an !== aylAn) {
+    aylAn = an; e.replaceChildren(s('svg', {id: 'tir', viewBox: '0 0 16 300', 'aria-hidden': 'true'}, s('path', {d: '', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round'})), ...l.map((x, i) => h('button', {type: 'button', 'data-d': x, onclick: () => ayGit(x)}, h('span', {}, AYLAR[+x.slice(5) - 1]), h('b', {}, tl(t[i])))));
+    if (ilk) { CARK.p = n; tirtik(true); } carkYaz(CARK.p);
+  }
+  const bas = Math.max(0, Math.min(n - 1, l.length - 3));
+  e.querySelectorAll('button').forEach((b, i) => { b.inert = i < bas || i > bas + 2; if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  if (CARK.hedef !== n || ilk) carkGit(n);
+}
+{ // çark parmağı izler: yukarı kaydırınca eski aya, aşağı kaydırınca yeni aya döner, bırakınca en yakın aya oturur
+  const e = $('#ayl'), ADIM = 62; let y0 = null, p0 = 0, kay = false, iz = [];
+  e.addEventListener('pointerdown', (o) => { if (!o.isPrimary || aylL.length < 2) return; cancelAnimationFrame(CARK.raf); y0 = o.clientY; p0 = CARK.p; kay = false; iz = [[o.timeStamp, o.clientY]]; });
+  e.addEventListener('pointermove', (o) => {
+    if (y0 == null || !o.isPrimary) return; const f = o.clientY - y0; if (!kay) { if (Math.abs(f) < 5) return; kay = true; try { e.setPointerCapture(o.pointerId); } catch { /* yok */ } }
+    iz.push([o.timeStamp, o.clientY]); while (iz.length > 2 && o.timeStamp - iz[0][0] > 90) iz.shift();
+    const p = p0 - f / ADIM, son = aylL.length - 1, as = p < 0 ? p : p > son ? p - son : 0; carkYaz(as ? p - as + as / (1 + 1.6 * Math.abs(as)) : p); tirtik(true);
+  });
+  const birak = (o) => {
+    if (y0 == null || !o.isPrimary) return; y0 = null; if (!kay) { carkGit(CARK.hedef); return; }
+    const a = iz[0], z = iz.at(-1), v = o.type === 'pointerup' && z[0] > a[0] && o.timeStamp - z[0] < 60 ? -(z[1] - a[1]) / (z[0] - a[0]) * 1000 / ADIM : 0;
+    const n = Math.max(0, Math.min(aylL.length - 1, Math.round(CARK.p + Math.max(-1.5, Math.min(1.5, v * 0.13))))); carkGit(n, Math.max(-9, Math.min(9, v))); ayGit(aylL[n]);
+  };
+  for (const k of ['pointerup', 'pointercancel']) e.addEventListener(k, birak);
+  e.addEventListener('click', (o) => { if (kay) { o.stopPropagation(); o.preventDefault(); kay = false; } }, true);
+}
 function ustCiz(v) {
   const dl = donemler(), i = dl.indexOf(G.ay), H = $('#hero');
   $('#geri').disabled = !G.kat && i <= 0; $('#ileri').disabled = i < 0 || i >= dl.length - 1; $('#ileri').style.visibility = G.kat ? 'hidden' : '';
   $('#geri').setAttribute('aria-label', G.kat ? 'Tüm harcamalara dön' : 'Önceki ay');
   katZemin(H, G.kat && renk(G.kat)); H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat); if (G.kat) $('#sel').style.background = renk(G.kat);
+  ayListe(v);
   if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; altCiz(null); if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
   const r = G.kat ? v.r.filter((x) => x.kat === G.kat) : v.r, t = G.kat ? top_(r) : v.toplam;
   $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `${v.es.length > 1 ? `${v.es.length} ekstre` : 'Ekstre'} ${gunK(v.bas)} – ${gunK(v.bitis)}` : `${gunK(v.bas)} – ${gunK(v.bitis)}`));
@@ -364,11 +425,13 @@ function altCiz(v) {
     h('p', {class: 'ipu'}, h('b', {}, GR.TUR[g0][0]), ' ', G.kat && g0 === 'kavanoz' ? 'Limit varsa boş kısım limitten kalandır.' : GR.TUR[g0][3]),
     b.length > 0 && h('div', {class: 'blg', st: {'--s': b.length}}, b.map(([a, [d, y, f]]) => h('button', {type: 'button', onclick: f}, h('small', {}, a), h('b', {}, d), h('span', {}, y))))].filter(Boolean));
 }
+let katAy = null; // karşılaştırma bitince başlanan aya dönülür
 let katY = 0; // kategoriden dönünce liste kaldığı yerden görünür
 function katAc(k, n) {
   const sel = $('#sel'), hr = $('#hero').getBoundingClientRect(), sr = $('#sahne').getBoundingClientRect();
   if (k) { sel.style.background = renk(k); sel.style.left = (n ? sr.left - hr.left + n.x : hr.width / 2) + 'px'; sel.style.top = (n ? sr.top - hr.top + n.y : hr.height / 2) + 'px'; void sel.offsetWidth; }
   if (k && !G.kat) katY = G.sekme === 'ozet' ? scrollY : 0;
+  if (k && !G.kat) katAy = G.ay; if (!k && katAy) { if (donemler().includes(katAy)) G.ay = katAy; katAy = null; }
   G.kat = k; if (k) G.sekme = 'ozet'; ciz(true);
   scrollTo({top: k ? 0 : katY, behavior: 'instant'});
 }
@@ -482,7 +545,7 @@ function katPanel(v) {
   const alan = h('input', {inputmode: 'numeric', value: lim ? ham(lim.tutar) : '', placeholder: 'Örn. 10.000', 'aria-label': 'Aylık limit, TL'});
   return [
     AN.katCumle(v, G.kat) || on && v.e && ayVeri(on).e && h('p', {}, h('b', {}, Math.abs(fark) < 1 ? 'Önceki dönemle aynı.' : fark > 0 ? `Önceki döneme göre ${tl(fark)} TL artış.` : `Önceki döneme göre ${tl(-fark)} TL azalış.`), ` ${ayAd(on)} toplamı: ${tl(ot)} TL.`),
-    h('section', {class: 'bol'}, h('h2', {}, 'İşyerleri'), h('div', {}, gr.map((g) => satir({kat: G.kat, ad: g.ad, isr: RS.isaret(G.ay).f.has(g.ad), alt: g.k ? `${g.k} işlem` : turAd(g.r[0]), t: g.t, yan: yuz(g.t / (t || 1)), oran: g.t / enb, git: () => firmaAc(g.ad)})))),
+    gr.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'İşyerleri'), h('div', {}, gr.map((g) => satir({kat: G.kat, ad: g.ad, isr: RS.isaret(G.ay).f.has(g.ad), alt: g.k ? `${g.k} işlem` : turAd(g.r[0]), t: g.t, yan: yuz(g.t / (t || 1)), oran: g.t / enb, git: () => firmaAc(g.ad)})))),
     G.kat === 'belirsiz' ? h('button', {class: 'dug', onclick: () => tanit(gr)}, 'Kategorileri belirle')
       : h('form', {class: 'kutu', onsubmit: (e) => { e.preventDefault(); const n = para(alan.value) || 0; kaydet('ayarlar', {...ayarlar(), limitler: [...(ayarlar().limitler || []).filter((l) => l.kat !== G.kat), ...(n ? [{kat: G.kat, tutar: n}] : [])]}); tost(n ? 'Limit kaydedildi.' : 'Limit kaldırıldı.'); }},
         h('b', {}, 'Aylık kategori limiti'), lim && h('span', {class: 'mut kk'}, t > lim.tutar ? `Limit ${tl(t - lim.tutar)} TL aşıldı.` : `Limit kullanımı ${yuz(t / lim.tutar)}.`), h('div', {class: 'al'}, alan), h('button', {class: 'dug'}, 'Kaydet')),
@@ -852,7 +915,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '10.1';
+const SURUM = '10.2';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1080,7 +1143,7 @@ function yerAl() {
     BL.tazele(); await new Promise((o) => setTimeout(o, Math.max(0, 700 - Date.now() + t0)));
     if (ol) { el.className = 'birak bitti'; await new Promise((o) => setTimeout(o, 550)); } else tost('Yenilenemedi. İnternet bağlantınızı kontrol edin.'); gizle(); surer = false;
   }
-  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; c = !surer && e.touches.length === 1 && scrollY <= 0 && kilitY == null && !$('#acilis') && !e.target.closest('.b,dialog,input,select,textarea,#duy,#tost,#nav') ? {x: t.clientX, y: t.clientY, ac: false, p: 0} : null; }, {passive: true});
+  document.addEventListener('touchstart', (e) => { const t = e.touches[0]; c = !surer && e.touches.length === 1 && scrollY <= 0 && kilitY == null && !$('#acilis') && !e.target.closest('.b,dialog,input,select,textarea,#duy,#tost,#nav,#ayl') ? {x: t.clientX, y: t.clientY, ac: false, p: 0} : null; }, {passive: true});
   document.addEventListener('touchmove', (e) => {
     if (!c) return; const t = e.touches[0], dx = t.clientX - c.x, dy = t.clientY - c.y; if (e.touches.length > 1 || kilitY != null) { if (c.ac) gizle(); c = null; return; }
     if (!c.ac) { if (scrollY > 0 || dy < 0 || Math.abs(dx) > Math.max(8, dy)) { c = null; return; } if (dy > Math.abs(dx) && e.cancelable) e.preventDefault(); if (dy < 12) return; c.ac = true; c.y += 12; el.className = ''; }
@@ -1118,7 +1181,7 @@ function ciz_(gecis) {
   $('#geri').style.visibility = '';
   const dl = donemler(); if (!dl.includes(G.ay)) { G.ay = dl[dl.length - 1] || null; G.kat = null; }
   const v = G.ay ? ayVeri(G.ay) : null;
-  if (v && G.kat && !v.r.some((x) => x.kat === G.kat)) G.kat = null;
+  if (v && G.kat && !dl.some((d) => ayVeri(d).r.some((x) => x.kat === G.kat))) G.kat = null;
   ustCiz(v);
   const ic = $('#ic'), odak = document.activeElement?.id === 'ara'; if (odak && !gecis) return;
   ic.classList.toggle('gir', !!gecis);

@@ -63,7 +63,10 @@ button,a,label{touch-action:pan-x pan-y}#favori,.kar,.sut{touch-action:pan-x pan
 .nok{width:8px;height:8px;border-radius:50%;background:#9fb8b4}.nok.ac{position:relative;background:#6fe39a}.nok.ac::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:rgba(111,227,154,.3);animation:yan 2s infinite}@keyframes yan{0%,100%{transform:scale(.4);opacity:0}50%{transform:scale(1);opacity:1}}
 .pil{display:inline-block;border-radius:16px;padding:5px 13px;margin-top:8px;font-size:15px;color:#0e2a22}.pil.art,.pil.aza{color:#0e2a22}.pil.art{background:#7fe3a6}.pil.aza{background:#ffb0a6}
 .kl{cursor:pointer;animation:dus .32s cubic-bezier(.3,1.2,.5,1) both}@keyframes dus{from{transform:translateY(-70px);opacity:0}}.sabit .kl{animation:none}.kl:active path:first-child{opacity:.85}.kl:focus{outline:none}.kl:focus-visible path:first-child{stroke:#fff;stroke-width:4}
-#sahne{position:relative;height:300px;margin:4px -8px 0}
+#sahne{position:relative;height:300px;margin:4px -8px 0}#ayl{display:none}
+#hero.ayli #sahne{margin-right:104px}#hero.ayli #ayl{display:block;float:right;position:relative;z-index:1;width:124px;height:300px;margin:4px -16px 0 0;overflow:hidden;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+#ayl button{position:absolute;right:16px;top:50%;display:grid;justify-items:end;gap:1px;padding:8px 0 8px 10px;color:var(--on);transform-origin:right center;will-change:transform;-webkit-mask-image:linear-gradient(var(--y,to bottom),#000 calc(100% - var(--s,0)*92%),rgba(0,0,0,calc(1 - var(--s,0)*.86)) 92%);mask-image:linear-gradient(var(--y,to bottom),#000 calc(100% - var(--s,0)*92%),rgba(0,0,0,calc(1 - var(--s,0)*.86)) 92%)}#ayl span{font-size:18px}#ayl b{font-size:27px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#tir{position:absolute;right:0;top:0;width:16px;height:300px;color:var(--on);pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .45s,transform .45s;-webkit-mask-image:linear-gradient(transparent 8%,#000 34%,#000 66%,transparent 92%);mask-image:linear-gradient(transparent 8%,#000 34%,#000 66%,transparent 92%)}#ayl.don #tir{opacity:.75;transform:none;transition-duration:.12s}
 #sahne svg.sv{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .b{cursor:pointer}.b circle{transition:filter .2s}.b:focus{outline:none}.b:focus-visible circle{stroke:#fff;stroke-width:4}
 .b text{text-anchor:middle;font-weight:800;pointer-events:none}
@@ -89,6 +92,7 @@ button,a,label{touch-action:pan-x pan-y}#favori,.kar,.sut{touch-action:pan-x pan
   <div id="favori" role="group" aria-label="Favori fiyatlar" hidden></div>
   <div class="ust"><button class="yu" id="geri" aria-label="Önceki ay"></button><div class="ay" id="ayad">Yükleniyor</div><button class="yu" id="ileri" aria-label="Sonraki ay"></button></div>
   <div id="rakam"><div class="tut" id="tut">0<small> TL</small></div><button class="yu" id="goz" type="button" aria-label="Tutarları gizle"></button><div class="mb" id="mb"><i></i></div><div class="om" id="om">Kayıtlar yükleniyor</div></div>
+  <div id="ayl" role="group" aria-label="Bu kategorinin ay ay tutarı"></div>
   <div id="sahne"><i class="iske" style="left:20%;top:40px;width:150px;height:150px"></i><i class="iske" style="left:60%;top:80px;width:96px;height:96px;animation-delay:.3s"></i><i class="iske" style="left:42%;top:196px;width:80px;height:80px;animation-delay:.6s"></i></div>
   <div id="alt"></div>
 </div></header>
@@ -280,7 +284,7 @@ a.dug{text-decoration:none}
 #nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),440px);height:66px;background:var(--nav);color:var(--navm);border-radius:33px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;box-shadow:0 10px 30px rgba(10,14,40,.35);z-index:5}
 #nav button{height:58px;display:grid;place-items:center;align-content:center;font-size:13px;font-weight:700;gap:1px;border-radius:29px;transition:color .2s}#nav [aria-current=page]{color:#fff}#nav [aria-current=page] svg{transform:translateY(-2px);transition:transform .25s}
 #nav #ekle{width:58px;height:58px;margin:auto;background:var(--act);color:var(--actk);border-radius:50%;transform:translateY(-12px);transition:transform .2s}#nav #ekle:active{transform:translateY(-12px) scale(.9) rotate(90deg)}#ekle svg{width:28px;height:28px;stroke-width:2.6}
-@media(min-width:900px){#uyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}#hero{position:sticky;top:0;height:100vh;padding-top:24px}#sahne{height:calc(100vh - 540px);min-height:230px}.br #sahne{height:calc(100vh - 505px);min-height:240px}#panel{margin:0;border-radius:0;padding-top:34px}}
+@media(min-width:900px){#uyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}#hero{position:sticky;top:0;height:100vh;padding-top:24px}#sahne{height:calc(100vh - 540px);min-height:230px}#hero.ayli #ayl{height:calc(100vh - 540px);min-height:230px}#tir{top:50%;margin-top:-150px}.br #sahne{height:calc(100vh - 505px);min-height:240px}#panel{margin:0;border-radius:0;padding-top:34px}}
 </style>
 <main id="panel"><div class="pic" id="ic"></div></main>
 </div>
