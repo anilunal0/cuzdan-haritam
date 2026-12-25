@@ -1,7 +1,7 @@
 // Çevrimdışı çalışma: uygulama dosyaları cihazda saklanır. Uygulama ağı beklemeden cihazdaki kopyayla açılır.
 // Yeni sürümü sayfa arka planda denetler ve bu dosyayı yeni sürüm numarasıyla kaydeder; kurulum bitince sonraki açılış yeni sürümdür.
 const V = new URL(self.location).searchParams.get('v') || '0', AD = 'cuzdan-' + V;
-const DOSYA = [`app.js?v=${V}`], SABIT = ['yazi/red-hat-1.woff2', 'yazi/red-hat-2.woff2', 'pdf.min.js', 'pdf.worker.min.js', 'ikon.svg', 'ikon-192.png', 'ikon-180.png', 'manifest.webmanifest'];
+const DOSYA = [`app.js?v=${V}`], SABIT = ['yazi/red-hat-1.woff2', 'yazi/red-hat-2.woff2', 'yazi/cark-1.woff2', 'yazi/cark-2.woff2', 'pdf.min.js', 'pdf.worker.min.js', 'ikon.svg', 'ikon-192.png', 'ikon-180.png', 'manifest.webmanifest'];
 const kok = new URL('./', self.location).href, bilinen = new Set([...DOSYA, ...SABIT].map((x) => kok + x));
 // Sayfa bu sürümde değilse kurulum durur ve eldeki kopyaya dokunulmaz: yeni yayında tarayıcı bu dosyayı eski numarayla da çalıştırır.
 self.addEventListener('install', (e) => { e.waitUntil((async () => {

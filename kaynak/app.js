@@ -309,13 +309,14 @@ let ustKat = null;
 function katZemin(H, z) {
   const y = z && Tema.oku(z, Tema.s.koyu), v = {'--on': y, '--onmut': z && Tema.yeter(Tema.kar(y, z, 0.14), z), '--cam': y && (y === '#ffffff' ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.12)')};
   for (const [a, b] of Object.entries(v)) if (z) H.style.setProperty(a, b); else H.style.removeProperty(a);
+  if (z) { CARK.on = y; CARK.koyu = y === '#ffffff' ? y : Tema.kar(y, '#000000', 0.62); }
 }
 // Kategori açıkken sağ kenarda üç ay durur: seçili ay büyüktür, ötekiler uzaklaştıkça küçülür.
 // Aya dokununca ya da liste yukarı aşağı kaydırılınca o aya geçilir; aylar büyüyüp küçülerek yer değiştirir.
 let aylAn = '', aylL = [];
-const AYB = [[84, 1, 1], [60, 0.78, 0.92], [50, 0.66, 0.8]]; // uzaklığa göre [yükseklik, ölçek, belirginlik]
+const AYB = [[86, 1, 1], [54, 0.69, 0.92], [46, 0.58, 0.8]]; // uzaklığa göre [yükseklik, ölçek, belirginlik]
 const ayGit = (d) => { if (d && d !== G.ay) { G.ay = d; ciz(true); } };
-const CARK = {p: 0, hedef: 0, raf: 0, sn: 0}; // p: çarkın yeri; tam sayı seçili ayı, ara değer iki ay arasını gösterir
+const CARK = {on: '#0a303a', koyu: '#04141a', p: 0, hedef: 0, raf: 0, sn: 0}; // p: çarkın yeri; tam sayı seçili ayı, ara değer iki ay arasını gösterir
 function carkYaz(p) {
   const e = $('#ayl'), l = [...e.querySelectorAll('button')], son = l.length - 1, q = Math.max(0, Math.min(son, p)), bas = Math.max(0, Math.min(q - 1, son - 2)); CARK.p = p;
   let y = 0; const yer = l.map((_, i) => {
@@ -326,6 +327,7 @@ function carkYaz(p) {
     const [m, [, o, s_], g, u] = yer[i], Y = m - y / 2 + kay, w = Math.max(0, 1 - u); sec += Y * w; top += w;
     b.style.transform = `translateY(${Y.toFixed(1)}px) translateY(-50%) scale(${(o * (0.8 + 0.2 * g)).toFixed(3)})`; b.style.opacity = (s_ * g).toFixed(3); b.style.visibility = g ? '' : 'hidden';
     b.style.setProperty('--s', Math.min(1, u * 0.74).toFixed(3)); b.style.setProperty('--y', i < q ? 'to top' : 'to bottom');
+    b.style.fontWeight = Math.round(560 + 340 * w); b.style.color = w ? Tema.kar(CARK.on, CARK.koyu, w) : ''; // seçili aya yaklaştıkça kalınlaşır ve koyulaşır
   });
   // Kenardaki tırtık: dönen bir çarkın dişleri; seçili ayın hizasında uzar.
   const R = 118, ar = 0.082, ot = ((p * 0.52) % ar + ar) % ar; let d = ''; sec = top ? sec / top : 0;
@@ -347,12 +349,12 @@ function ayListe(v) {
   const e = $('#ayl'), dl = donemler(), l = aylL = G.kat && v && dl.length > 1 ? [...dl].reverse() : [];
   $('#hero').classList.toggle('ayli', l.length > 1); if (l.length < 2) { aylAn = ''; cancelAnimationFrame(CARK.raf); e.replaceChildren(); return; }
   const t = l.map((x) => top_(ayVeri(x).r.filter((y) => y.kat === G.kat))), an = G.kat + gizli + l + t, n = l.indexOf(G.ay), ilk = !aylAn; if (an !== aylAn) {
-    aylAn = an; e.replaceChildren(s('svg', {id: 'tir', viewBox: '0 0 16 300', 'aria-hidden': 'true'}, s('path', {d: '', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round'})), ...l.map((x, i) => h('button', {type: 'button', 'data-d': x, onclick: () => ayGit(x)}, h('span', {}, AYLAR[+x.slice(5) - 1]), h('b', {}, tl(t[i])))));
+    aylAn = an; e.replaceChildren(s('svg', {id: 'tir', viewBox: '0 0 16 300', 'aria-hidden': 'true'}, s('path', {d: '', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round'})), ...l.map((x, i) => h('button', {type: 'button', 'data-d': x, onclick: () => ayGit(x)}, h('span', {}, AYLAR[+x.slice(5) - 1]), h('b', {st: {'--f': Math.min(1, 6.3 / Math.max(1, tl(t[i]).length)).toFixed(3)}}, tl(t[i])))));
     if (ilk) { CARK.p = n; tirtik(true); } carkYaz(CARK.p);
   }
   const bas = Math.max(0, Math.min(n - 1, l.length - 3));
   e.querySelectorAll('button').forEach((b, i) => { b.inert = i < bas || i > bas + 2; if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  if (CARK.hedef !== n || ilk) carkGit(n);
+  if (CARK.hedef !== n || ilk) carkGit(n); else carkYaz(CARK.p);
 }
 { // çark parmağı izler: yukarı kaydırınca eski aya, aşağı kaydırınca yeni aya döner, bırakınca en yakın aya oturur
   const e = $('#ayl'), ADIM = 62; let y0 = null, p0 = 0, kay = false, iz = [];
@@ -915,7 +917,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '10.2';
+const SURUM = '10.3';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1233,6 +1235,7 @@ function acilisBit() {
   acE.classList.add('git'); setTimeout(haftalikYedek, 4000); setTimeout(() => { acE.remove(); if (D.hazir && !D.belgeler.size && !yerel.al('tanitim')) ogretici(); }, AZ ? 0 : 480);
 }
 // Ekran hazır olur olmaz açılır; yalnızca simge göz kırpmış gibi görünmesin diye en az yarım saniye durur.
+setTimeout(() => { document.fonts?.load('900 33px Cark', 'Şubat 0').catch(() => {}); }, 2500); // ay çarkının yazısı ilk açılışta hazır olsun
 setTimeout(acilisBit, Math.max(60, 500 - performance.now())); acE.addEventListener('click', acilisBit); acE.addEventListener('touchmove', (e) => e.preventDefault(), {passive: false});
 
 // Sayfa yenilenirse aynı ay ve sekme açılır.
