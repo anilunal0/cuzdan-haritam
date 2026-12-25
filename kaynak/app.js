@@ -314,7 +314,7 @@ function ustCiz(v) {
   const dl = donemler(), i = dl.indexOf(G.ay), H = $('#hero');
   $('#geri').disabled = !G.kat && i <= 0; $('#ileri').disabled = i < 0 || i >= dl.length - 1; $('#ileri').style.visibility = G.kat ? 'hidden' : '';
   $('#geri').setAttribute('aria-label', G.kat ? 'Tüm harcamalara dön' : 'Önceki ay');
-  katZemin(H, G.kat && renk(G.kat)); H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat);
+  katZemin(H, G.kat && renk(G.kat)); H.classList.toggle('kat', !!G.kat); $('#sel').classList.toggle('ac', !!G.kat); if (G.kat) $('#sel').style.background = renk(G.kat);
   if (!v) { $('#ayad').textContent = D.hazir ? 'Cüzdan' : 'Yükleniyor'; $('#mb').hidden = true; altCiz(null); if (D.hazir) { sayac(0); $('#om').textContent = 'Kayıtlı harcama bulunmuyor'; } return; }
   const r = G.kat ? v.r.filter((x) => x.kat === G.kat) : v.r, t = G.kat ? top_(r) : v.toplam;
   $('#ayad').replaceChildren(h('span', {}, G.kat ? ad(G.kat) : ayAd(G.ay)), h('small', {class: 'om'}, v.e ? `${v.es.length > 1 ? `${v.es.length} ekstre` : 'Ekstre'} ${gunK(v.bas)} – ${gunK(v.bitis)}` : `${gunK(v.bas)} – ${gunK(v.bitis)}`));
@@ -852,7 +852,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '10.0';
+const SURUM = '10.1';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1038,6 +1038,7 @@ const sekmeBas = () => G.sekme === 'ozet' || eW >= 900 ? 0 : Math.max(0, $('#pan
 const konumYaz = () => { const y = Math.max(0, Math.round(kilitY ?? scrollY)); if (!G.kat) KNM[G.mod + G.sekme] = y; YER[G.mod] = {sekme: G.sekme, kat: G.kat, y}; };
 function modSec(m, kal) {
   if (G.mod === m) return; konumYaz(); const e = kal && YER[m]; G.mod = m; yerel.yaz('mod', m); G.sekme = e ? e.sekme : 'ozet'; G.kat = e && KAT[e.kat] ? e.kat : null; sahneAnahtar = ''; B.sifirla(); $('#sahne').replaceChildren();
+  const sel = $('#sel'); sel.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { sel.style.transition = ''; })); // kategori dairesi öteki bölümün üstünde büyüyüp küçülmesin
   if (!e && scrollY > 0) scrollTo(0, 0); ciz(true); if (e) scrollTo({top: G.kat ? e.y : konumAl(e.y), behavior: 'instant'}); if (m === 'birikim') setTimeout(() => B.gerek(), 60);
 }
 // Kısa süre sonra yeniden açılan uygulama da aynı yerden sürer (iPhone arka plandaki uygulamayı kapatabilir).
@@ -1111,7 +1112,7 @@ function ciz_(gecis) {
   if (gecis) { sonGecis = performance.now(); if (bekIs) sakin(); }
   temaEsitle(); kabuk();
   if (G.mod === 'birikim') {
-    $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
+    katZemin($('#hero'), null); $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
     altCiz(null); if (!D.hazir) return; B.ust(); const k = $('#ic'); k.classList.toggle('gir', !!gecis); k.replaceChildren(...[D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata), ...B.panel()].flat().filter(Boolean)); return;
   }
   $('#geri').style.visibility = '';
