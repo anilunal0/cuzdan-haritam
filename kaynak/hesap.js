@@ -100,7 +100,7 @@
     if (!SABIT[t] && !ad) [firma, kat] = [t === 'transfer' ? 'Para transferi' : t === 'gelen' ? 'Gelen para' : t === 'iade' ? 'İade' : /fatura/.test(d) ? 'Fatura ödemesi' : 'Hesap işlemi', /fatura/.test(d) ? 'fatura' : 'belirsiz'];
     else if (t === 'alis' && kat === 'belirsiz') { const g = Sinif.bul(kisa); kat = /\bkira(si|m|miz)?\b|\baidat|apartman|site yonetim/.test(d) ? 'ev' : /\bokul|\bkurs\b|kres\b/.test(d) ? 'egitim' : g[2] === 'sozcuk' ? g[1] : /fatura/.test(d) ? 'fatura' : kat; }
     if (t === 'transfer' || t === 'gelen') kat = 'diger'; if (SABIT[t] || t === 'transfer') h = firma;
-    const r = {tarih, firma, kat, tutar: t === 'iade' ? -tutar : tutar, no: null, say: null, tur: t === 'iade' ? 'iade' : t === 'ucret' ? 'ucret' : 'alis', ham: h || firma, acik: kisa, cins: t}; if (['odeme', 'virman', 'yatirim', 'transfer', 'gelen', 'maas'].includes(t)) r.dis = t; return r;
+    const r = {tarih, firma, kat, tutar: t === 'iade' ? -tutar : tutar, no: null, say: null, tur: t === 'iade' ? 'iade' : t === 'ucret' ? 'ucret' : 'alis', ham: h || firma, acik: kisa, cins: t}; if (['odeme', 'virman', 'yatirim', 'gelen', 'maas'].includes(t)) r.dis = t; return r;
   }
 
   // ---------- Sonuç ----------

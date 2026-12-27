@@ -19,7 +19,7 @@ const KAT = {
   evcil: ['Evcil hayvan', '#b3b974', 'M12 13c-3 0-5 3-5 5s2 3 5 2c3 1 5 0 5-2s-2-5-5-5zM6 11h.01M18 11h.01M9.500 6.500h.01M14.500 6.500h.01'],
   diger: ['Diğer', '#b3a08c', 'M5 12h.01M12 12h.01M19 12h.01'],
   belirsiz: ['Sınıflandırılmamış', '#a3aabf', 'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M12 18h.01'],
-  gonderim: ['Hesap gönderimleri', '#dda0cb', 'M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z'],
+  gonderim: ['Gönderilenler', '#dda0cb', 'M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z'],
 };
 const IK = {sol: 'M15 5l-7 7 7 7', sag: 'M9 5l7 7-7 7', ayar: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z', kapa: 'M6 6l12 12M18 6L6 18', arti: 'M12 5v14M5 12h14',
   ozet: 'M9 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM17 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM7 20h.01', gun: 'M4 6h16v14H4V6zM4 11h16M8 3v4M16 3v4', firma: 'M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-5h4v5', aylar: 'M5 20V11M12 20V4M19 20v-6',
@@ -58,7 +58,7 @@ let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch 
 const tl = (n, b) => gizli ? '•••' : ham(n, b);
 const kisa = (n) => n >= 10000 && !gizli ? tl(n / 1000) + ' bin' : tl(n);
 const yuz = (o) => '%' + (o > 0 && o < 0.0095 ? ham(o * 100, 1) : ham(o * 100));
-const KISA = {alisveris: 'Alışveriş', yakit: 'Araç', kuyum: 'Kuyum', fatura: 'Fatura', ev: 'Ev', ulasim: 'Ulaşım', seyahat: 'Seyahat', bakim: 'Bakım', evcil: 'Evcil', belirsiz: 'Belirsiz', gonderim: 'Gönderim'};
+const KISA = {alisveris: 'Alışveriş', yakit: 'Araç', kuyum: 'Kuyum', fatura: 'Fatura', ev: 'Ev', ulasim: 'Ulaşım', seyahat: 'Seyahat', bakim: 'Bakım', evcil: 'Evcil', belirsiz: 'Belirsiz', gonderim: 'Gönderilen'};
 const gunK = (i) => +i.slice(8) + ' ' + AYLAR[+i.slice(5, 7) - 1].slice(0, 3);
 const top_ = (r) => Math.round(r.reduce((a, x) => a + x.tutar, 0) * 100) / 100;
 const kez = (r) => r.filter((x) => x.tur === 'alis').length;
@@ -87,7 +87,7 @@ const BKOD = Object.keys(Ekstre.BANKA), bankaAd = (e) => (Ekstre.BANKA[e.banka] 
 const bankaSimge = (b) => h('span', {class: 'fis vs', st: {'--k': Tema.s.varlik(BKOD.indexOf(b) * 3 + 1, (Ekstre.BANKA[b] || Ekstre.BANKA.diger)[2])}, 'aria-hidden': 'true'}, h('b', {}, (Ekstre.BANKA[b] || Ekstre.BANKA.diger)[1]));
 const borcu = (e) => e.borc != null ? e.borc : e.toplam;
 // Hesap hareketleri (banka kartı): her takvim ayı ayrı kayıttır. "dis" alanı olan satır harcama sayılmaz.
-const hesaplar = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'hesap').map(([id, b]) => ({...b, belge: id})).sort((a, b) => a.donem !== b.donem ? (a.donem < b.donem ? -1 : 1) : a.belge < b.belge ? -1 : 1));
+const hesaplar = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'hesap').map(([id, b]) => ({...b, belge: id, islemler: b.islemler.map((x) => { if (x.dis !== 'transfer' || x.elle) return x; const {dis, ...z} = x; return z; })})).sort((a, b) => a.donem !== b.donem ? (a.donem < b.donem ? -1 : 1) : a.belge < b.belge ? -1 : 1));
 const hesapAd = (e) => (Ekstre.BANKA[e.banka] || Ekstre.BANKA.diger)[0] + (e.no && hesaplar().some((x) => x.banka === e.banka && x.no && x.no !== e.no) ? ` ••${e.no}` : '');
 // Sayılan satırlar. Sabit ödeme ya da kredi taksiti olarak zaten eklenmiş ödeme ikinci kez sayılmaz.
 const hesapAyni = (l, d) => {
@@ -98,9 +98,9 @@ const hesapAyni = (l, d) => {
 const GON = {kisi: ['Kişiler', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'], aile: ['Aile ve yakınlar', 'M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z'], kira: ['Kira ve aidat', 'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6'], kurum: ['Kurum ve işyerleri', 'M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4'], kendi: ['Kendi hesaplarınız', 'M4 8h13l-3-3M20 16H7l3 3']};
 const gonK = (a) => Ekstre.yar.katla(a).replace(/[^a-z0-9]/g, ''), gonAyar = (a) => (ayarlar().gonderim || {})[gonK(a)] || {}, gonBellek = new Map();
 const gonBul = (x) => { const k = x.cins + '|' + (x.acik || x.ham); if (!gonBellek.has(k)) gonBellek.set(k, Hesap.gonderim(x)); const g = gonBellek.get(k); if (!g) return null; const ad_ = tekAd(g.ad); return {...g, ad: ad_, tur: GON[gonAyar(ad_).t] ? gonAyar(ad_).t : g.tur}; };
-const gonSatir = (x) => { const g = gonBul(x); if (!g) return {firma: tekAd(x.firma), kat: ['alis', 'iade'].includes(x.cins) ? tahmin(x) : x.kat}; return {firma: g.ad, kat: g.tur === 'kira' ? 'ev' : x.cins === 'alis' && x.kat !== 'belirsiz' && x.kat !== 'ev' ? x.kat : 'gonderim', gon: g.tur}; };
+const gonSatir = (x) => { const g = gonBul(x); if (!g) return {firma: tekAd(x.firma), kat: ['alis', 'iade'].includes(x.cins) ? tahmin(x) : x.kat}; return {firma: g.ad, kat: 'gonderim', gon: g.tur}; };
 // Bir ayın (d verilmezse bütün ayların) gönderimleri. sayi: harcama toplamına giren mi
-const gonderimler = (d) => hesaplar().filter((e) => !d || e.donem === d).flatMap((e) => e.islemler.flatMap((x) => { const g = x.tutar > 0 && gonBul(x); return g ? [{...x, g, anahtar: gonK(g.ad), donem: e.donem, belge: e.belge, bnk: hesapAd(e), sayi: !x.dis}] : []; })).sort((a, b) => a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0);
+const gonderimler = (d) => hesaplar().filter((e) => !d || e.donem === d).flatMap((e) => e.islemler.flatMap((x) => { const g = x.tutar > 0 && gonBul(x); return g ? [{...x, g, anahtar: gonK(g.ad), donem: e.donem, belge: e.belge, bnk: hesapAd(e), sayi: !x.dis}] : []; })).concat(elTum().filter((x) => x.gon && x.tutar > 0 && (!d || x.donem === d)).map((x) => ({...x, g: {tur: GON[gonAyar(x.firma).t] ? gonAyar(x.firma).t : x.gon, ad: x.firma}, anahtar: gonK(x.firma), acik: x.not || '', bnk: '', sayi: gonAyar(x.firma).say !== false}))).sort((a, b) => a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0);
 const hesapSatir = bellekli((d) => hesaplar().filter((e) => e.donem === d).flatMap((e) => { const c = hesapAyni(e.islemler, d); return e.islemler.filter((x) => !x.dis && !c.has(x.id)).map((x) => ({...x, id: e.belge + x.id, ...gonSatir(x), hs: true, bnk: `${hesapAd(e)} hesabı`})); }));
 const hamEl = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'el').map(([id, b]) => ({...b, belge: id})));
 const sabitler = bellekli(() => [...D.belgeler].filter(([, b]) => b.tip === 'sabit').map(([id, b]) => ({...b, belge: id})).sort((a, b) => a.gun - b.gun));
@@ -118,7 +118,10 @@ const eslesme = bellekli(() => {
   }
   return m;
 });
-const eller = bellekli(() => { const es = eslesme(); return hamEl().filter((x) => !es.has(x.belge)).map((x) => {
+const eller = bellekli(() => elTum().filter((x) => !(x.gon && gonAyar(x.firma).say === false)));
+// gon: fotoğraftan ya da yazarak eklenmiş para gönderimi
+const elGon = (x) => { if (x.tutar <= 0 || !['gonderim', 'belirsiz', 'diger'].includes(x.kat)) return x; const g = Hesap.gonderim({cins: 'transfer', acik: x.firma}); return x.kat === 'gonderim' ? {...x, gon: g ? g.tur : 'kisi'} : g && /\p{L}/u.test(g.ad) && !/^Adı okunamayan/.test(g.ad) ? {...x, firma: g.ad, kat: 'gonderim', gon: g.tur} : x; };
+const elTum = bellekli(() => { const es = eslesme(); return hamEl().filter((x) => !es.has(x.belge)).map(elGon).map((x) => {
   if (!x.kart) return {...x, donem: donemOf(x.tarih)}; let d = x.donem || kartDonem(x.tarih); const e = ekstreler().find((q) => q.donem === d && (x.kart === '?' || q.banka === x.kart));
   // Kesim gününe yakın harcama bankaya geç yansır, sonraki döneme kalır.
   if (e && x.tarih <= e.bitis && gunFark(x.tarih, e.bitis) <= 4) { d = ekleAy(d, 1); return {...x, donem: d}; } return {...x, donem: d, yok: !!e && x.kart !== '?'};
@@ -467,7 +470,7 @@ function ozet(v) {
   const gr = grupla(v.r, (x) => x.kat), lim = new Map((ayarlar().limitler || []).map((l) => [l.kat, l.tutar]));
   const bel = grupla(v.r.filter((x) => x.kat === 'belirsiz'), (x) => x.firma), enb = Math.max(1, ...gr.map((g) => g.t));
   const rs = RS.acik(v.donem), kiy = AN.kiyas(v.donem + '|kat'), art = new Map(kiy.n ? kiy.l.filter((x) => x.f >= 300 && x.o > 0 && x.f / x.o >= 0.25).map((x) => [x.ad, x]) : []);
-  const kis = gr.length > 6 && !G.hepsi ? gr.slice(0, 5) : gr, dik = (sinif, im, b, m, git) => h('button', {class: 'dks ' + sinif, onclick: git}, h('i', {'aria-hidden': 'true'}, im), h('span', {}, h('b', {}, b), h('span', {class: 'mut kk'}, m)), ik(IK.sag));
+  const kis = gr.length > 6 && !G.hepsi ? gr.filter((x, i) => i < 5 || x.ad === 'gonderim') : gr, dik = (sinif, im, b, m, git) => h('button', {class: 'dks ' + sinif, onclick: git}, h('i', {'aria-hidden': 'true'}, im), h('span', {}, h('b', {}, b), h('span', {class: 'mut kk'}, m)), ik(IK.sag));
   const onde = HK.onde(v), ftr = RS.faturaOzet(v.donem);
   return [
     onde && HK.giris(v),
@@ -477,7 +480,7 @@ function ozet(v) {
       const l = lim.get(g.ad), firma = new Set(g.r.map((x) => x.firma)).size, a = art.get(g.ad);
       return satir({kat: g.ad, ad: ad(g.ad), alt: l ? (g.t > l ? `Limit ${tl(g.t - l)} TL aşıldı` : `Kalan limit ${tl(l - g.t)} TL`) : a ? h('span', {class: 'artk'}, `Ortalamadan ${yuz(a.f / a.o)} fazla`) : g.ad === 'kredi' ? `${firma} kredi` : `${firma} işyeri${g.k ? `, ${g.k} işlem` : ''}`, t: g.t, yan: yuz(g.t / (v.toplam || 1)), oran: l ? g.t / l : g.t / enb, git: () => katAc(g.ad)});
     })), gr.length > kis.length && h('button', {class: 'dug sa', onclick: () => { G.hepsi = true; ciz(); }}, `Diğer ${gr.length - kis.length} kategoriyi göster`), G.hepsi && gr.length > 6 && h('button', {class: 'dug sa', onclick: () => { G.hepsi = false; ciz(); }}, 'Daha az göster')),
-    gonBolum(v), ayrintiBolum(v, onde),
+    !gr.some((x) => x.ad === 'gonderim') && gonBolum(v), ayrintiBolum(v, onde),
   ];
 }
 // Ana ekranda yer kaplamayan bölümler tek listede durur; dokununca kendi penceresinde açılır.
@@ -566,7 +569,8 @@ function katPanel(v) {
   const alan = h('input', {inputmode: 'numeric', value: lim ? ham(lim.tutar) : '', placeholder: 'Örn. 10.000', 'aria-label': 'Aylık limit, TL'});
   return [
     AN.katCumle(v, G.kat) || on && v.e && ayVeri(on).e && h('p', {}, h('b', {}, Math.abs(fark) < 1 ? 'Önceki dönemle aynı.' : fark > 0 ? `Önceki döneme göre ${tl(fark)} TL artış.` : `Önceki döneme göre ${tl(-fark)} TL azalış.`), ` ${ayAd(on)} toplamı: ${tl(ot)} TL.`),
-    gr.length > 0 && h('section', {class: 'bol'}, h('h2', {}, 'İşyerleri'), h('div', {}, gr.map((g) => satir({kat: G.kat, ad: g.ad, isr: RS.isaret(G.ay).f.has(g.ad), alt: g.k ? `${g.k} işlem` : turAd(g.r[0]), t: g.t, yan: yuz(g.t / (t || 1)), oran: g.t / enb, git: () => firmaAc(g.ad)})))),
+    G.kat === 'gonderim' && gonBolum(v, true),
+    gr.length > 0 && h('section', {class: 'bol'}, h('h2', {}, G.kat === 'gonderim' ? 'Alıcılar' : 'İşyerleri'), h('div', {}, gr.map((g) => satir({kat: G.kat, ad: g.ad, isr: RS.isaret(G.ay).f.has(g.ad), alt: g.k ? `${g.k} işlem` : turAd(g.r[0]), t: g.t, yan: yuz(g.t / (t || 1)), oran: g.t / enb, git: () => firmaAc(g.ad)})))),
     G.kat === 'belirsiz' ? h('button', {class: 'dug', onclick: () => tanit(gr)}, 'Kategorileri belirle')
       : h('form', {class: 'kutu', onsubmit: (e) => { e.preventDefault(); const n = para(alan.value) || 0; kaydet('ayarlar', {...ayarlar(), limitler: [...(ayarlar().limitler || []).filter((l) => l.kat !== G.kat), ...(n ? [{kat: G.kat, tutar: n}] : [])]}); tost(n ? 'Limit kaydedildi.' : 'Limit kaldırıldı.'); }},
         h('b', {}, 'Aylık kategori limiti'), lim && h('span', {class: 'mut kk'}, t > lim.tutar ? `Limit ${tl(t - lim.tutar)} TL aşıldı.` : `Limit kullanımı ${yuz(t / lim.tutar)}.`), h('div', {class: 'al'}, alan), h('button', {class: 'dug'}, 'Kaydet')),
@@ -786,11 +790,12 @@ function favKat() {
   const n = new Map(); kartSatirlari().forEach((x) => { if (!['belirsiz', 'kredi'].includes(x.kat)) n.set(x.kat, (n.get(x.kat) || 0) + 1); });
   return [...new Set([...[...n].sort((a, b) => b[1] - a[1]).map(([k]) => k), 'yeme', 'market', 'alisveris', 'fatura'])].slice(0, 4);
 }
-const katSec = (secili, sec, belirsizde) => secici(Object.keys(KAT).filter((k) => k !== 'kredi' && (belirsizde || k !== 'belirsiz')).map((k) => ({k, ad: ad(k), renk: renk(k), ikon: sim(k)})), favKat(), secili, sec, 'Tüm kategoriler', (l) => { kaydet('ayarlar', {...ayarlar(), favori: l}); tost('Favoriler kaydedildi.'); });
+const katSec = (secili, sec, belirsizde) => secici(Object.keys(KAT).filter((k) => k !== 'kredi' && (belirsizde || k !== 'belirsiz')).map((k) => ({k, ad: k === 'gonderim' ? KISA[k] : ad(k), renk: renk(k), ikon: sim(k)})), favKat(), secili, sec, 'Tüm kategoriler', (l) => { kaydet('ayarlar', {...ayarlar(), favori: l}); tost('Favoriler kaydedildi.'); });
 function firmaAc(f, geri) {
   const tum = donemler().map(ayVeri).flatMap((m) => m.r.filter((x) => x.firma === f)).sort((a, b) => a.tarih < b.tarih ? 1 : -1), bu = ayVeri(G.ay).r.filter((x) => x.firma === f).sort((a, b) => a.tarih < b.tarih ? 1 : -1), r = bu.length ? bu : tum; if (!r.length) { kapat(); return; }
   if (r[0].tur === 'kredi') { krediAc(r[0].belge); return; }
   if (r[0].tur === 'sabit') { YK.sabitAc(kapat); return; }
+  if (r[0].gon) { aliciAc(gonK(f), geri); return; }
   const rk = (RS.isaret(G.ay).f.get(f) || []);
   const t = top_(r), n = kez(r), eski = r[0].kat, onceki_ = bu.length ? tum.filter((x) => !bu.includes(x)) : [], yil = (x) => gunAd(x.tarih) + (x.tarih.slice(0, 4) !== bugun().slice(0, 4) ? ' ' + x.tarih.slice(0, 4) : ''), aylik = donemler().slice(-6).map((d) => [d, top_(ayVeri(d).r.filter((x) => x.firma === f))]), enb = Math.max(1, ...aylik.map((x) => x[1]));
   const kayit = (x) => h('div', {class: RS.isaret(G.ay).m.has(x.id) ? 'isr' : ''}, h('span', {}, yil(x), turAd(x) && h('span', {class: 'mut kk', st: {display: 'block'}}, turAd(x)), x.not && h('span', {class: 'mut kk', st: {display: 'block'}}, x.not)), h('b', {}, tl(x.tutar, 2)),
@@ -826,20 +831,20 @@ function tanit(l) {
 }
 const para = (m, b = 2) => { let t = String(m).replace(/[^\d.,]/g, ''); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); const n = Number(t); return t && isFinite(n) ? Math.round(n * 10 ** b) / 10 ** b : null; };
 
-// ---------- Hesap gönderimleri ----------
+// ---------- Gönderilenler ----------
 const gonFis = (t, buyuk) => h('span', {class: 'fis', st: {'--k': renk(t === 'kira' ? 'ev' : t === 'kurum' ? 'kuyum' : t === 'aile' ? 'saglik' : t === 'kendi' ? 'belirsiz' : 'gonderim')}}, buyuk ? h('b', {}, buyuk) : ik(GON[t][1]));
 const gonGrup = (l) => Object.keys(GON).map((t) => { const r = l.filter((x) => x.g.tur === t); return {t, r, top: top_(r), kisi: new Set(r.map((x) => x.anahtar)).size}; }).filter((x) => x.r.length);
 const gonDurum = (r) => { const n = r.filter((x) => x.sayi).length; return n === r.length ? 'Harcama' : n ? `${n} harcama` : 'Dahil değil'; };
 const gonAlt = (x) => x.t === 'kendi' ? `${x.r.length} aktarım, harcama sayılmaz` : `${x.kisi} alıcı, ${x.r.length} gönderim`;
 const gonCubuk = (g, t) => h('div', {class: 'gcb', 'aria-hidden': 'true'}, g.map((x) => h('i', {st: {'--k': renk(x.t === 'kira' ? 'ev' : x.t === 'kurum' ? 'kuyum' : x.t === 'aile' ? 'saglik' : 'gonderim'), flex: `${Math.max(0.03, x.top / t)} 1 0`}})));
-function gonBolum(v) {
+function gonBolum(v, ic) {
   const l = gonderimler(v.donem), dis = l.filter((x) => x.g.tur !== 'kendi'), g = gonGrup(l), t = top_(dis), sy = top_(dis.filter((x) => x.sayi)); if (!l.length) return null;
-  return h('section', {class: 'bol'}, h('h2', {}, 'Hesap gönderimleri'), h('div', {class: 'gnk'}, dis.length > 0 && h('div', {class: 'ono'}, h('strong', {}, `${tl(t)} TL`), h('span', {class: 'mut kk'}, sy >= t ? 'Tamamı aylık harcamanıza dahil' : sy > 0 ? `${tl(sy)} TL’si aylık harcamanıza dahil` : 'Aylık harcamanıza dahil değil')), dis.length > 0 && gonCubuk(g.filter((x) => x.t !== 'kendi'), t),
+  return h('section', {class: 'bol'}, h('h2', {}, ic ? 'Gruplar' : 'Gönderilenler'), h('div', {class: 'gnk'}, dis.length > 0 && !(ic && sy >= t) && h('div', {class: 'ono'}, h('strong', {}, `${tl(t)} TL`), h('span', {class: 'mut kk'}, sy >= t ? 'Tamamı aylık harcamanıza dahil' : sy > 0 ? `${tl(sy)} TL’si aylık harcamanıza dahil` : 'Aylık harcamanıza dahil değil')), dis.length > 0 && gonCubuk(g.filter((x) => x.t !== 'kendi'), t),
     h('div', {}, g.map((x) => h('button', {class: 'sat', onclick: () => gonAc(v.donem, x.t)}, gonFis(x.t), h('span', {}, h('b', {}, GON[x.t][0]), h('span', {class: 'mut kk'}, gonAlt(x))), h('span', {class: 'sag'}, h('b', {}, tl(x.top)), h('span', {class: 'mut kk'}, x.t === 'kendi' ? '' : '%' + Math.round(x.top / t * 100))))))));
 }
 function gonAc(d, t) {
   const l = gonderimler(d), g = gonGrup(l); if (!g.length) { kapat(); return; } if (t && !g.some((x) => x.t === t)) t = null; const s = t ? l.filter((x) => x.g.tur === t) : l.filter((x) => x.g.tur !== 'kendi' || g.length === 1), al = grupla(s, (x) => x.anahtar);
-  pencere([h('h2', {}, 'Hesap gönderimleri'), h('span', {}, ayAd(d)), h('span', {class: 'bu'}, `${tl(top_(s), 2)} TL`)], [
+  pencere([h('h2', {}, 'Gönderilenler'), h('span', {}, ayAd(d)), h('span', {class: 'bu'}, `${tl(top_(s), 2)} TL`)], [
     g.length > 1 && h('div', {class: 'hap duz'}, [[null, 'Hepsi'], ...g.map((x) => [x.t, GON[x.t][0]])].map(([k, a]) => h('button', {type: 'button', 'aria-pressed': String(k === t), onclick: () => gonAc(d, k)}, a))),
     h('div', {}, al.map((a) => { const q = a.r[0].g; return h('button', {class: 'sat', onclick: () => aliciAc(a.ad, () => gonAc(d, t))}, gonFis(q.tur, q.tur === 'kendi' ? null : q.ad.slice(0, 1).toLocaleUpperCase('tr')), h('span', {}, h('b', {}, q.ad), h('span', {class: 'mut kk'}, `${a.r.length > 1 ? `${a.r.length} gönderim, son ` : ''}${gunAd(a.r[0].tarih)}`)), h('span', {class: 'sag'}, h('b', {}, tl(a.t)), h('span', {class: 'mut kk'}, gonDurum(a.r)))); })),
     h('p', {class: 'mut kk'}, 'Alıcıya dokunarak grubunu değiştirin ya da harcama sayın.')]);
@@ -851,16 +856,17 @@ async function gonKarar(k, y) {
   await kaydet('ayarlar', {...ayarlar(), gonderim: yeni}, true); for (const [id, i] of bel) await kaydet(id, {...D.belgeler.get(id), islemler: i}, true); ciz();
 }
 // Yeni yüklenen dosyada daha önce verilen alıcı kararlarını uygular.
-const gonUygula = (e) => e.islemler.forEach((x) => { const g = x.tutar > 0 && !x.elle && gonBul(x); if (!g) return; const a = gonAyar(g.ad); if (a.say === true) delete x.dis; else if (a.say === false && !x.dis) x.dis = 'transfer'; });
+const gonUygula = (e) => e.islemler.forEach((x) => { const g = x.tutar > 0 && !x.elle && gonBul(x); if (!g) return; const a = gonAyar(g.ad); if (a.say === true) delete x.dis; else if (a.say === false && !x.dis) { x.dis = 'transfer'; x.elle = true; } });
 function aliciAc(k, geri) {
   const r = gonderimler().filter((x) => x.anahtar === k); if (!r.length) { kapat(); return; } const {ad: a, tur: t} = r[0].g, bu = r.filter((x) => x.donem === G.ay), son = donemler().slice(-6).map((d) => [d, top_(r.filter((x) => x.donem === d))]), enb = Math.max(1, ...son.map((x) => x[1])), sy = r.filter((x) => x.sayi).length;
-  const kayit = (x) => h('div', {}, h('span', {}, gunAd(x.tarih) + (x.tarih.slice(0, 4) !== bugun().slice(0, 4) ? ' ' + x.tarih.slice(0, 4) : ''), h('span', {class: 'mut kk', st: {display: 'block', 'overflow-wrap': 'anywhere'}}, [x.bnk, x.acik].filter(Boolean).join(', '))), h('b', {}, tl(x.tutar, 2)));
-  pencere([h('h2', {}, a), h('span', {}, `Hesap gönderimleri, ${GON[t][0].toLocaleLowerCase('tr')}`), h('span', {class: 'bu'}, `${tl(top_(r), 2)} TL`)], [
+  const kayit = (x) => h('div', {}, h('span', {}, gunAd(x.tarih) + (x.tarih.slice(0, 4) !== bugun().slice(0, 4) ? ' ' + x.tarih.slice(0, 4) : ''), h('span', {class: 'mut kk', st: {display: 'block', 'overflow-wrap': 'anywhere'}}, [x.bnk, x.acik].filter(Boolean).join(', '))), h('b', {}, tl(x.tutar, 2)), x.tip === 'el' && h('span', {class: 'eld'}, h('button', {class: 'yu', 'aria-label': 'Gönderimi düzenle', onclick: () => pencere([h('h2', {}, 'Gönderimi düzenle')], elForm({...D.belgeler.get(x.belge), belge: x.belge}), null, () => aliciAc(k, geri))}, ik(IK.kalem)), h('button', {class: 'yu', 'aria-label': 'Gönderimi sil', onclick: async () => { if (!await sor('Gönderim silinsin mi?', `${a}, ${gunAd(x.tarih)}, ${tl(x.tutar, 2)} TL`, 'Sil')) return; const b = D.belgeler.get(x.belge); await kaydet(x.belge, null); aliciAc(k, geri); tost('Gönderim silindi.', () => kaydet(x.belge, b)); }}, ik(IK.cop))));
+  pencere([h('h2', {}, a), h('span', {}, `Gönderilenler, ${GON[t][0].toLocaleLowerCase('tr')}`), h('span', {class: 'bu'}, `${tl(top_(r), 2)} TL`)], [
     h('div', {class: 'uc'}, h('div', {}, h('b', {}, String(r.length)), 'gönderim'), h('div', {}, h('b', {}, tl(top_(r) / r.length)), 'ortalama TL'), h('div', {}, h('b', {}, tl(top_(bu))), `${AYLAR[+G.ay.slice(5) - 1]}, TL`)),
     h('div', {class: 'grp ayt'}, h('div', {}, anahtarA('limit', 'Harcama say', t === 'kendi' ? 'Paranız sizde kaldığı için sayılmaması önerilir' : sy && sy < r.length ? `Şu an ${r.length} gönderimden ${sy} tanesi sayılıyor` : 'Bu alıcının bütün gönderimlerine uygulanır', sy === r.length, async (x) => { await gonKarar(k, {say: x}); aliciAc(k, geri); tost(x ? 'Gönderimler harcamaya eklendi.' : 'Gönderimler harcamadan çıkarıldı.'); }))),
     r[0].cins !== 'virman' && h('section', {class: 'bol'}, h('h2', {}, 'Grup'), h('div', {class: 'hap duz'}, Object.keys(GON).map((q) => h('button', {type: 'button', 'aria-pressed': String(q === t), onclick: async () => { if (q === t) return; await gonKarar(k, {t: q, ...(q === 'kendi' ? {say: false} : {})}); aliciAc(k, geri); tost(`${a}: ${GON[q][0]}`); }}, GON[q][0])))),
     son.filter((x) => x[1] > 0).length > 1 && h('section', {class: 'bol'}, h('h2', {}, 'Aylara göre'), h('div', {class: 'kst fst'}, son.map(([d, x], i) => h('div', {class: d === G.ay ? 'bu' : ''}, h('b', {}, x > 0 ? kisa(x) : '–'), h('i', {st: {'--h': Math.max(3, x / enb * 84) + 'px', '--n': i}}), h('span', {}, AYLAR[+d.slice(5) - 1].slice(0, 3)))))),
     h('section', {class: 'bol'}, h('h2', {}, 'Gönderimler'), h('div', {class: 'zam', st: {'--k': renk('gonderim')}}, r.slice(0, 80).map(kayit))),
+    r[0].cins !== 'virman' && h('section', {class: 'bol'}, h('h2', {}, 'Kategori'), katSec(kural().get(a) || 'gonderim', (q) => { kategoriYaz(a, q); aliciAc(k, geri); tost(`Kategori güncellendi: ${ad(q)}`); })),
   ], 'gonderim', geri);
 }
 
@@ -901,10 +907,10 @@ function ekstreId(e, once = []) {
 // ---------- Hesap hareketleri ----------
 const hesapTop = (e) => { const c = hesapAyni(e.islemler, e.donem || ''), l = e.islemler.filter((x) => !x.dis && !c.has(x.id)); return {t: top_(l), n: l.length, l}; };
 const HGR = {
-  transfer: ['Başkalarına gönderilen para', 'Havale, EFT ve FAST. Harcama olanları işaretleyin.'], nakit: ['ATM’den çekilen nakit', 'Nakit harcamalarınızı elle ekliyorsanız kapatın, iki kez sayılmasın.'],
+  transfer: ['Gönderilenler', 'Havale, EFT ve FAST. Harcama saymak istemediklerinizi kapatın.'], nakit: ['ATM’den çekilen nakit', 'Nakit harcamalarınızı elle ekliyorsanız kapatın, iki kez sayılmasın.'],
   odeme: ['Kredi kartı ödemeleri', 'Kart harcamalarınız kart ekstresinden geldiği için sayılmaz.'], virman: ['Kendi hesaplarınız arası', 'Paranız sizde kaldığı için sayılmaz.'], yatirim: ['Yatırım, altın ve döviz alımı', 'Birikim sayıldığı için harcamaya eklenmez.'],
   gider: ['Kart, fatura ve taksitler', 'Banka kartıyla ödemeler, faturalar, kredi taksitleri ve banka ücretleri.'], gelen: ['Hesaba gelen para', 'Harcama değildir, yalnız bilgi içindir.']};
-const hGrup = (x) => ['gelen', 'maas'].includes(x.cins) ? 'gelen' : HGR[x.cins] ? x.cins : 'gider';
+const hGrup = (x) => ['gelen', 'maas'].includes(x.cins) ? 'gelen' : HGR[x.cins] ? x.cins : x.tutar > 0 && gonBul(x) ? 'transfer' : 'gider';
 // Satırların harcama sayılıp sayılmayacağı grup grup ya da tek tek seçilir. degis: her değişiklikten sonra çağrılır.
 function hesapGruplar(al, degis) {
   const kap = h('div', {class: 'hgk'}), acikG = new Set();
@@ -1036,7 +1042,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '10.7';
+const SURUM = '10.8';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };

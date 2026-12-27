@@ -12,7 +12,7 @@ window.Yukle = (c) => {
   function hizliForm() {
     const kap = h('div', {class: 'bol', st: {gap: '18px'}}); let odeme = yerel.al('odemeT') === 'nakit' ? 'nakit' : 'kart';
     const od = iki([['kart', 'Kartla ödendi'], ['nakit', 'Nakit']], odeme, (x) => { odeme = x; yerel.yaz('odemeT', x); }, 'Ödeme türü'), on = h('div', {class: 'hzo', role: 'status'}), gir = h('input', {id: 'hYaz', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', placeholder: 'Örn. Migros 450', 'aria-label': 'Harcamayı yazın, örneğin Migros 450', oninput: () => goz()}), dg = h('button', {class: 'dug', type: 'submit', disabled: true}, 'Ekle');
-    const coz = () => O.hizli(gir.value).map((x) => ({...x, kat: x.firma ? kat_(x) : 'belirsiz'}));
+    const coz = () => O.hizli(gir.value).map((x) => { const gn = /(^|\s)(havale|eft|g[oö]nder\p{L}*|yollad\p{L}*)(?=\s|$)/iu.test(x.ham) && window.Hesap.gonderim({cins: 'transfer', acik: 'havale ' + x.ham.replace(/[’']\p{L}+/gu, '')}), t = gn && !/^Adı okunamayan/.test(gn.ad); return {...x, ...(t ? {firma: gn.ad} : {}), kat: t ? kural().get(gn.ad) || 'gonderim' : x.firma ? kat_(x) : 'belirsiz'}; });
     function goz() { const l = gir.value.trim() ? coz() : []; dg.disabled = !l.length || l.some((x) => !x.tutar || !x.firma); od.hidden = on.hidden = !l.length; on.replaceChildren(...l.map((x) => x.tutar && x.firma ? h('span', {class: 'hzs'}, fis(x.kat), h('span', {}, h('b', {}, x.firma), h('span', {class: 'mut kk'}, `${ad(x.kat)}, ${x.tarih === bugun() ? 'bugün' : gunAd(x.tarih)}`)), h('b', {}, `${ham(x.tutar, x.tutar % 1 ? 2 : 0)} TL`)) : h('span', {class: 'mut kk'}, x.tutar ? 'İşyerini de yazın.' : `“${x.ham}” için tutarı da yazın.`))); }
     const dosya = h('input', {type: 'file', accept: 'image/*,application/pdf,.pdf,.xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', multiple: true, 'aria-label': 'Dosya veya fotoğraf seçin', onchange: () => dosyalar([...dosya.files])});
     const git = (ikon, a, b, f) => h('button', {class: 'ayr', type: 'button', onclick: f}, h('i', {class: 'ai'}, ik(ikon)), h('span', {}, a, h('small', {}, b)), h('span', {class: 'dgr'}), ik(IK.sag));
@@ -63,13 +63,13 @@ window.Yukle = (c) => {
   }
 
   // ---------- Onay ekranı ----------
-  const NEDEN = {gelen: 'Hesaba gelen para', odeme: 'Kart borcu ödemesi', transfer: 'Para transferi', iade: 'İade, harcamadan düşülür'};
+  const NEDEN = {gelen: 'Hesaba gelen para', odeme: 'Kart borcu ödemesi', transfer: 'Kendi hesaplarınız arası', iade: 'İade, harcamadan düşülür'};
   function onay(listeler, o) {
     const {l, tekrar} = O.birlestir(listeler), eski = [...kartSatirlari().map((x) => ({tarih: x.tarih, tutar: x.tutar, firma: x.firma})), ...hamEl().map((x) => ({tarih: x.tarih, tutar: x.tutar, firma: x.firma}))];
     let banka = yerel.al('sonBanka') || 'isbank', tur = o.kaynak || (yerel.al('sonTur') === 'hesap' ? 'hesap' : 'kart'); if (!Ekstre.BANKA[banka]) banka = 'isbank';
     const L = l.map((x, i) => {
-      const y = {...x, i, oto: null, kat: x.kat}; if (x.tutar != null && x.tur === 'iade') y.tutar = -Math.abs(x.tutar); y.kat = y.oto = kat_(x); if (!y.tarih) { y.tarih = bugun(); y.kon.tarih = true; }
-      const e = x.tutar != null ? eski.findIndex((q) => O.ayni({...q, kon: null}, {tutar: y.tutar, tarih: y.tarih, firma: y.firma, kon: null})) : -1; if (e >= 0) { eski.splice(e, 1); y.neden = 'Zaten kayıtlı'; } else if (NEDEN[x.tur]) y.neden = NEDEN[x.tur];
+      const y = {...x, i, oto: null, kat: x.kat}; if (x.tutar != null && x.tur === 'iade') y.tutar = -Math.abs(x.tutar); const gn = x.tur === 'transfer' && !/v[iİ]rman/i.test(x.ham || '') && x.tutar > 0 && window.Hesap.gonderim({cins: 'transfer', acik: x.ham || x.firma}); if (gn) { y.firma = gn.ad; y.kat = y.oto = kural().get(gn.ad) || 'gonderim'; } else y.kat = y.oto = kat_(x); if (!y.tarih) { y.tarih = bugun(); y.kon.tarih = true; }
+      const e = x.tutar != null ? eski.findIndex((q) => O.ayni({...q, kon: null}, {tutar: y.tutar, tarih: y.tarih, firma: y.firma, kon: null})) : -1; if (e >= 0) { eski.splice(e, 1); y.neden = 'Zaten kayıtlı'; } else if (NEDEN[x.tur] && !gn) y.neden = NEDEN[x.tur];
       y.sec = !(y.neden && x.tur !== 'iade') && e < 0 && y.tutar != null; const kn = [y.tutar == null ? 'tutar okunamadı' : x.kon.tutar && 'tutar', x.kon.tarih && 'tarih', x.kon.ad && 'işyeri'].filter(Boolean); if (e < 0 && !(y.neden && x.tur !== 'iade') && kn.length) { y.uyari = y.tutar == null ? 'Tutar okunamadı, yazın' : x.kon.tutar ? 'Tutar doğru mu? Doğruysa işaretleyin' : `Kontrol edin: ${kn.join(', ')}`; if (x.kon.tutar) y.sec = false; } return y;
     });
     const uy = L.filter((x) => x.uyari), iyi = L.filter((x) => !x.uyari && x.sec), dis = L.filter((x) => !x.uyari && !x.sec), ozet = h('div', {class: 'ono'}), dg = h('button', {class: 'dug yap', type: 'button', onclick: kaydetHepsi});
@@ -101,7 +101,7 @@ window.Yukle = (c) => {
     const blk = (b, z) => z.length > 0 && h('section', {class: 'bol'}, h('h3', {}, b), h('div', {class: 'grl'}, z.map(satir))); topla();
     pencere([Bilgi(h('h2', {}, 'Okunan harcamalar'), 'Ekstresini sonradan yüklerseniz aynı harcamalar iki kez sayılmaz.'), h('span', {}, 'Düzeltmek için satıra dokunun')], [ozet, o.not && h('p', {class: 'kk', st: {color: 'var(--bad)'}}, o.not),
       h('div', {class: 'gkb_'}, h('label', {class: 'al'}, 'Banka', sc), h('div', {class: 'al'}, 'Kaynak', iki([['kart', 'Kart'], ['hesap', 'Hesap']], tur, (x) => { tur = x; }, 'Kaynak'))),
-      blk('Kontrol edin', uy), blk(uy.length ? 'Diğer harcamalar' : 'Eklenecekler', iyi), dis.length > 0 && h('details', {class: 'dty', open: !uy.length && !iyi.length}, h('summary', {}, `Eklenmeyecek ${dis.length} işlem`), h('p', {class: 'mut kk'}, 'Zaten kayıtlı olanlar, gelen paralar ve transferler. İstediğinizi işaretleyin.'), h('div', {class: 'grl'}, dis.map(satir))),
+      blk('Kontrol edin', uy), blk(uy.length ? 'Diğer harcamalar' : 'Eklenecekler', iyi), dis.length > 0 && h('details', {class: 'dty', open: !uy.length && !iyi.length}, h('summary', {}, `Eklenmeyecek ${dis.length} işlem`), h('p', {class: 'mut kk'}, 'Zaten kayıtlı olanlar ve gelen paralar. İstediğinizi işaretleyin.'), h('div', {class: 'grl'}, dis.map(satir))),
       dg]);
   }
 
