@@ -47,11 +47,11 @@ window.Tema = (() => {
   const PAR = [80, 66, 87, 59, 75, 92, 63, 84, 70, 57, 89, 73, 61, 78, 68, 86, 64]; // komşu kategoriler ayrışsın
   const NOEL = ['#ffd15e', '#ff8a80', '#8fd6a0', '#f4f1e6', '#7cc3a6', '#ffb35c', '#ffc4bd', '#cfe8b5', '#e7c27d', '#9adbd2', '#f7a08f', '#dfe9e4', '#b9dc8c', '#ffe3a3', '#f2b8c0', '#a9d0bf', '#e9d9c0'];
   // Kilim ve çini boyaları: altın sarısı, turkuaz, krem, kiremit, çini mavisi, zeytin.
-  const KILIM = ['#f6c65b', '#ffb3a7', '#6fd0ca', '#fbeedb', '#f0a35e', '#9cc8f0', '#ff9b8e', '#c4d88a', '#e8cfa6', '#8fd9c0', '#ffd9a0', '#d8e6f2', '#f4b6c0', '#b9cfa0', '#efd9b8', '#a9d6e5', '#f7d488'];
+  const KILIM = ['#f6c65b', '#ffb3a7', '#6fd0ca', '#fbeedb', '#f0a35e', '#9cc8f0', '#ff9b8e', '#c4d88a', '#e8cfa6', '#8fd9c0', '#ffd9a0', '#d8e6f2', '#f4b6c0', '#b9cfa0', '#efd9b8', '#a9d6e5', '#f7d488', '#d998d9'];
   // Mat baskı mürekkepleri. Sıra KAT ile aynıdır: her kategorinin rengi sabittir, ton ve açıklık farkıyla renk körlüğünde de ayrışır.
-  const BANKNOT = ['#995425', '#6a1d2d', '#d7bc66', '#482b6c', '#597e62', '#4c6fb0', '#025f6d', '#6aa9b8', '#e18a79', '#8a5a8f', '#8a6d45', '#828dd7', '#2f7d6b', '#cba3a8', '#6f7433', '#c3b8a4', '#a1adb5'];
+  const BANKNOT = ['#995425', '#6a1d2d', '#d7bc66', '#482b6c', '#597e62', '#4c6fb0', '#025f6d', '#6aa9b8', '#e18a79', '#8a5a8f', '#8a6d45', '#828dd7', '#2f7d6b', '#cba3a8', '#6f7433', '#c3b8a4', '#a1adb5', '#8c9a62'];
   // Mat oyuncak plastiği renkleri; sıra KAT ile aynıdır.
-  const TUGLA = ['#e58a3c', '#e79ab8', '#f0c143', '#b7a0dc', '#93c25a', '#95cbee', '#c23d33', '#45b3ae', '#f2eee3', '#a54b86', '#d9bf8a', '#c5cbd1', '#a2dcc2', '#dca680', '#b0ad5c', '#9a6545', '#9fa8b1'];
+  const TUGLA = ['#e58a3c', '#e79ab8', '#f0c143', '#b7a0dc', '#93c25a', '#95cbee', '#c23d33', '#45b3ae', '#f2eee3', '#a54b86', '#d9bf8a', '#c5cbd1', '#a2dcc2', '#dca680', '#b0ad5c', '#9a6545', '#9fa8b1', '#3f8c3f'];
   // Birikim rengi verilmemişse ana renge yakın ama belirgin biçimde farklı bir renk seçilir.
   function ikinciRenk(t) { const [a, b, l] = hsl(t.hero); if (t.duzen === 'gri' || b < 12) return den(a, b, l > 45 ? l - 20 : l + 15); const y = (a + 42) % 360; return den(y > 46 && y < 82 ? a - 42 : y, b * 0.95, l); }
   const birikimi = (t) => { const x = t.hero2 || ikinciRenk(t); return {...t, hero: x, hero2: x, act: t.act2 || t.act, ikinci: true}; };

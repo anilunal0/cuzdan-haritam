@@ -81,6 +81,18 @@
     // Marka geçen parça önceliklidir, yoksa ilk anlamlı parça
     const m = l.find((x) => Sinif.bul(x)[2] === 'marka'); return (m || (t === 'transfer' ? l.filter((x) => !/bankas|bank\b/i.test(katla(x)))[0] : null) || l[0] || '').slice(0, 60);
   }
+  // ---------- Hesaptan gönderilen para ----------
+  // Alıcı adını ve gönderim türünü açıklamadan bulur; gönderim olmayan satırda null döner. Türler: kisi, kira, kurum, kendi
+  const TRANSFER = /\b(eft|fast|havale|hvl|swift|kolas|kolay adres|para (transfer|gonder)\w*|giden (transfer|para)|gonderilen|transfer)\b/, KURUM = /\b(a\.? ?s|ltd|limited|sti|anonim|tic|ticaret|san|sanayi|holding|koop\w*|vakf\w*|vakif|dernek\w*|dernegi|belediye\w*|bakanlig\w*|mudurlug\w*|baskanlig\w*|universite\w*|okul\w*|kolej\w*|kurs\w*|kres\w*|sigorta\w*|eczane\w*|market\w*|otel\w*|hastane\w*|klinig?\w*|noter\w*|avukatlik|insaat|gida|otomotiv|turizm|magaza\w*|sendika\w*|odasi|birlig\w*)\b/;
+  const AMAC = /^(kira\w*|aidat\w*|bedel\w*|borc\w*|icin|ucret\w*|odeme\w*|harclik\w*|hediye\w*|yardim\w*|masraf\w*|taksit\w*|depozito\w*|ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik|ayi|ay|yemek|alisveris|para\w*|bireysel|diger|konut|isyeri|daire\w*|no|blok|kat|\d+)$/;
+  const GON_GENEL = /^(gonder\w*|yapilan|yolla\w*|alici\w*|aciklama\w*|ref\w*|kolas|kolay|adres\w*|int|hvl|swift|mbl|mob|sorgu|fis|tl|try|tutar\w*|adi|soyadi|unvan\w*|sn|sayin|iban\w*|cep|bireysel|kisi\w*)$/, BANKA = /^(\w*bank|garanti|bbva|ziraat|akbank|qnb|enpara|papara|teb|ing|kuveyt|albaraka|odea|hsbc|isbank|turkiye|tcziraat|bankasi)$/;
+  function gonderim(x) {
+    const {katla} = yar(), d = katla(x.acik || x.ham || ''); if (!['transfer', 'virman', 'alis'].includes(x.cins) || x.cins !== 'virman' && !TRANSFER.test(d)) return null; if (x.cins === 'virman') return {tur: 'kendi', ad: 'Kendi hesaplarınız', not: x.acik};
+    // Ad: genel ve amaç bildiren sözcükler ayıklandıktan sonra kalan, en az iki sözcüklü ilk parça
+    const P = temizle(x.acik || '').split(/\s{2,}|\s*[-–—,;|/:]\s*/).map((p) => { const w = p.trim().split(/\s+/).filter(Boolean), g = (q) => { const k = katla(q).replace(/[^a-z0-9]/g, ''); return GENEL.has(k) || GON_GENEL.test(k) || !/\p{L}/u.test(q); }; while (w.length && g(w[0])) w.shift(); const i = w.findIndex((q, j) => { const k = katla(q).replace(/[^a-z0-9]/g, ''); return j > 0 && !KURUM.test(katla(w.slice(j).join(' '))) && (KURUM.test(katla(w[j - 1])) || AMAC.test(k) || BANKA.test(k) || g(q) || (/^\p{Lu}{2,}$/u.test(w[0]) && /^\p{Ll}/u.test(q))); }); return {ad: (i > 0 ? w.slice(0, i) : w).slice(0, 5).join(' '), n: i > 0 ? i : w.length, amac: !w.length || AMAC.test(katla(w[0]).replace(/[^a-z0-9]/g, ''))}; }).filter((p) => /\p{L}{2}/u.test(p.ad) && !/\bbank(asi)?\b/.test(katla(p.ad)));
+    const s = P.find((p) => p.n > 1 && !p.amac) || P.find((p) => !p.amac), ad = s ? Sinif.baslik(s.ad) : 'Adı okunamayan alıcı', a = katla(ad);
+    const tur = /\bkira(si|m|miz)?\b|\baidat|apartman|site yonetim/.test(d) ? 'kira' : KURUM.test(a) || Sinif.bul(ad)[2] === 'marka' ? 'kurum' : 'kisi'; return {tur, ad, not: x.acik};
+  }
   const SABIT = {nakit: ['Nakit çekim', 'diger'], kredi: ['Kredi taksiti', 'kredi'], ucret: ['Banka ücreti', 'diger'], odeme: ['Kredi kartı ödemesi', 'diger'], virman: ['Kendi hesabınıza aktarım', 'diger'], yatirim: ['Yatırım', 'kuyum'], maas: ['Maaş', 'diger']};
   // dis: harcama sayılmayan satırın nedeni
   function kayit(tarih, tutar, yon, ham, katla) {
@@ -188,6 +200,6 @@
     const l = [...eski.islemler.filter((x) => x.tarih < a.bas || x.tarih > a.bitis), ...a.islemler.map((x) => { const y = kr_.get(x.id); if (!y || x.elle) return x; const {dis, ...z} = x; return {...z, elle: true, ...(y.dis ? {dis: y.dis} : {})}; })].sort((p, q) => p.tarih < q.tarih ? -1 : p.tarih > q.tarih ? 1 : 0);
     return {islemler: l, bas: eski.bas < a.bas ? eski.bas : a.bas, bitis: eski.bitis > a.bitis ? eski.bitis : a.bitis};
   }
-  const api = {coz, benzer, dosya, tabloCoz, csv, ayBol, birlestir, tur};
+  const api = {coz, benzer, dosya, tabloCoz, csv, ayBol, birlestir, tur, gonderim};
   if (node) module.exports = api; else kok.Hesap = api;
 })(typeof window === 'undefined' ? globalThis : window);

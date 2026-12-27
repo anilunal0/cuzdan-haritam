@@ -75,6 +75,6 @@
   // Yalın yazılmış marka adları: ekran görüntüsünde harfi yanlış okunan işyerini bulmak için
   const yalin = MARKALAR.flatMap((m) => m.r.map((r) => r.source.replace(/^\(\?:\^\| \)|^\^/, '').replace(/\(\?= \|\$\)$/, '')).filter((d) => /^[A-Z0-9 ]+$/.test(d)).map((d) => ({d, ad: m.ad, k: m.k})));
   const markalar = () => yalin, markaMi = (a) => bul(a)[2] === 'marka';
-  const api = {bul, benzer, duz, markalar, markaMi};
+  const api = {bul, benzer, duz, markalar, markaMi, baslik: (s) => baslik(iSec(s))};
   if (typeof module === 'object' && module.exports) module.exports = api; else kok.Sinif = api;
 })(this);

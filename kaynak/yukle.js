@@ -11,29 +11,29 @@ window.Yukle = (c) => {
   // ---------- Hızlı ekleme ----------
   function hizliForm() {
     const kap = h('div', {class: 'bol', st: {gap: '18px'}}); let odeme = yerel.al('odemeT') === 'nakit' ? 'nakit' : 'kart';
-    const on = h('div', {class: 'hzo', role: 'status'}), gir = h('input', {id: 'hYaz', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', placeholder: 'Migros 450', 'aria-label': 'Harcamayı yazın, örneğin Migros 450', oninput: () => goz()}), dg = h('button', {class: 'dug', type: 'submit', disabled: true}, 'Ekle');
+    const od = iki([['kart', 'Kartla ödendi'], ['nakit', 'Nakit']], odeme, (x) => { odeme = x; yerel.yaz('odemeT', x); }, 'Ödeme türü'), on = h('div', {class: 'hzo', role: 'status'}), gir = h('input', {id: 'hYaz', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', placeholder: 'Örn. Migros 450', 'aria-label': 'Harcamayı yazın, örneğin Migros 450', oninput: () => goz()}), dg = h('button', {class: 'dug', type: 'submit', disabled: true}, 'Ekle');
     const coz = () => O.hizli(gir.value).map((x) => ({...x, kat: x.firma ? kat_(x) : 'belirsiz'}));
-    function goz() { const l = gir.value.trim() ? coz() : []; dg.disabled = !l.length || l.some((x) => !x.tutar || !x.firma); on.replaceChildren(...(l.length ? l.map((x) => x.tutar && x.firma ? h('span', {class: 'hzs'}, fis(x.kat), h('span', {}, h('b', {}, x.firma), h('span', {class: 'mut kk'}, `${ad(x.kat)}, ${x.tarih === bugun() ? 'bugün' : gunAd(x.tarih)}`)), h('b', {}, `${ham(x.tutar, x.tutar % 1 ? 2 : 0)} TL`)) : h('span', {class: 'mut kk'}, x.tutar ? 'İşyerini de yazın.' : `“${x.ham}” için tutarı da yazın.`)) : [h('span', {class: 'mut kk'}, 'Birden fazlasını virgülle ayırın. Tarih de yazılabilir: “dün berber 300”.')])); }
-    const dosya = h('input', {type: 'file', accept: 'image/*,application/pdf,.pdf,.xlsx,.xls,.csv', multiple: true, 'aria-label': 'Ekran görüntüsü veya ekstre seçin', onchange: () => dosyalar([...dosya.files])});
+    function goz() { const l = gir.value.trim() ? coz() : []; dg.disabled = !l.length || l.some((x) => !x.tutar || !x.firma); od.hidden = on.hidden = !l.length; on.replaceChildren(...l.map((x) => x.tutar && x.firma ? h('span', {class: 'hzs'}, fis(x.kat), h('span', {}, h('b', {}, x.firma), h('span', {class: 'mut kk'}, `${ad(x.kat)}, ${x.tarih === bugun() ? 'bugün' : gunAd(x.tarih)}`)), h('b', {}, `${ham(x.tutar, x.tutar % 1 ? 2 : 0)} TL`)) : h('span', {class: 'mut kk'}, x.tutar ? 'İşyerini de yazın.' : `“${x.ham}” için tutarı da yazın.`))); }
+    const dosya = h('input', {type: 'file', accept: 'image/*,application/pdf,.pdf,.xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', multiple: true, 'aria-label': 'Dosya veya fotoğraf seçin', onchange: () => dosyalar([...dosya.files])});
+    const git = (ikon, a, b, f) => h('button', {class: 'ayr', type: 'button', onclick: f}, h('i', {class: 'ai'}, ik(ikon)), h('span', {}, a, h('small', {}, b)), h('span', {class: 'dgr'}), ik(IK.sag));
     bilinenler(); goz();
     kap.append(
-      h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IKN.gor)), h('b', {}, 'Ekran görüntüsü veya ekstre seçin'), h('span', {class: 'mut kk'}, 'Hareket listesinin görüntüleri, kart ekstresi veya hesap hareketleri dosyası'), dosya),
-      h('button', {class: 'dug sa', type: 'button', onclick: panodan}, ik(IKN.pano), 'Kopyaladığım görüntüyü kullan'),
-      h('details', {class: 'dty nas'}, h('summary', {}, 'Ekran görüntüsüyle nasıl eklenir?'), h('ol', {class: 'adm'}, h('li', {}, 'Bankanızın uygulamasında kart ya da hesap hareketlerini açın.'), h('li', {}, 'Listeyi kaydırarak ekran görüntüleri alın. Görüntüler birbirinin üstüne binebilir, tekrarlar ayıklanır.'), h('li', {}, 'Buraya dönüp hepsini birlikte seçin, okunan harcamaları gözden geçirip kaydedin.')), h('p', {class: 'mut kk'}, 'Tek görüntü için: küçük önizlemeye dokunun, Bitti’den “Kopyala ve Sil”i seçin, sonra yukarıdaki düğmeyi kullanın. Fotoğraflarınızda yer kaplamaz.')),
+      h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IK.yukle)), h('b', {}, 'Dosya veya fotoğraf seçin'), h('span', {class: 'mut kk'}, 'Ekstre, hesap hareketleri ya da ekran görüntüsü'), dosya),
       h('form', {class: 'bol hzf', novalidate: true, onsubmit: async (e) => {
         e.preventDefault(); const l = coz(); if (dg.disabled || !l.length) return; dg.disabled = true;
         const id = await yaz(l.map((x) => ({tip: 'el', tarih: x.tarih, firma: x.firma, kat: x.kat, tutar: x.tutar, not: '', ...(odeme === 'kart' ? {kart: '?'} : {})})));
         gir.value = ''; goz(); if (id) tost(l.length > 1 ? `${l.length} harcama eklendi.` : `${l[0].firma}, ${ham(l[0].tutar, l[0].tutar % 1 ? 2 : 0)} TL eklendi.`, () => geriAl(id));
-      }}, h('h3', {}, 'Ya da yazın'), h('div', {class: 'hzg al'}, gir, dg), on, iki([['kart', 'Kartla ödendi'], ['nakit', 'Nakit']], odeme, (x) => { odeme = x; yerel.yaz('odemeT', x); }, 'Ödeme türü')),
-      h('p', {class: 'mut kk'}, 'Görüntüler ve dosyalar telefonunuzdan çıkmaz.'));
+      }}, h('h3', {}, 'Ya da yazın'), h('div', {class: 'hzg al'}, gir, dg), on, od),
+      h('div', {class: 'grp ayt'}, h('div', {}, git(IK.kalem, 'Harcama', 'Tarih ve kategori seçerek ekleyin', () => ekleAc('el')), git(IK.belge, 'Kredi', 'Taksitlerinizi takip edin', () => ekleAc('kredi')), git(IKN.pano, 'Yapıştır', 'Kopyaladığınız görüntü ya da metin', panodan))));
     kap.addEventListener('paste', (e) => { const f = [...(e.clipboardData.files || [])].filter((x) => x.type.startsWith('image/')), t = e.clipboardData.getData('text/plain'); if (f.length) { e.preventDefault(); gorseller(f); } else if (/\n/.test(t.trim())) { e.preventDefault(); metinden(t); } });
     return kap;
   }
   const yaz = async (l) => { const n = Date.now().toString(36), id = []; for (const [i, x] of l.entries()) { const k = `el-${n}-${i}`; if (!await kaydet(k, x, true)) { for (const y of id) await kaydet(y, null, true); ciz(); return null; } id.push(k); } G.ay = c.sonDonem(id) || G.ay; ciz(); return id; };
   const geriAl = async (id) => { for (const k of id) await kaydet(k, null, true); ciz(); };
   function dosyalar(l) {
-    if (!l.length) return; const pdf = l.filter((f) => /pdf$/i.test(f.type) || /\.(pdf|xlsx?|csv)$/i.test(f.name)), res = l.filter((f) => !pdf.includes(f));
-    if (!res.length) { const f = yukleForm(); pencere([h('h2', {}, 'Ekstre yükle')], f); f.oku(pdf); return; } gorseller(res, pdf.length ? 'PDF ve Excel dosyaları atlandı. Onları ayrıca seçin.' : '');
+    if (!l.length) return; const res = l.filter((f) => /^image\//.test(f.type) || !f.type && /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name)), blg = l.filter((f) => !res.includes(f)); if (!blg.length) { gorseller(res); return; }
+    // İkisi birlikte seçilirse önce belgeler, kaydedilince fotoğraflar açılır.
+    const f = yukleForm(); f.bas = h('h2', {}, 'Dosya okunuyor'); if (res.length) f.sonra = () => gorseller(res); pencere([f.bas], f, null, () => ekleAc()); f.oku(blg);
   }
   async function panodan() {
     let l = null; try { l = await navigator.clipboard.read(); } catch { /* aşağıda metin denenir */ }
@@ -45,21 +45,21 @@ window.Yukle = (c) => {
   function metinden(m) { bilinenler(); let l = O.metin(m); if (!l.length) l = O.hizli(m).filter((x) => x.tutar && x.firma).map((x) => ({...x, yon: -1, tur: 'alis', kon: {}})); if (!l.length) { tost('Metinde harcama bulunamadı.'); return; } onay([l], {kaynak: null}); }
 
   // ---------- Görüntüleri okuma ----------
-  async function gorseller(l, not) {
-    l = l.slice(0, 15); let dur = false; const cu = h('i'), yz = h('b', {role: 'status'}, 'Okuyucu hazırlanıyor'), alt = h('p', {class: 'mut kk'}, 'İlk kullanımda okuyucu bir kez indirilir, sonrakiler daha hızlı açılır.'), oc = h('div', {class: 'oku'}, cu);
+  async function gorseller(l) {
+    l = l.slice(0, 15); let dur = false; const cu = h('i'), yz = h('b', {role: 'status'}, 'Okuyucu hazırlanıyor'), alt = h('p', {class: 'mut kk'}, 'İlk kullanımda biraz sürebilir.'), oc = h('div', {class: 'oku'}, cu);
     pencere([h('h2', {}, 'Görüntüler okunuyor')], h('div', {class: 'bol okg'}, h('i', {class: 'okt', 'aria-hidden': 'true'}, h('u', {}), h('u', {}), h('u', {}), h('u', {})), yz, oc, alt, h('button', {class: 'dug sa', type: 'button', onclick: () => { dur = true; O.kapat(); ekleAc(); }}, 'Vazgeç')));
     const kap = $('#dlg .okg'), acik = () => !dur && kap.isConnected && $('#dlg').open, son = [], hata = []; let kaynak = null;
     try {
       bilinenler(); await O.hazirla(); if (!acik()) { O.kapat(); return; }
       for (const [i, f] of l.entries()) {
-        yz.textContent = l.length > 1 ? `${i + 1} / ${l.length} görüntü okunuyor` : 'Harcamalar okunuyor'; alt.textContent = 'Tutarlar iki kez okunup karşılaştırılıyor.';
+        yz.textContent = l.length > 1 ? `${i + 1} / ${l.length} görüntü okunuyor` : 'Harcamalar okunuyor'; alt.textContent = 'Tutarlar kontrol ediliyor.';
         try { const s = await O.gorsel(f, (p) => { cu.style.width = (i + p) / l.length * 100 + '%'; }); if (s.l.length) son.push(s.l); else hata.push(i + 1); kaynak = kaynak || s.kaynak; } catch (e) { if (!acik()) return; hata.push(i + 1); }
         if (!acik()) { O.kapat(); return; }
       }
-    } catch { if (acik()) { kap.replaceChildren(h('p', {role: 'alert', st: {color: 'var(--bad)'}}, 'Görsel okuyucu indirilemedi. İnternet bağlantınızı denetleyip yeniden deneyin.'), h('button', {class: 'dug', onclick: () => gorseller(l, not)}, 'Yeniden dene'), h('button', {class: 'dug sa', onclick: () => ekleAc()}, 'Geri dön')); } return; }
+    } catch { if (acik()) { kap.replaceChildren(h('p', {role: 'alert', st: {color: 'var(--bad)'}}, 'Görsel okuyucu indirilemedi. İnternet bağlantınızı denetleyip yeniden deneyin.'), h('button', {class: 'dug', onclick: () => gorseller(l)}, 'Yeniden dene'), h('button', {class: 'dug sa', onclick: () => ekleAc()}, 'Geri dön')); } return; }
     O.kapat(); // okuyucunun kullandığı bellek hemen bırakılır
-    if (!son.length) { kap.replaceChildren(h('p', {role: 'alert'}, h('b', {}, 'Görüntüde harcama bulunamadı.'), h('br'), 'İşlem listesinin tarih ve tutarlarıyla birlikte göründüğü bir ekran görüntüsü seçin.'), h('button', {class: 'dug', onclick: () => ekleAc()}, 'Başka görüntü seçin')); return; }
-    onay(son, {kaynak, not: [hata.length && `${hata.join(', ')}. görüntüde harcama bulunamadı.`, not].filter(Boolean).join(' ')});
+    if (!son.length) { kap.replaceChildren(h('p', {role: 'alert'}, h('b', {}, 'Görüntüde harcama bulunamadı.'), h('br'), 'Tarih ve tutarların göründüğü bir görüntü seçin.'), h('button', {class: 'dug', onclick: () => ekleAc()}, 'Başka görüntü seçin')); return; }
+    onay(son, {kaynak, not: hata.length ? `${hata.join(', ')}. görüntüde harcama bulunamadı.` : ''});
   }
 
   // ---------- Onay ekranı ----------
