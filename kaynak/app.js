@@ -917,7 +917,7 @@ function krediAc(id) {
     h('div', {class: 'cift'}, h('button', {class: 'dug sa', onclick: () => pencere([h('h2', {}, 'Krediyi düzenle')], krediForm(k))}, ik(IK.kalem), 'Düzenle'), h('button', {class: 'dug teh', onclick: async () => { if (!await sor(`${k.ad} silinsin mi?`, 'Kredi tanımı ve tüm dönemlerdeki taksit kayıtları kaldırılır.', 'Krediyi sil')) return; kapat(); topluSil([id], null, 'Kredi silindi.'); }}, ik(IK.cop), 'Sil'))], 'kredi');
 }
 // ---------- Ayarlar ----------
-const SURUM = '10.4';
+const SURUM = '10.5';
 const ayarYaz = (o) => kaydet('ayarlar', {...ayarlar(), ...o});
 const satirA = (ikon, ad_, deger, git, sinif) => h('button', {class: 'ayr ' + (sinif || ''), type: 'button', onclick: git}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_), h('span', {class: 'dgr'}, deger || ''), ik(IK.sag));
 const anahtarA = (ikon, ad_, alt, acik, git) => { const b = h('button', {class: 'ayr', type: 'button', role: 'switch', 'aria-checked': String(acik), onclick: () => { acik = !acik; b.setAttribute('aria-checked', String(acik)); git(acik); }}, h('i', {class: 'ai'}, ik(IK[ikon])), h('span', {}, ad_, h('small', {}, alt)), h('span', {class: 'swt'}, h('i'))); return b; };
@@ -1119,7 +1119,7 @@ function yerAl() {
 // Yatay kaydırma, hangi sekmede olunursa olsun ve iki yöne de Harcama ile Birikim arasında geçirir.
 // Yalnız parmağın kendi işi olan yerlerde çalışmaz: sürüklenen baloncuk, grafik üzerinde gezme, giriş alanı ve sonuna gelmemiş yatay liste.
 {
-  const KAPALI = '.b,#cizgi,.gez_,.ggr,.gxh_,#duy,#tost,input,select,textarea,dialog'; let b = null;
+  const KAPALI = '.b,#ayl,#cizgi,.gez_,.ggr,.gxh_,#duy,#tost,input,select,textarea,dialog'; let b = null;
   const kayar = (e) => { const l = []; for (let x = e; x && x !== document.body; x = x.parentElement) if (x.scrollWidth > x.clientWidth + 6 && /auto|scroll/.test(getComputedStyle(x).overflowX)) l.push(x); return l; };
   const sonda = (l, dx) => l.every((x) => dx < 0 ? x.scrollLeft >= x.scrollWidth - x.clientWidth - 2 : x.scrollLeft <= 2);
   const bitir = () => { b = null; const p = $('#ic'); if (p.style.transform) { p.style.transition = 'transform .18s'; p.style.transform = ''; setTimeout(() => { p.style.transition = ''; }, 200); } };
@@ -1177,7 +1177,7 @@ function ciz_(gecis) {
   if (gecis) { sonGecis = performance.now(); if (bekIs) sakin(); }
   temaEsitle(); kabuk();
   if (G.mod === 'birikim') {
-    katZemin($('#hero'), null); $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
+    ayListe(null); katZemin($('#hero'), null); $('#hero').classList.remove('kat'); $('#sel').classList.remove('ac'); $('#geri').style.visibility = $('#ileri').style.visibility = 'hidden';
     altCiz(null); if (!D.hazir) return; B.ust(); const k = $('#ic'); k.classList.toggle('gir', !!gecis); k.replaceChildren(...[D.hata && h('p', {class: 'kutu', role: 'status'}, D.hata), ...B.panel()].flat().filter(Boolean)); return;
   }
   $('#geri').style.visibility = '';
