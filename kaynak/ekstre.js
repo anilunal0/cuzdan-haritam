@@ -229,7 +229,9 @@
   }
   function coz(sayfalar) {
     const L = satirlaK(sayfalar), l = L.map((x) => x.m), banka = bankaBul(l), k = katla(l.join('\n')); let e = null;
-    if (/vadesiz|\biban\b/.test(k) && /bakiye/.test(k) && !/son ?o?deme ?tarih|asgari|kredi karti (ekstre|hesap ozet)/.test(k)) throw new Error('hesap-dokumu');
+    // Hesap hareketleri (banka kartı) ayrı okunur. Kart ekstresi okuyucuları bunlarda çalışmaz.
+    const H = typeof module === 'object' && module.exports ? require('./hesap.js') : kok.Hesap, kesin = /vadesiz|\biban\b/.test(k) && /bakiye/.test(k) && !/son ?o?deme ?tarih|asgari|kredi karti (ekstre|hesap ozet)/.test(k);
+    if (kesin || H.benzer(l, katla)) { try { const h = H.coz(sayfalar); if (kesin || h.tutuyor || h.tutmayan < h.islemler.length * 0.4 && h.tutuyor != null) return h; } catch (h) { if (kesin || h.message === 'doviz-hesabi') throw h; } }
     const dene = (f) => { if (e && e.tutuyor) return; try { const s = f(); if (!e || s.tutuyor) e = s; } catch { /* düzen farklı, sıradaki okuyucu dener */ } };
     if (banka === 'isbank') dene(() => cozIs(sayfalar));
     if (['isbank', 'akbank', 'denizbank', 'enpara'].includes(banka)) dene(() => cozDiger(l, banka));
@@ -257,6 +259,6 @@
     return coz(sayfalar.map((p) => p.filter((x) => !x.dik)));
   }
 const BANKA = {isbank: ['İş Bankası', 'İş', '#6ea0ff'], ziraat: ['Ziraat Bankası', 'Zr', '#ff9a8f'], vakifbank: ['VakıfBank', 'Va', '#ffc94d'], halkbank: ['Halkbank', 'Ha', '#7cb8ff'], garanti: ['Garanti BBVA', 'Ga', '#6fd3a0'], yapikredi: ['Yapı Kredi', 'YK', '#8fa8ff'], akbank: ['Akbank', 'Ak', '#ff8b7d'], qnb: ['QNB', 'QN', '#d08be0'], denizbank: ['DenizBank', 'Dz', '#5cc8e8'], enpara: ['Enpara', 'En', '#c39bff'], teb: ['TEB', 'TE', '#8fd86a'], kuveytturk: ['Kuveyt Türk', 'KT', '#5fd0b0'], ing: ['ING', 'IN', '#ffad5c'], turkiyefinans: ['Türkiye Finans', 'TF', '#66cfe0'], albaraka: ['Albaraka Türk', 'Al', '#ffa873'], hsbc: ['HSBC', 'HS', '#ff9aa8'], sekerbank: ['Şekerbank', 'Şe', '#a5dc7c'], odeabank: ['Odeabank', 'Od', '#9db4ff'], fibabanka: ['Fibabanka', 'Fi', '#86c5ff'], anadolubank: ['Anadolubank', 'An', '#e8b98a'], burgan: ['Burgan Bank', 'Bu', '#7fd1c7'], ziraatkatilim: ['Ziraat Katılım', 'ZK', '#f0a49c'], vakifkatilim: ['Vakıf Katılım', 'VK', '#f2cf78'], emlakkatilim: ['Emlak Katılım', 'EK', '#a9d3a0'], diger: ['Diğer banka', '?', '#b8b6c4']};
-  const api = {coz, pdfOku, BANKA};
+  const api = {coz, pdfOku, BANKA, yar: {katla, onar, duzle, bankaBul}};
   if (typeof module === 'object' && module.exports) module.exports = api; else kok.Ekstre = api;
 })(this);

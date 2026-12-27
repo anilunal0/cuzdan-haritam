@@ -14,10 +14,10 @@ window.Yukle = (c) => {
     const on = h('div', {class: 'hzo', role: 'status'}), gir = h('input', {id: 'hYaz', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', placeholder: 'Migros 450', 'aria-label': 'Harcamayı yazın, örneğin Migros 450', oninput: () => goz()}), dg = h('button', {class: 'dug', type: 'submit', disabled: true}, 'Ekle');
     const coz = () => O.hizli(gir.value).map((x) => ({...x, kat: x.firma ? kat_(x) : 'belirsiz'}));
     function goz() { const l = gir.value.trim() ? coz() : []; dg.disabled = !l.length || l.some((x) => !x.tutar || !x.firma); on.replaceChildren(...(l.length ? l.map((x) => x.tutar && x.firma ? h('span', {class: 'hzs'}, fis(x.kat), h('span', {}, h('b', {}, x.firma), h('span', {class: 'mut kk'}, `${ad(x.kat)}, ${x.tarih === bugun() ? 'bugün' : gunAd(x.tarih)}`)), h('b', {}, `${ham(x.tutar, x.tutar % 1 ? 2 : 0)} TL`)) : h('span', {class: 'mut kk'}, x.tutar ? 'İşyerini de yazın.' : `“${x.ham}” için tutarı da yazın.`)) : [h('span', {class: 'mut kk'}, 'Birden fazlasını virgülle ayırın. Tarih de yazılabilir: “dün berber 300”.')])); }
-    const dosya = h('input', {type: 'file', accept: 'image/*,application/pdf,.pdf', multiple: true, 'aria-label': 'Ekran görüntüsü veya ekstre seçin', onchange: () => dosyalar([...dosya.files])});
+    const dosya = h('input', {type: 'file', accept: 'image/*,application/pdf,.pdf,.xlsx,.xls,.csv', multiple: true, 'aria-label': 'Ekran görüntüsü veya ekstre seçin', onchange: () => dosyalar([...dosya.files])});
     bilinenler(); goz();
     kap.append(
-      h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IKN.gor)), h('b', {}, 'Ekran görüntüsü veya ekstre seçin'), h('span', {class: 'mut kk'}, 'Bankanızdaki hareket listesinin görüntüleri ya da PDF ekstre'), dosya),
+      h('div', {class: 'yuk'}, h('span', {class: 'fis'}, ik(IKN.gor)), h('b', {}, 'Ekran görüntüsü veya ekstre seçin'), h('span', {class: 'mut kk'}, 'Hareket listesinin görüntüleri, kart ekstresi veya hesap hareketleri dosyası'), dosya),
       h('button', {class: 'dug sa', type: 'button', onclick: panodan}, ik(IKN.pano), 'Kopyaladığım görüntüyü kullan'),
       h('details', {class: 'dty nas'}, h('summary', {}, 'Ekran görüntüsüyle nasıl eklenir?'), h('ol', {class: 'adm'}, h('li', {}, 'Bankanızın uygulamasında kart ya da hesap hareketlerini açın.'), h('li', {}, 'Listeyi kaydırarak ekran görüntüleri alın. Görüntüler birbirinin üstüne binebilir, tekrarlar ayıklanır.'), h('li', {}, 'Buraya dönüp hepsini birlikte seçin, okunan harcamaları gözden geçirip kaydedin.')), h('p', {class: 'mut kk'}, 'Tek görüntü için: küçük önizlemeye dokunun, Bitti’den “Kopyala ve Sil”i seçin, sonra yukarıdaki düğmeyi kullanın. Fotoğraflarınızda yer kaplamaz.')),
       h('form', {class: 'bol hzf', novalidate: true, onsubmit: async (e) => {
@@ -32,8 +32,8 @@ window.Yukle = (c) => {
   const yaz = async (l) => { const n = Date.now().toString(36), id = []; for (const [i, x] of l.entries()) { const k = `el-${n}-${i}`; if (!await kaydet(k, x, true)) { for (const y of id) await kaydet(y, null, true); ciz(); return null; } id.push(k); } G.ay = c.sonDonem(id) || G.ay; ciz(); return id; };
   const geriAl = async (id) => { for (const k of id) await kaydet(k, null, true); ciz(); };
   function dosyalar(l) {
-    if (!l.length) return; const pdf = l.filter((f) => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)), res = l.filter((f) => !pdf.includes(f));
-    if (!res.length) { const f = yukleForm(); pencere([h('h2', {}, 'Ekstre yükle')], f); f.oku(pdf); return; } gorseller(res, pdf.length ? 'PDF dosyaları atlandı. Ekstreleri ayrıca seçin.' : '');
+    if (!l.length) return; const pdf = l.filter((f) => /pdf$/i.test(f.type) || /\.(pdf|xlsx?|csv)$/i.test(f.name)), res = l.filter((f) => !pdf.includes(f));
+    if (!res.length) { const f = yukleForm(); pencere([h('h2', {}, 'Ekstre yükle')], f); f.oku(pdf); return; } gorseller(res, pdf.length ? 'PDF ve Excel dosyaları atlandı. Onları ayrıca seçin.' : '');
   }
   async function panodan() {
     let l = null; try { l = await navigator.clipboard.read(); } catch { /* aşağıda metin denenir */ }
