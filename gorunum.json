@@ -1,6 +1,6 @@
 {
- "t": "2026-12-28 08:45",
- "bak": "2026-12-28 13:42",
+ "t": "2026-12-28 20:43",
+ "bak": "2026-12-28 20:43",
  "kur": {
   "simdi": 51.65,
   "on2": 61.89
@@ -209,6 +209,21 @@
     "ad": "Mitrade",
     "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
    }
+  },
+  {
+   "t": "2026-12-28",
+   "s": "2026-12-28 20:43",
+   "g": [
+    "altin"
+   ],
+   "y": -1,
+   "o": 2,
+   "b": "ABD Küba'yı vurdu, altın buna rağmen düştü",
+   "m": "Havana Limanı'ndaki askerî tesis ve tersane hedef alındı. Dolar güçlendi, ons altın %1'den fazla gerileyip 3.600 dolar dolayına indi.",
+   "k": {
+    "ad": "The National",
+    "u": "https://www.thenationalnews.com/business/markets/2026/12/28/dollar-gains-and-stocks-falter-as-us-strike-on-cuba-rattles-investor-sentiment/"
+   }
   }
  ],
  "grup": {
@@ -222,7 +237,7 @@
     "a12": "Bankaların 2027 sonu hedefleri bugünün üstünde. Aynı bankalar 2026'da yanılmıştı."
    },
    "gorus": {
-    "a1": "Altın haftaya yaklaşık %1 düşüşle başladı. Önümüzdeki ayın ana konusu ABD faizi. 27 Ocak'ta faiz artarsa altın zorlanabilir, artmazsa rahatlayabilir. Dolar/TL'nin yavaş yavaş artması ve ocaktaki asgari ücret zammı ise gram altını TL tarafında destekliyor.",
+    "a1": "Altın haftaya %1'i aşan düşüşle başladı. ABD'nin Küba'yı vurması altını desteklemedi, dolar güçlendi. Önümüzdeki ayın ana konusu ABD faizi. 27 Ocak'ta faiz artarsa altın zorlanabilir, artmazsa rahatlayabilir. Dolar/TL'nin yavaş yavaş artması ve ocaktaki asgari ücret zammı ise gram altını TL tarafında destekliyor.",
     "a3": "Kurumlar bölünmüş durumda. Citi ve Standard Chartered üç aylık hedefini 3.700 dolara indirdi, ING 4.000 dolar bekliyor. Ventura, Capital Economics ve Zafer Ergezen ise önce düşüş öngörüyor. Baskının nedeni ABD faizi ve güçlü dolar. Asgari ücret zammı ve TL'deki değer kaybı gram altını TL tarafında destekliyor.",
     "a6": "İlk altı ayda görüşler ayrışıyor: bankaların çoğu 4.000 doların üstünü beklerken Capital Economics ve Zafer Ergezen önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını aşağı çekiyor. Devletlerin altın alımı ve TL'nin değer kaybı ise gram altını yukarı itiyor. ABD'nin faiz artışlarını ne zaman bitireceği belirleyici.",
     "a12": "İncelediğimiz bankaların 2027 hedefleri bugünkü fiyatın üstünde, ama birçoğu son haftalarda hedefini düşürdü. Gerekçeleri devletlerin altın almayı sürdürmesi ve ABD'de faiz artışlarının yıl içinde bitmesi. TL'nin değer kaybı da gram altını yukarı itiyor. Aynı bankalar 2026 için de yükseliş beklemişti, ama dünya fiyatı düştü."
@@ -382,11 +397,11 @@
       "Güvenli diye altın alınıyor",
       "Petrol pahalanıp faizi de yükseltiyor"
      ],
-     "a": "Brent petrol 91 dolar dolayında. ABD, İran'la doğrudan görüşme öneriyor, tankerlere saldırılar ise sürüyor.",
+     "a": "Brent petrol 90 dolar dolayında. ABD Küba'da askerî tesisleri vurdu, Hürmüz Boğazı'nda tankerlere saldırılar sürüyor. İran, talepleri karşılanmadan ABD ile ciddi bir görüşmeye yanaşmıyor.",
      "t": "2026-12-28",
      "k": {
-      "ad": "HDFC Sky",
-      "u": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-28-2026-brent-crude-rises-0-3percent-to-91-1-as-middle-east-supply-risks-persist-despite-us-iran-diplomatic-push"
+      "ad": "Trading Economics",
+      "u": "https://tradingeconomics.com/commodity/brent-crude-oil"
      },
      "i": "petrol"
     }
@@ -1181,7 +1196,7 @@
    "beklenti": {
     "b": "Bankaların 2027 sonu ons altın hedefleri",
     "br": "dolar",
-    "simdi": 3613,
+    "simdi": 3589,
     "alt": 4100,
     "ust": 5250,
     "m": "En düşük Commerzbank, en yüksek Morgan Stanley.",
@@ -1988,7 +2003,7 @@
    "beklenti": {
     "b": "Kurumların 2027 sonu ons gümüş hedefleri",
     "br": "dolar",
-    "simdi": 42.09,
+    "simdi": 41.69,
     "alt": 33.8,
     "ust": 90,
     "m": "En düşük Capital Economics (Karar), en yüksek UBS yatırım bankası (aktiencheck).",
@@ -3624,7 +3639,7 @@
     ],
     [
      "1989",
-     -2
+     -2.0
     ],
     [
      "1998",
@@ -3632,7 +3647,7 @@
     ],
     [
      "2014",
-     -2
+     -2.0
     ],
     [
      "2016",
