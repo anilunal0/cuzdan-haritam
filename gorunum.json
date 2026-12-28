@@ -1,8 +1,8 @@
 {
- "t": "2026-12-25 08:44",
- "bak": "2026-12-25 20:42",
+ "t": "2026-12-28 08:45",
+ "bak": "2026-12-28 08:45",
  "kur": {
-  "simdi": 51.62,
+  "simdi": 51.65,
   "on2": 61.89
  },
  "enf": 24.11,
@@ -10,6 +10,36 @@
   {
    "t": "2026-12-30",
    "b": "ABD Merkez Bankası toplantı tutanakları",
+   "e": [
+    "altin",
+    "gumus",
+    "usd",
+    "eur"
+   ]
+  },
+  {
+   "t": "2027-01-04",
+   "b": "Türkiye aralık enflasyonu",
+   "e": [
+    "usd",
+    "eur",
+    "altin",
+    "gumus"
+   ]
+  },
+  {
+   "t": "2027-01-08",
+   "b": "ABD istihdam verisi",
+   "e": [
+    "altin",
+    "gumus",
+    "usd",
+    "eur"
+   ]
+  },
+  {
+   "t": "2027-01-13",
+   "b": "ABD enflasyonu",
    "e": [
     "altin",
     "gumus",
@@ -192,7 +222,7 @@
     "a12": "Bankaların 2027 sonu hedefleri bugünün üstünde. Aynı bankalar 2026'da yanılmıştı."
    },
    "gorus": {
-    "a1": "Önümüzdeki ayın ana konusu ABD faizi. 27 Ocak'ta faiz artarsa altın zorlanabilir, artmazsa rahatlayabilir. Dolar/TL'nin yavaş yavaş artması ve ocaktaki asgari ücret zammı ise gram altını TL tarafında destekliyor.",
+    "a1": "Altın haftaya yaklaşık %1 düşüşle başladı. Önümüzdeki ayın ana konusu ABD faizi. 27 Ocak'ta faiz artarsa altın zorlanabilir, artmazsa rahatlayabilir. Dolar/TL'nin yavaş yavaş artması ve ocaktaki asgari ücret zammı ise gram altını TL tarafında destekliyor.",
     "a3": "Kurumlar bölünmüş durumda. Citi ve Standard Chartered üç aylık hedefini 3.700 dolara indirdi, ING 4.000 dolar bekliyor. Ventura, Capital Economics ve Zafer Ergezen ise önce düşüş öngörüyor. Baskının nedeni ABD faizi ve güçlü dolar. Asgari ücret zammı ve TL'deki değer kaybı gram altını TL tarafında destekliyor.",
     "a6": "İlk altı ayda görüşler ayrışıyor: bankaların çoğu 4.000 doların üstünü beklerken Capital Economics ve Zafer Ergezen önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını aşağı çekiyor. Devletlerin altın alımı ve TL'nin değer kaybı ise gram altını yukarı itiyor. ABD'nin faiz artışlarını ne zaman bitireceği belirleyici.",
     "a12": "İncelediğimiz bankaların 2027 hedefleri bugünkü fiyatın üstünde, ama birçoğu son haftalarda hedefini düşürdü. Gerekçeleri devletlerin altın almayı sürdürmesi ve ABD'de faiz artışlarının yıl içinde bitmesi. TL'nin değer kaybı da gram altını yukarı itiyor. Aynı bankalar 2026 için de yükseliş beklemişti, ama dünya fiyatı düştü."
@@ -212,36 +242,15 @@
       "Faizin artması bekleniyor",
       "Altın yerine faiz seçiliyor"
      ],
-     "a": "ABD faizi %4,00-4,25. Piyasa 27 Ocak'ta yeni bir artışa yaklaşık %85, martta bir artışa daha yaklaşık %63 olasılık veriyor.",
-     "t": "2026-12-24",
+     "a": "ABD faizi %4,00-4,25. Piyasa ocakta yeni bir artışa yaklaşık %85, marta kadar bir artışa daha yaklaşık %60 olasılık veriyor.",
+     "t": "2026-12-28",
      "k": {
-      "ad": "USAGOLD",
-      "u": "https://www.usagold.com/daily-precious-metals-market-report-december-24-2026/"
+      "ad": "Türkiye Gazetesi",
+      "u": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/altin-haftaya-dususle-basladi-sari-metalde-2026-kayip-yil-1838827",
+      "tr": 1
      },
      "i": "faiz",
      "o": "fed"
-    },
-    {
-     "y": 1,
-     "v": [
-      1,
-      0,
-      0,
-      0
-     ],
-     "b": "ABD ekonomisinden zayıf haberler geldi",
-     "z": [
-      "Siparişler ve ev satışı azaldı",
-      "Ekonomi yavaşlayabilir",
-      "Güvenli diye altın alınıyor"
-     ],
-     "a": "Kasımda dayanıklı mal siparişleri %1,6, yeni konut satışları %11 düştü. Bu veriler altına alıcı getirdi.",
-     "t": "2026-12-24",
-     "k": {
-      "ad": "Mitrade",
-      "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
-     },
-     "i": "fabrika"
     },
     {
      "y": 1,
@@ -373,29 +382,17 @@
       "Güvenli diye altın alınıyor",
       "Petrol pahalanıp faizi de yükseltiyor"
      ],
-     "a": "Brent petrol 90,5 dolar dolayında. Gerilimin azalması ya da artması fiyatı hızla değiştirebilir.",
-     "t": "2026-12-25",
+     "a": "Brent petrol 91 dolar dolayında. ABD, İran'la doğrudan görüşme öneriyor, tankerlere saldırılar ise sürüyor.",
+     "t": "2026-12-28",
      "k": {
-      "ad": "Yeniçağ",
-      "u": "https://www.yenicaggazetesi.com/gram-altin-6-bin-138-tl-dolar-5161-tlden-gune-basladi-25-aralik-1099909h.htm",
-      "tr": 1
+      "ad": "HDFC Sky",
+      "u": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-28-2026-brent-crude-rises-0-3percent-to-91-1-as-middle-east-supply-risks-persist-despite-us-iran-diplomatic-push"
      },
      "i": "petrol"
     }
    ],
    "uzman": {
     "a1": [
-     {
-      "ad": "Mitrade",
-      "y": 1,
-      "b": "Toparlanma var. 3.625-3.635 doların üstünde kalırsa yükseliş güçlenir.",
-      "t": "2026-12-24",
-      "k": {
-       "ad": "Mitrade",
-       "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
-      },
-      "yer": "dis"
-     },
      {
       "ad": "Reuters teknik analisti Wang Tao",
       "y": -1,
@@ -578,6 +575,18 @@
       "k": {
        "ad": "Ekonomim",
        "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Kedia Commodities uzmanı Ajay Kedia",
+      "y": -1,
+      "b": "Ocak-mart döneminde dalgalı ve hafif baskı altında kalmasını bekliyor.",
+      "t": "2026-12-28",
+      "k": {
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/gram-altin-bugun-kac-tl-altin-neden-dusuyor-altinda-13-yilin-en-kotu-tablosu-4293928",
        "tr": 1
       },
       "yer": "dis"
@@ -1172,7 +1181,7 @@
    "beklenti": {
     "b": "Bankaların 2027 sonu ons altın hedefleri",
     "br": "dolar",
-    "simdi": 3640,
+    "simdi": 3613,
     "alt": 4100,
     "ust": 5250,
     "m": "En düşük Commerzbank, en yüksek Morgan Stanley.",
@@ -1189,14 +1198,14 @@
    "kisa": {
     "a1": "Yüksek ABD faizi gümüşü altından daha çok düşürüyor.",
     "a3": "Yüksek ABD faizi gümüşü zorluyor, Citi üç aylık hedefini 45 dolara indirdi.",
-    "a6": "Beklentiler yukarı yönlü, güneş panellerinde azalan kullanım ise risk.",
-    "a12": "Banka hedefleri bugünün üstünde, ama aralarındaki fark çok büyük."
+    "a6": "Beklentilerin çoğu yukarı yönlü, güneş panellerinde azalan kullanım ise risk.",
+    "a12": "Bankaların çoğu artış bekliyor, Capital Economics ise 33,80 dolara düşüş öngörüyor."
    },
    "gorus": {
     "a1": "ABD faizinin artma olasılığı gümüşü de zorluyor. Sanayide kullanıldığı için ekonomi haberlerinden altına göre daha çok etkileniyor.",
-    "a3": "ABD faizi yüksek kaldıkça gümüş baskı altında. Citi üç aylık hedefini 45 dolara indirdi, UBS mart için 50 dolar bekliyor. TD Securities ise ilk yarıda 40 dolara gerileme olabileceğini söylüyor. Bugünkü fiyat 42 dolar dolayında. Gümüş altından yaklaşık iki kat sert oynar.",
-    "a6": "Kurumların çoğunun yıl ortası beklentisi bugünkü fiyatın üstünde. TD Securities ise ilk yarıda 40 dolara gerileme riski görüyor. Güneş paneli üreticileri daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
-    "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama aralarındaki fark çok büyük. Güneş panellerinde daha az gümüş kullanılması talebi azaltabilir. Gümüş en oynak seçenek, yanılma payı da en yüksek."
+    "a3": "ABD faizi yüksek kaldıkça gümüş baskı altında. Bankaların mart hedeflerinin çoğu 45 ile 54 dolar arasında. Capital Economics fiyatın yerinde saymasını bekliyor, TD Securities ise ilk yarıda 40 dolara gerileme olabileceğini söylüyor. Bugünkü fiyat 42 dolar dolayında. Gümüş altından yaklaşık iki kat sert oynar.",
+    "a6": "Kurumların çoğunun yıl ortası beklentisi bugünkü fiyatın üstünde. Capital Economics ise 35,30 dolara düşüş bekliyor, TD Securities ilk yarıda 40 dolara gerileme riski görüyor. Güneş paneli üreticileri daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
+    "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama aralarındaki fark çok büyük. Capital Economics ise 33,80 dolara düşüş bekliyor. Güneş panellerinde daha az gümüş kullanılması talebi azaltabilir. Gümüş en oynak seçenek, yanılma payı da en yüksek."
    },
    "etken": [
     {
@@ -1213,37 +1222,15 @@
       "Faizin artması bekleniyor",
       "Gümüş yerine faiz seçiliyor"
      ],
-     "a": "ABD faizi %4,00-4,25. Piyasa 27 Ocak'ta yeni bir artışa yaklaşık %85, martta bir artışa daha yaklaşık %63 olasılık veriyor.",
-     "t": "2026-12-24",
+     "a": "ABD faizi %4,00-4,25. Piyasa ocakta yeni bir artışa yaklaşık %85, marta kadar bir artışa daha yaklaşık %60 olasılık veriyor.",
+     "t": "2026-12-28",
      "k": {
-      "ad": "USAGOLD",
-      "u": "https://www.usagold.com/daily-precious-metals-market-report-december-24-2026/"
+      "ad": "Türkiye Gazetesi",
+      "u": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/altin-haftaya-dususle-basladi-sari-metalde-2026-kayip-yil-1838827",
+      "tr": 1
      },
      "i": "faiz",
      "o": "son"
-    },
-    {
-     "y": 1,
-     "v": [
-      1,
-      0,
-      0,
-      0
-     ],
-     "b": "ABD ekonomisinden zayıf haberler geldi",
-     "z": [
-      "Siparişler azaldı",
-      "Faiz artışı zorlaşabilir",
-      "Değerli metallere alıcı geldi"
-     ],
-     "a": "Aynı veriler sanayi talebini de zayıflatabileceği için gümüşe desteği altına göre sınırlı.",
-     "t": "2026-12-24",
-     "k": {
-      "ad": "Mitrade",
-      "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
-     },
-     "i": "fabrika",
-     "o": "gumus"
     },
     {
      "y": -1,
@@ -1371,6 +1358,114 @@
        "u": "https://aktiencheck.de/en/artikel/silberpreis-prognose-2027-22-12-2026"
       },
       "yer": "dis"
+     },
+     {
+      "ad": "ANZ",
+      "y": 1,
+      "b": "Ocak-mart için 53,33 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Standard Chartered",
+      "y": 1,
+      "b": "Ocak-mart için 54 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "OCBC",
+      "y": 1,
+      "b": "Ocak-mart için 51,20 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "Ocak-mart için 45,50 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Intesa Sanpaolo",
+      "y": 1,
+      "b": "Ocak-mart için 48 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "Ocak-mart için 45 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LBBW",
+      "y": 1,
+      "b": "Ocak-mart için 45 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Macquarie",
+      "y": 1,
+      "b": "Ocak-mart için 53 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Capital Economics",
+      "y": 0,
+      "b": "Ocak-mart için 42,40 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
      }
     ],
     "a6": [
@@ -1448,6 +1543,126 @@
       "k": {
        "ad": "aktiencheck",
        "u": "https://aktiencheck.de/en/artikel/silberpreis-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ANZ",
+      "y": 1,
+      "b": "Nisan-haziran için 58,67 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Standard Chartered",
+      "y": 1,
+      "b": "Nisan-haziran için 58 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Citi",
+      "y": 1,
+      "b": "Nisan-haziran için 50 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "OCBC",
+      "y": 1,
+      "b": "Nisan-haziran için 52,44 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "JP Morgan",
+      "y": 1,
+      "b": "Nisan-haziran için 48,50 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Intesa Sanpaolo",
+      "y": 1,
+      "b": "Nisan-haziran için 50 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Commerzbank",
+      "y": 1,
+      "b": "Nisan-haziran için 47 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LBBW",
+      "y": 1,
+      "b": "Nisan-haziran için 47 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Macquarie",
+      "y": 1,
+      "b": "Nisan-haziran için 58 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Capital Economics",
+      "y": -1,
+      "b": "Nisan-haziran için 35,30 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
       },
       "yer": "dis"
      },
@@ -1587,6 +1802,102 @@
       "yer": "dis"
      },
      {
+      "ad": "ANZ",
+      "y": 1,
+      "b": "2027 sonu için 65,75 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Standard Chartered",
+      "y": 1,
+      "b": "2027 sonu için 62 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Citi",
+      "y": 1,
+      "b": "2027 sonu için 60 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "OCBC",
+      "y": 1,
+      "b": "2027 sonu için 56,25 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Intesa Sanpaolo",
+      "y": 1,
+      "b": "2027 sonu için 52 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "LBBW",
+      "y": 1,
+      "b": "2027 sonu için 50 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Macquarie",
+      "y": 1,
+      "b": "2027 sonu için 52 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Capital Economics",
+      "y": -1,
+      "b": "2027 sonu için 33,80 dolar.",
+      "t": "2026-12-19",
+      "k": {
+       "ad": "Karar",
+       "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
       "ad": "Kuveyt Türk Yatırım",
       "y": 1,
       "b": "2027 sonu için 67 dolar.",
@@ -1675,12 +1986,12 @@
     }
    },
    "beklenti": {
-    "b": "Bankaların 2027 sonu ons gümüş hedefleri",
+    "b": "Kurumların 2027 sonu ons gümüş hedefleri",
     "br": "dolar",
-    "simdi": 42.46,
-    "alt": 49.5,
+    "simdi": 42.09,
+    "alt": 33.8,
     "ust": 90,
-    "m": "En düşük Julius Baer (12 ay sonrası), en yüksek UBS yatırım bankası.",
+    "m": "En düşük Capital Economics (Karar), en yüksek UBS yatırım bankası (aktiencheck).",
     "t": "2026-12-22",
     "k": {
      "ad": "aktiencheck",
@@ -1701,7 +2012,7 @@
     "a1": "Merkez Bankası'nın faizi 21 Ocak'ta %36'da tutması bekleniyor. Yüksek TL faizi artışı frenliyor, döviz rezervlerinin zayıflığı ise yukarı itiyor.",
     "a3": "ING, MUFG, BBVA ve JP Morgan mart sonu için 53 ile 54,40 TL arasında bir değer bekliyor. Bu, üç ayda yaklaşık %3-5 artış demek. Merkez Bankası'nın faizi ve döviz rezervi, artışın hızını belirleyecek.",
     "a6": "ING, MUFG, BBVA ve JP Morgan haziran sonu için 54,90 ile 57,15 TL arasında bir değer bekliyor. Bu, altı ayda yaklaşık %6-11 artış demek. Faiz indirimleri hızlanırsa ya da rezervler zayıflarsa artış da hızlanabilir.",
-    "a12": "Türk aracı kurumları da yabancı bankalar da doların 2027'de artmasını bekliyor. Tahminler 60 ile 63 TL arasında, yani yaklaşık %16 ile %22 artış. Aynı dönemde fiyatların %24 artması bekleniyor. Bu yüzden dolar tutmak tek başına kazanç anlamına gelmeyebilir."
+    "a12": "Türk aracı kurumları da yabancı bankalar da doların 2027'de artmasını bekliyor. Tahminler 60 ile 65 TL arasında, yani yaklaşık %16 ile %26 artış. Aynı dönemde fiyatların %24 artması bekleniyor. Bu yüzden dolar tutmak tek başına kazanç anlamına gelmeyebilir."
    },
    "etken": [
     {
@@ -1812,11 +2123,12 @@
       "Dolara ilgi artıyor",
       "Dolar değerleniyor"
      ],
-     "a": "ABD faizi aralıkta %4,00-4,25'e yükseldi. Piyasa ocakta yeni bir artış bekliyor.",
-     "t": "2026-12-18",
+     "a": "Doların başlıca paralara karşı değerini ölçen endeks 106 puanın üstünde. Piyasa ocakta ABD faizinin artmasını bekliyor.",
+     "t": "2026-12-28",
      "k": {
-      "ad": "StoneX",
-      "u": "https://www.stonex.com/en-gb/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes/"
+      "ad": "Türkiye Gazetesi",
+      "u": "https://www.turkiyegazetesi.com.tr/tasarruf-ortagim/altin-haftaya-dususle-basladi-sari-metalde-2026-kayip-yil-1838827",
+      "tr": 1
      },
      "i": "dunya"
     }
@@ -2021,6 +2333,18 @@
       "yer": "dis"
      },
      {
+      "ad": "Société Générale",
+      "y": 1,
+      "b": "2027 sonu için 60 TL.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
       "ad": "Merkez Bankası anketi (67 katılımcı)",
       "y": 1,
       "b": "12 ay sonra 61,89 TL.",
@@ -2064,6 +2388,18 @@
       "k": {
        "ad": "Haber Vakti",
        "u": "https://www.habervakti.com/dolar-2027de-kac-tl-olacak-7-kurumdan-yil-sonu-tahmini",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "Matriks Haber anketi (18 analist)",
+      "y": 1,
+      "b": "2027 sonu için 62,25 TL. Önceki ankette 62,61 TL idi.",
+      "t": "2026-12-25",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/ekonomi/aralik-enflasyonu-beklentisi-belli-oldu-2027-tahmini-yukseldi-dolar-beklentisi-geriledi-haberi-852197",
        "tr": 1
       },
       "yer": "tr"
@@ -2115,14 +2451,14 @@
    "beklenti": {
     "b": "2027 sonu dolar/TL tahminleri",
     "br": "TL",
-    "simdi": 51.62,
+    "simdi": 51.65,
     "alt": 60,
-    "ust": 63,
-    "m": "Deutsche Bank 60-63 TL aralığı veriyor, diğer kurumlar da bu aralıkta.",
-    "t": "2026-12-23",
+    "ust": 65.1,
+    "m": "Matriks Haber anketine katılan 18 analistin en düşük ve en yüksek tahmini. Anket sonucu 62,25 TL.",
+    "t": "2026-12-25",
     "k": {
-     "ad": "Para Ajansı",
-     "u": "https://paraajansi.com.tr/sirket-haberleri/deutsche-banktan-2027-kur-tahmini-dolartl-60-63-bandinda-22232888h",
+     "ad": "Dünya",
+     "u": "https://www.dunya.com/ekonomi/aralik-enflasyonu-beklentisi-belli-oldu-2027-tahmini-yukseldi-dolar-beklentisi-geriledi-haberi-852197",
      "tr": 1
     }
    },
@@ -2158,13 +2494,13 @@
     "a1": "Euro dolar karşısında zayıf, TL'deki değer kaybı bunu dengeliyor.",
     "a3": "Bankalar bölünmüş: kimi 1,05 dolara düşüş, kimi 1,08-1,13 dolar bekliyor.",
     "a6": "Yaza doğru toparlanma bekleyenler var. Nisandaki Fransa seçimi belirsizlik yaratıyor.",
-    "a12": "20 yabancı kurumun 15'i euronun dolar karşısında güçlenmesini bekliyor."
+    "a12": "22 yabancı kurumun 17'si euronun dolar karşısında güçlenmesini bekliyor."
    },
    "gorus": {
     "a1": "ING, ocakta euronun dolar karşısında biraz daha gerileyebileceğini söylüyor. TL'nin değer kaybı bu düşüşü TL tarafında dengeleyebilir.",
     "a3": "Nordea ve Investec euronun yılın ilk yarısında 1,05 dolara inebileceğini söylüyor, çünkü ABD faizi daha yüksek. UBS mart için 1,10, MUFG ilk çeyrek için 1,08 dolar bekliyor. TL'nin değer kaybı ise euronun TL karşılığını yukarı itiyor.",
-    "a6": "ING yaza doğru 1,10-1,15 dolara toparlanma beklerken Nordea ilk yarı için 1,05 dolar öngörüyor. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlikler.",
-    "a12": "İncelenen 20 yabancı kurumun 15'i euronun 2027'de dolar karşısında toparlanmasını bekliyor. Buna TL'nin beklenen değer kaybı da eklenince TL karşılığı artabilir. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlik."
+    "a6": "Bankaların çoğu haziran için 1,08 ile 1,15 dolar arasında bir toparlanma bekliyor. Nordea ve Investec ilk yarıda 1,05 dolara gerileme, JP Morgan haziranda 1,06 dolar öngörüyor. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlikler.",
+    "a12": "İncelenen 22 yabancı kurumun 17'si euronun 2027'de dolar karşısında toparlanmasını bekliyor. Buna TL'nin beklenen değer kaybı da eklenince TL karşılığı artabilir. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlik."
    },
    "etken": [
     {
@@ -2374,6 +2710,53 @@
        "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
       },
       "yer": "dis"
+     },
+     {
+      "ad": "Crédit Agricole",
+      "y": 1,
+      "b": "Mart için 1,11 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Nomura",
+      "y": 1,
+      "b": "Mart için 1,11 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Westpac",
+      "y": 1,
+      "b": "Mart için 1,09 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ABN AMRO",
+      "y": 1,
+      "b": "Mart sonu için 1,10 dolar. Tahmin kasımdan.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Trade Sider Terminal",
+       "u": "https://www.tradesiderterminal.com/en/forecasts/eur-usd-2027/"
+      },
+      "yer": "dis"
      }
     ],
     "a6": [
@@ -2462,6 +2845,77 @@
       "k": {
        "ad": "aktiencheck",
        "u": "https://aktiencheck.de/en/artikel/euro-dollar-prognose-2027"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Crédit Agricole",
+      "y": 1,
+      "b": "Haziran için 1,14 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Nomura",
+      "y": 1,
+      "b": "Haziran için 1,13 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Westpac",
+      "y": 1,
+      "b": "Haziran için 1,10 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "UBS",
+      "y": 1,
+      "b": "Haziran için 1,12 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Bank of America",
+      "y": 1,
+      "b": "Haziran için 1,10 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ABN AMRO",
+      "y": 1,
+      "b": "Haziran sonu için 1,10 dolar. Tahmin kasımdan.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Trade Sider Terminal",
+       "u": "https://www.tradesiderterminal.com/en/forecasts/eur-usd-2027/"
       },
       "yer": "dis"
      }
@@ -2702,6 +3156,29 @@
       "yer": "dis"
      },
      {
+      "ad": "Westpac",
+      "y": 1,
+      "b": "2027 sonu için 1,12 dolar.",
+      "t": "2026-12-26",
+      "k": {
+       "ad": "Dünya",
+       "u": "https://www.dunya.com/foto-galeri/ekonomi/dev-bankalardan-2027-doviz-kehaneti-eurodolarda-dev-makas-dolartlde-yeni-zirve-galeri-852255",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "ABN AMRO",
+      "y": 1,
+      "b": "2027 sonu için 1,12 dolar. Tahmin kasımdan.",
+      "t": "2026-12-09",
+      "k": {
+       "ad": "Trade Sider Terminal",
+       "u": "https://www.tradesiderterminal.com/en/forecasts/eur-usd-2027/"
+      },
+      "yer": "dis"
+     },
+     {
       "ad": "İnfo Yatırım",
       "y": 1,
       "b": "2027 sonu için 71,20 TL.",
@@ -2760,7 +3237,7 @@
    "beklenti": {
     "b": "Bankaların 12 aylık euro/dolar hedefleri",
     "br": "dolar",
-    "simdi": 1.0703,
+    "simdi": 1.0683,
     "alt": 1.03,
     "ust": 1.25,
     "m": "18 bankanın hedefleri. En düşük Mizuho, en yüksek Nomura.",
