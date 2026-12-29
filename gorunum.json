@@ -1,6 +1,6 @@
 {
- "t": "2026-12-29 08:48",
- "bak": "2026-12-29 08:48",
+ "t": "2026-12-29 09:06",
+ "bak": "2026-12-29 09:06",
  "kur": {
   "simdi": 51.66,
   "on2": 61.89
@@ -49,7 +49,7 @@
   },
   {
    "t": "2027-01-21",
-   "b": "Merkez Bankası faiz kararı",
+   "b": "Türkiye faiz kararı",
    "e": [
     "usd",
     "eur",
@@ -86,7 +86,7 @@
    "y": -1,
    "o": 3,
    "b": "Altın son 14 ayın en düşüğüne indi",
-   "m": "Ons altın 3.513 dolara kadar geriledi, haftalık kayıp %9 dolayında. Nedeni, ABD'de faiz artışı beklentisi ve güçlü dolar.",
+   "m": "ABD'de faiz artışı beklentisi ve güçlü dolar altını düşürdü. Ons altın 3.513 dolara kadar geriledi, haftalık kayıp %9 dolayında oldu.",
    "k": {
     "ad": "Yahoo Finance",
     "u": "https://finance.yahoo.com/markets/commodities/articles/gold-falls-14-month-low-095119261.html"
@@ -102,8 +102,8 @@
    ],
    "y": 1,
    "o": 2,
-   "b": "Türkiye'de yıllık enflasyon %30'un üstüne çıktı",
-   "m": "Kasımda fiyatlar aylık %1,11, yıllık %30,08 arttı. Oran ekimde %29,77 idi.",
+   "b": "Türkiye'de yıllık enflasyon %30'u aştı",
+   "m": "Fiyatlar hızlı artınca TL değer kaybeder, altın ve döviz TL olarak pahalanır. Yıllık enflasyon ekimde %29,77 iken kasımda %30,08 oldu.",
    "k": {
     "ad": "Forbes Türkiye",
     "u": "https://www.forbes.com.tr/ekonomi/kasim-ayi-enflasyonu-yuzde-1-11-yillik-enflasyon-yuzde-30-08-oldu",
@@ -119,8 +119,8 @@
    ],
    "y": -1,
    "o": 3,
-   "b": "ABD faizi %4,00-4,25 aralığına çıkardı",
-   "m": "Bu yılın ikinci artışıydı. Kararın ardından gram altın gün içindeki en yüksek değerinden %1,8 geriledi.",
+   "b": "ABD Merkez Bankası faizi artırdı",
+   "m": "Yüksek faiz altına ilgiyi azaltır. Faiz %4,00-4,25 oldu, bu yılın ikinci artışıydı. Gram altın o gün gördüğü en yüksek değerden %1,8 geriledi.",
    "k": {
     "ad": "Ekonomim",
     "u": "https://www.ekonomim.com/ekonomi/fedin-faiz-karari-sonrasi-altin-fiyatlari-yon-degistirdi-haberi-936493",
@@ -136,8 +136,8 @@
    ],
    "y": 0,
    "o": 3,
-   "b": "Merkez Bankası faizi %36'da tuttu",
-   "m": "Karar beklentiye uygundu. Ekimdeki indirimin ardından faize dokunulmadı.",
+   "b": "Türkiye'de faiz %36'da kaldı",
+   "m": "Karar beklendiği gibi çıktığı için fiyatlara etkisi sınırlı. Merkez Bankası ekimde faizi indirmişti.",
    "k": {
     "ad": "Forbes Türkiye",
     "u": "https://www.forbes.com.tr/ekonomi/merkez-bankasi-yilin-son-toplantisinda-politika-faizini-yuzde-36-da-sabit-tuttu",
@@ -153,7 +153,7 @@
    "y": -1,
    "o": 2,
    "b": "Citi altın hedefini 3.700 dolara indirdi",
-   "m": "Üç aylık hedef önceden 4.500 dolardı. Standard Chartered da üç aylık hedefini 3.700 dolar olarak açıkladı.",
+   "m": "Büyük bir banka altından daha az artış bekliyor. Üç aylık hedefi önceden 4.500 dolardı. Standard Chartered da 3.700 dolar bekliyor.",
    "k": {
     "ad": "YatırımX",
     "u": "https://www.yatirimx.com.tr/piyasa/25-yabanci-kurumdan-2027-altin-tahmini-beklentiler-dustu/29867",
@@ -169,7 +169,7 @@
    "y": 1,
    "o": 2,
    "b": "Avrupa Merkez Bankası faizi artırdı",
-   "m": "Mevduat faizi %2,50'den %2,75'e çıktı. Bu yılın üçüncü artışıydı.",
+   "m": "Yüksek faiz euroyu daha cazip kılar. Faiz %2,50'den %2,75'e çıktı, bu yılın üçüncü artışıydı.",
    "k": {
     "ad": "Borsa Gündem",
     "u": "https://www.borsagundem.com.tr/avrupa-merkez-bankasi-yilin-son-faiz-kararini-acikladi",
@@ -186,8 +186,8 @@
    ],
    "y": 1,
    "o": 2,
-   "b": "Asgari ücret %30 arttı",
-   "m": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor. Fiyatları da artırabilir.",
+   "b": "Asgari ücrete %30 zam yapıldı",
+   "m": "Zam fiyatları artırabilir. TL değer kaybederse altın ve döviz TL olarak pahalanır. Net asgari ücret 1 Ocak'tan itibaren 36.521 TL.",
    "k": {
     "ad": "Sözcü",
     "u": "https://www.sozcu.com.tr/2027-asgari-ucret-belli-oldu-asgari-ucret-ne-kadar-oldu-yuzde-kac-zam-yapildi-p392755",
@@ -203,8 +203,8 @@
    ],
    "y": 1,
    "o": 2,
-   "b": "ABD ekonomisinden zayıf haberler geldi",
-   "m": "Kasımda dayanıklı mal siparişleri %1,6, yeni konut satışları %11 düştü. Bu veriler altına alıcı getirdi.",
+   "b": "ABD'den zayıf veriler geldi, altın yükseldi",
+   "m": "Ekonomi zayıflarsa faiz artışı zorlaşır, bu altına yarar. Kasımda dayanıklı mal siparişleri %1,6, yeni konut satışları %11 düştü.",
    "k": {
     "ad": "Mitrade",
     "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-mixed-us-data-christmas"
@@ -218,8 +218,8 @@
    ],
    "y": -1,
    "o": 2,
-   "b": "ABD Küba'yı vurdu, altın buna rağmen düştü",
-   "m": "Havana Limanı'ndaki askerî tesis ve tersane hedef alındı. Dolar güçlendi, ons altın %1'den fazla gerileyip 3.600 dolar dolayına indi.",
+   "b": "Dolar güçlendi, altın %1,1 düştü",
+   "m": "Siyasi gerilim genelde altını yükseltir, ancak bu kez yatırımcı dolara yöneldi. ABD'nin Küba'ya saldırdığı gün ons altın 3.600 dolar dolayına indi.",
    "k": {
     "ad": "The National",
     "u": "https://www.thenationalnews.com/business/markets/2026/12/28/dollar-gains-and-stocks-falter-as-us-strike-on-cuba-rattles-investor-sentiment/"
@@ -231,16 +231,16 @@
    "ad": "Altın",
    "birim": "Gram altın",
    "kisa": {
-    "a1": "27 Ocak'ta ABD faizi artırırsa altın düşebilir, artırmazsa yükselebilir.",
-    "a3": "Bankalar üç aylık hedeflerini düşürdü, TL'nin değer kaybı ise gram altını destekliyor.",
-    "a6": "Altının dünya fiyatı düşebilir, TL'nin değer kaybı ise gram altını destekliyor.",
-    "a12": "Bankaların 2027 sonu hedefleri bugünün üstünde. Aynı bankalar 2026'da yanılmıştı."
+    "a1": "ABD'de beklenen faiz artışı altını zorluyor, doların TL karşısında artması destekliyor.",
+    "a3": "Kurumlar bölünmüş: kimi dünya fiyatının artmasını, kimi ilk üç ayda düşmesini bekliyor.",
+    "a6": "Kurumların çoğu 2027 ortası için artış bekliyor, yüksek ABD faizi ise risk.",
+    "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama 2026 tahminleri tutmamıştı."
    },
    "gorus": {
-    "a1": "Altın pazartesi %1'den fazla düştü, salı sabahı 3.600 dolar dolayında az da olsa toparlandı. ABD faizinin 27 Ocak'ta artması bekleniyor. Artarsa altın zorlanabilir, artmazsa rahatlayabilir. Yarın açıklanacak ABD Merkez Bankası tutanakları bu konuda ipucu verebilir. Dolar/TL'nin yavaş artması ve asgari ücret zammı ise gram altını TL tarafında destekliyor.",
-    "a3": "Kurumlar bölünmüş durumda. Citi ve Standard Chartered üç aylık hedefini 3.700 dolara indirdi, ING 4.000 dolar bekliyor. Ventura, Capital Economics, XM ve Zafer Ergezen ise düşüş riskine dikkat çekiyor. Baskının nedeni ABD faizi ve güçlü dolar. Asgari ücret zammı ve TL'deki değer kaybı gram altını TL tarafında destekliyor.",
-    "a6": "İlk altı ayda görüşler ayrışıyor: bankaların çoğu 4.000 doların üstünü beklerken Capital Economics ve Zafer Ergezen önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını aşağı çekiyor. Devletlerin altın alımı ve TL'nin değer kaybı ise gram altını yukarı itiyor. ABD'nin faiz artışlarını ne zaman bitireceği belirleyici.",
-    "a12": "İncelediğimiz bankaların 2027 hedefleri bugünkü fiyatın üstünde, ama birçoğu hedefini düşürdü. Gerekçeleri devletlerin altın alımı ve ABD'de faiz artışlarının yıl içinde bitmesi. Trading Economics'in modeli ise 3.298 dolara düşüş gösteriyor. TL'nin değer kaybı gram altını yukarı itiyor. Aynı bankalar 2026 için de yükseliş beklemişti, ama dünya fiyatı düştü."
+    "a1": "Ons altın 28 Aralık'ta %1,1 düştü, 29 Aralık sabahı 3.610 dolara toparlandı. ABD'nin 27 Ocak'ta faizi artırması bekleniyor. Artırırsa altın zorlanabilir, artırmazsa rahatlayabilir. 30 Aralık'ta yayımlanacak toplantı tutanakları bu konuda ipucu verebilir. Doların TL karşısında yavaş yavaş artması ise gram altını destekliyor.",
+    "a3": "Ons altın için kurumlar bölünmüş durumda. Citi ve Standard Chartered üç ay sonrası için 3.700 dolar, ING yılın ilk yarısı için ortalama 4.000 dolar bekliyor. Ventura, Capital Economics, XM ve Zafer Ergezen ise düşüş riski görüyor. Yüksek ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Doların TL karşısında artması ise gram altını destekliyor.",
+    "a6": "Bankaların çoğu ons altını 4.000 doların üstünde bekliyor. Capital Economics ve Zafer Ergezen ise önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Merkez bankalarının alımı ve TL'nin değer kaybı gram altını destekliyor. Yönü en çok, ABD'nin faiz artışlarını ne zaman bitireceği belirleyecek.",
+    "a12": "İncelenen bankaların 2027 hedefleri bugünkü fiyatın üstünde, ama birçoğu hedefini düşürdü. Bankalar, merkez bankalarının altın alımına ve ABD'de faiz artışlarının bitmesine güveniyor. Trading Economics'in modeli ise 3.298 dolara düşüş gösteriyor. TL'nin değer kaybı gram altını destekliyor. Aynı bankalar 2026 için de artış beklemişti, dünya fiyatı ise düştü."
    },
    "etken": [
     {
@@ -251,13 +251,11 @@
       2,
       1
      ],
-     "b": "ABD'de faizin yeniden artması bekleniyor",
+     "b": "ABD'de faizin artması bekleniyor",
      "z": [
-      "ABD'de fiyatlar hızlı artıyor",
-      "Faizin artması bekleniyor",
-      "Altın yerine faiz seçiliyor"
+      "Faiz artınca para faize yönelir, altına ilgi azalır."
      ],
-     "a": "ABD faizi %4,00-4,25. Piyasa ocakta yeni bir artışa %80'in üstünde, martta bir artışa daha yaklaşık %60 olasılık veriyor.",
+     "a": "ABD faizi şu an %4,00-4,25. Piyasa, ocakta artış olasılığını %80'in üstünde görüyor. Martta bir artış daha olma olasılığı ise yaklaşık %60.",
      "t": "2026-12-29",
      "k": {
       "ad": "Trading Economics",
@@ -269,18 +267,16 @@
     {
      "y": 1,
      "v": [
-      2,
-      2,
       1,
-      1
+      1,
+      1,
+      0
      ],
-     "b": "Asgari ücret %30 arttı",
+     "b": "Asgari ücret zammı fiyatları artırabilir",
      "z": [
-      "Ücretler arttı",
-      "Fiyatlar da artabilir",
-      "TL zayıflarsa gram altın yükselir"
+      "Fiyatlar artıp TL değer kaybederse gram altın TL olarak pahalanır."
      ],
-     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "a": "Net asgari ücret 1 Ocak'tan itibaren %30 zamla 28.075 TL'den 36.521 TL'ye çıkıyor. Geçmişte zammın altına tek başına etkisi sınırlı kaldı.",
      "t": "2026-12-22",
      "k": {
       "ad": "Sözcü",
@@ -300,9 +296,7 @@
      ],
      "b": "Dolar dünyada güçlü",
      "z": [
-      "ABD faizi yüksek",
-      "Dolar değerleniyor",
-      "Altın diğer ülkelere pahalı geliyor"
+      "Altın dünyada dolarla satılır. Dolar güçlenince diğer ülkeler için pahalanır, talep azalır."
      ],
      "a": "Doların başlıca paralara karşı değerini ölçen endeks 106,41 puanda, yaklaşık 21 ayın en yüksek düzeyine yakın.",
      "t": "2026-12-29",
@@ -322,11 +316,9 @@
       2,
       3
      ],
-     "b": "Devletler altın almayı sürdürüyor",
+     "b": "Merkez bankaları altın almayı sürdürüyor",
      "z": [
-      "Merkez bankaları alıyor",
-      "Alıcı sayısı artıyor",
-      "Fiyat destekleniyor"
+      "Düzenli alım, altının dünya fiyatını destekliyor."
      ],
      "a": "Merkez bankaları yılın ilk dokuz ayında 675 ton altın aldı. Dünya Altın Konseyi 2027 alımlarının da son on yılın ortalamasını aşmasını bekliyor.",
      "t": "2026-12-14",
@@ -339,16 +331,14 @@
     {
      "y": 1,
      "v": [
-      1,
+      2,
       2,
       2,
       3
      ],
      "b": "Doların TL karşısında artması bekleniyor",
      "z": [
-      "TL alım gücü kaybediyor",
-      "Dolar TL'de artıyor",
-      "Gram altın TL'de destekleniyor"
+      "Gram altın dolar kuruyla hesaplanır. Dolar artınca gram altın da TL olarak artar."
      ],
      "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
      "t": "2026-12-11",
@@ -370,9 +360,7 @@
      ],
      "b": "ABD'de faiz artışları 2027'de bitebilir",
      "z": [
-      "Enflasyon yavaşlar",
-      "Faiz artışı durur",
-      "Altına ilgi geri döner"
+      "Artışlar durursa altına ilgi yeniden artabilir."
      ],
      "a": "Bankaların toparlanma beklentisi buna dayanıyor. Artışlar sürerse bu destek gelmez.",
      "t": "2026-12-22",
@@ -391,13 +379,11 @@
       1,
       1
      ],
-     "b": "Savaş ve petrol iki yöne de itebilir",
+     "b": "Savaş ve petrol altını iki yönde de etkileyebilir",
      "z": [
-      "Gerilim artıyor",
-      "Güvenli diye altın alınıyor",
-      "Petrol pahalanıp faizi de yükseltiyor"
+      "Gerilim altına talebi artırır. Ama petrol pahalanırsa faizler de yükselir, bu altını düşürebilir."
      ],
-     "a": "Brent petrol 90 dolar dolayında. Pazartesi Hürmüz Boğazı'nda iki tanker daha vuruldu. İran, yaptırımlar ve abluka kalkmadan ABD ile görüşmeyeceğini söylüyor. Havana saldırısının petrole etkisi ise kısa sürdü.",
+     "a": "Brent petrol 90 dolar dolayında. 28 Aralık'ta Hürmüz Boğazı'nda iki tanker daha vuruldu. İran, yaptırımlar ve abluka kalkmadan ABD ile görüşmeyeceğini söylüyor. ABD'nin Küba'ya saldırısı ise petrolü kısa süre etkiledi.",
      "t": "2026-12-29",
      "k": {
       "ad": "Business Recorder",
@@ -517,7 +503,7 @@
      {
       "ad": "Citi",
       "y": 1,
-      "b": "Üç aylık hedefini 4.500 dolardan 3.700 dolara indirdi.",
+      "b": "Üç ay sonrası için 3.700 dolar, bugünkü fiyatın biraz üstü. Önceki hedefi 4.500 dolardı.",
       "t": "2026-12-16",
       "k": {
        "ad": "YatırımX",
@@ -563,7 +549,7 @@
      {
       "ad": "Standard Chartered",
       "y": 1,
-      "b": "Üç aylık hedefi 3.700 dolar, görüşünü nötre çekti.",
+      "b": "Üç ay sonrası için 3.700 dolar, bugünkü fiyatın biraz üstü.",
       "t": "2026-12-16",
       "k": {
        "ad": "YatırımX",
@@ -1256,14 +1242,14 @@
    "ad": "Gümüş",
    "birim": "Gram gümüş",
    "kisa": {
-    "a1": "Yüksek ABD faizi gümüşü altından daha çok düşürüyor.",
-    "a3": "Yüksek ABD faizi gümüşü zorluyor, Citi üç aylık hedefini 45 dolara indirdi.",
-    "a6": "Beklentilerin çoğu yukarı yönlü, güneş panellerinde azalan kullanım ise risk.",
+    "a1": "Yüksek ABD faizi gümüşü zorluyor. Gümüşün fiyatı altından daha sert oynuyor.",
+    "a3": "Kurumların mart beklentisi bugünkü fiyatın üstünde, yüksek ABD faizi ise risk.",
+    "a6": "Kurumların çoğu artış bekliyor. Güneş panellerinde daha az gümüş kullanılması ise risk.",
     "a12": "Bankaların çoğu artış bekliyor, Capital Economics ise 33,80 dolara düşüş öngörüyor."
    },
    "gorus": {
-    "a1": "ABD faizinin artma olasılığı gümüşü de zorluyor. Sanayide kullanıldığı için ekonomi haberlerinden altına göre daha çok etkileniyor.",
-    "a3": "ABD faizi yüksek kaldıkça gümüş baskı altında. Bankaların mart hedeflerinin çoğu 45 ile 54 dolar arasında. Capital Economics fiyatın yerinde saymasını bekliyor, TD Securities ise ilk yarıda 40 dolara gerileme olabileceğini söylüyor. Bugünkü fiyat 42 dolar dolayında. Gümüş altından yaklaşık iki kat sert oynar.",
+    "a1": "ABD'de faizin artma olasılığı gümüşü de zorluyor. Gümüş sanayide de kullanıldığı için ekonomi haberlerinden altına göre daha çok etkileniyor.",
+    "a3": "ABD faizi yüksek kaldıkça gümüş zorlanıyor. Yine de kurumların mart beklentilerinin çoğu 45 ile 54 dolar arasında, bugünkü fiyat ise 42 dolar dolayında. Capital Economics fiyatın yerinde saymasını bekliyor, TD Securities ilk yarıda 40 dolara gerileme olabileceğini söylüyor. Gümüşün fiyatı altından yaklaşık iki kat sert oynar.",
     "a6": "Kurumların çoğunun yıl ortası beklentisi bugünkü fiyatın üstünde. Capital Economics ise 35,30 dolara düşüş bekliyor, TD Securities ilk yarıda 40 dolara gerileme riski görüyor. Güneş paneli üreticileri daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
     "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama aralarındaki fark çok büyük. Capital Economics ve Trading Economics'in modeli ise 34 dolar dolayına düşüş gösteriyor. Güneş panellerinde daha az gümüş kullanılması talebi azaltabilir. Gümüş en oynak seçenek, yanılma payı da en yüksek."
    },
@@ -1276,13 +1262,11 @@
       2,
       1
      ],
-     "b": "ABD'de faizin yeniden artması bekleniyor",
+     "b": "ABD'de faizin artması bekleniyor",
      "z": [
-      "ABD'de fiyatlar hızlı artıyor",
-      "Faizin artması bekleniyor",
-      "Gümüş yerine faiz seçiliyor"
+      "Faiz artınca para faize yönelir, gümüşe ilgi azalır."
      ],
-     "a": "ABD faizi %4,00-4,25. Piyasa ocakta yeni bir artışa %80'in üstünde, martta bir artışa daha yaklaşık %60 olasılık veriyor.",
+     "a": "ABD faizi şu an %4,00-4,25. Piyasa, ocakta artış olasılığını %80'in üstünde görüyor. Martta bir artış daha olma olasılığı ise yaklaşık %60.",
      "t": "2026-12-29",
      "k": {
       "ad": "Trading Economics",
@@ -1301,9 +1285,7 @@
      ],
      "b": "Güneş panellerinde daha az gümüş kullanılıyor",
      "z": [
-      "Üreticiler tasarruf ediyor",
-      "Talep azalıyor",
-      "Piyasada gümüş bollaşıyor"
+      "Üreticiler daha az gümüş aldığı için talep azalıyor, bu fiyatı düşürebilir."
      ],
      "a": "Metals Focus, 2026'daki 35 milyon onsluk açığın 2027'de 37 milyon onsluk fazlaya dönmesini bekliyor.",
      "t": "2026-12-18",
@@ -1323,9 +1305,7 @@
      ],
      "b": "Doların TL karşısında artması bekleniyor",
      "z": [
-      "TL alım gücü kaybediyor",
-      "Dolar TL'de artıyor",
-      "Gram gümüş TL'de destekleniyor"
+      "Gram gümüş dolar kuruyla hesaplanır. Dolar artınca gram gümüş de TL olarak artar."
      ],
      "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
      "t": "2026-12-11",
@@ -1347,9 +1327,7 @@
      ],
      "b": "ABD'de faiz artışları 2027'de bitebilir",
      "z": [
-      "Enflasyon yavaşlar",
-      "Faiz artışı durur",
-      "Gümüşe ilgi geri döner"
+      "Artışlar durursa gümüşe ilgi yeniden artabilir."
      ],
      "a": "Bankaların toparlanma beklentisi buna dayanıyor.",
      "t": "2026-12-22",
@@ -1388,7 +1366,7 @@
      {
       "ad": "Citi",
       "y": 1,
-      "b": "Üç aylık hedefini 70 dolardan 45 dolara indirdi.",
+      "b": "Üç ay sonrası için 45 dolar, bugünkü fiyatın biraz üstü. Önceki hedefi 70 dolardı.",
       "t": "2026-12-22",
       "k": {
        "ad": "aktiencheck",
@@ -2076,10 +2054,10 @@
     "a1": "TL yavaş yavaş değer kaybediyor, yüksek TL faizi artışı frenliyor.",
     "a3": "Bankaların mart sonu tahminleri 53 ile 54,40 TL arasında.",
     "a6": "Bankaların haziran sonu tahminleri 54,90 ile 57,15 TL arasında.",
-    "a12": "Anketteki beklenti 12 ay sonra 61,89 TL. Fiyatların da %24 artması bekleniyor."
+    "a12": "Beklenti 12 ay sonra 61,89 TL. Aynı sürede fiyatların da %24 artması bekleniyor."
    },
    "gorus": {
-    "a1": "Merkez Bankası'nın faizi 21 Ocak'ta %36'da tutması bekleniyor. Yüksek TL faizi artışı frenliyor, döviz rezervlerinin zayıflığı ise yukarı itiyor.",
+    "a1": "Merkez Bankası'nın 21 Ocak'ta faizi %36'da tutması bekleniyor. Yüksek TL faizi dolardaki artışı yavaşlatıyor. Döviz rezervinin azalması ise kuru yukarı itebilir.",
     "a3": "ING, MUFG, BBVA, JP Morgan, HSBC ve Société Générale mart sonu için 53 ile 54,40 TL arasında bir değer bekliyor. Bu, üç ayda yaklaşık %3-5 artış demek. HSBC ve Société Générale TL faizinde indirimin martta yeniden başlamasını bekliyor. Merkez Bankası'nın faizi ve döviz rezervi, artışın hızını belirleyecek.",
     "a6": "ING, MUFG, BBVA, HSBC ve JP Morgan haziran sonu için 54,90 ile 57,15 TL arasında bir değer bekliyor. Bu, altı ayda yaklaşık %6-11 artış demek. Faiz indirimleri hızlanırsa ya da rezervler zayıflarsa artış da hızlanabilir.",
     "a12": "Türk aracı kurumları da yabancı bankalar da doların 2027'de artmasını bekliyor. Tahminler 60 ile 65 TL arasında, yani yaklaşık %16 ile %26 artış. Aynı dönemde fiyatların %24 artması bekleniyor. Bu yüzden dolar tutmak tek başına kazanç anlamına gelmeyebilir."
@@ -2095,9 +2073,7 @@
      ],
      "b": "TL yavaş yavaş değer kaybediyor",
      "z": [
-      "Fiyatlar artıyor",
-      "TL alım gücü kaybediyor",
-      "Dolar TL'de artıyor"
+      "Türkiye'de fiyatlar hızlı arttığı için TL'nin değeri düşüyor, dolar TL olarak artıyor."
      ],
      "a": "Merkez Bankası anketinde 12 ay sonrası dolar beklentisi 61,89 TL, enflasyon beklentisi %24,11.",
      "t": "2026-12-11",
@@ -2112,18 +2088,16 @@
     {
      "y": 1,
      "v": [
-      2,
-      2,
       1,
-      1
+      1,
+      1,
+      0
      ],
-     "b": "Asgari ücret %30 arttı",
+     "b": "Asgari ücret zammı fiyatları artırabilir",
      "z": [
-      "Ücretler arttı",
-      "Fiyatlar da artabilir",
-      "TL zayıflarsa dolar yükselir"
+      "Fiyatlar artıp TL değer kaybederse dolar TL olarak artar."
      ],
-     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "a": "Net asgari ücret 1 Ocak'tan itibaren %30 zamla 28.075 TL'den 36.521 TL'ye çıkıyor. Geçmişte zammın dolara belirgin bir ek etkisi görülmedi.",
      "t": "2026-12-22",
      "k": {
       "ad": "Sözcü",
@@ -2141,11 +2115,9 @@
       1,
       1
      ],
-     "b": "Merkez Bankası'nın döviz rezervi yeniden azaldı",
+     "b": "Merkez Bankası'nın döviz rezervi azaldı",
      "z": [
-      "Rezerv azaldı",
-      "Kuru frenleme gücü zayıfladı",
-      "Kur üzerindeki baskı arttı"
+      "Rezerv azalınca kurdaki artışı yavaşlatmak zorlaşır."
      ],
      "a": "Resmî rezerv varlıkları 18 Aralık haftasında %0,7 azalarak 143,3 milyar dolara indi.",
      "t": "2026-12-24",
@@ -2166,11 +2138,9 @@
      ],
      "b": "TL faizi yüksek",
      "z": [
-      "TL faizi %36",
-      "Parası olan TL'de kalıyor",
-      "Dolara talep azalıyor"
+      "TL'de kalmak daha çok kazandırdığı için dolara talep azalıyor."
      ],
-     "a": "Deutsche Bank faizin yılın ilk aylarında yüksek kalmasını, indirimlerin baharda yeniden başlamasını ve yıl ortasında %33'e inmesini bekliyor.",
+     "a": "Merkez Bankası faizi %36. Deutsche Bank faizin yılın ilk aylarında yüksek kalmasını, indirimlerin baharda yeniden başlamasını ve yıl ortasında %33'e inmesini bekliyor.",
      "t": "2026-12-23",
      "k": {
       "ad": "Para Ajansı",
@@ -2189,9 +2159,7 @@
      ],
      "b": "Dolar dünyada güçlü",
      "z": [
-      "ABD faizi yüksek",
-      "Dolara ilgi artıyor",
-      "Dolar değerleniyor"
+      "ABD faizi yüksek olduğu için dünyada dolara talep artıyor."
      ],
      "a": "Doların başlıca paralara karşı değerini ölçen endeks 106,41 puanda. Piyasa ocakta ABD faizinin artmasını bekliyor.",
      "t": "2026-12-29",
@@ -2608,13 +2576,13 @@
    "ad": "Euro",
    "birim": "Euro",
    "kisa": {
-    "a1": "Euro dolar karşısında zayıf, TL'deki değer kaybı bunu dengeliyor.",
-    "a3": "Bankalar bölünmüş: kimi 1,05 dolara düşüş, kimi 1,08-1,13 dolar bekliyor.",
-    "a6": "Yaza doğru toparlanma bekleyenler var. Nisandaki Fransa seçimi belirsizlik yaratıyor.",
+    "a1": "Euro dolar karşısında zayıf. TL'nin değer kaybı ise euroyu TL olarak destekliyor.",
+    "a3": "Kurumların çoğu 1,08-1,13 dolara artış, bazıları 1,05 dolara düşüş bekliyor.",
+    "a6": "Bankaların çoğu yaza doğru artış bekliyor. Nisandaki Fransa seçimi ise belirsizlik.",
     "a12": "24 yabancı kurumun 18'i euronun dolar karşısında güçlenmesini bekliyor."
    },
    "gorus": {
-    "a1": "ING, ocakta euronun dolar karşısında biraz daha gerileyebileceğini söylüyor. TL'nin değer kaybı bu düşüşü TL tarafında dengeleyebilir.",
+    "a1": "ING, euronun ocakta dolar karşısında biraz daha gerileyebileceğini söylüyor. TL de değer kaybettiği için euronun TL karşılığı bu düşüşten daha az etkilenebilir.",
     "a3": "Nordea ve Investec euronun yılın ilk yarısında 1,05 dolara inebileceğini söylüyor, çünkü ABD faizi daha yüksek. UBS mart için 1,10, MUFG ilk çeyrek için 1,08 dolar bekliyor. TL'nin değer kaybı ise euronun TL karşılığını yukarı itiyor.",
     "a6": "Bankaların çoğu haziran için 1,08 ile 1,15 dolar arasında bir toparlanma bekliyor. Nordea ve Investec ilk yarıda 1,05 dolara gerileme, JP Morgan haziranda 1,06 dolar öngörüyor. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlikler.",
     "a12": "İncelenen 24 yabancı kurumun 18'i euronun 2027'de dolar karşısında toparlanmasını bekliyor. Buna TL'nin beklenen değer kaybı da eklenince TL karşılığı artabilir. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlik."
@@ -2628,13 +2596,11 @@
       1,
       1
      ],
-     "b": "Dolar eurodan daha çok faiz veriyor",
+     "b": "Dolar, eurodan daha çok faiz getiriyor",
      "z": [
-      "ABD faizi %4,00-4,25",
-      "Euro faizi %2,75",
-      "Para dolara gidiyor"
+      "ABD faizi %4,00-4,25, euro faizi %2,75. Bu fark parayı euro yerine dolara çekiyor."
      ],
-     "a": "Aradaki fark euroyu zayıf tutuyor. ABD'de yeni artış gelirse fark yeniden açılır.",
+     "a": "Fark, euroyu dolar karşısında zayıf tutuyor. ABD ocakta faizi yeniden artırırsa fark daha da açılır.",
      "t": "2026-12-18",
      "k": {
       "ad": "StoneX",
@@ -2653,9 +2619,7 @@
      ],
      "b": "Avrupa'da faiz yükseldi",
      "z": [
-      "Euro faizi arttı",
-      "Euro biraz daha çok kazandırıyor",
-      "Euro destekleniyor"
+      "Euronun faizi artınca euroda kalmak daha cazip olur, bu euroyu destekler."
      ],
      "a": "Avrupa Merkez Bankası aralıkta faizi %2,75'e çıkardı. UBS ve UniCredit martta %3,00 bekliyor, Deutsche Bank ise artışların bittiğini düşünüyor.",
      "t": "2026-12-23",
@@ -2668,18 +2632,16 @@
     {
      "y": 1,
      "v": [
-      2,
-      2,
       1,
-      1
+      1,
+      1,
+      0
      ],
-     "b": "Asgari ücret %30 arttı",
+     "b": "Asgari ücret zammı fiyatları artırabilir",
      "z": [
-      "Ücretler arttı",
-      "Fiyatlar da artabilir",
-      "TL zayıflarsa euro yükselir"
+      "Fiyatlar artıp TL değer kaybederse euro TL olarak artar."
      ],
-     "a": "Net asgari ücret 1 Ocak'tan itibaren 28.075 TL'den 36.521 TL'ye çıkıyor.",
+     "a": "Net asgari ücret 1 Ocak'tan itibaren %30 zamla 28.075 TL'den 36.521 TL'ye çıkıyor. TL geçmiş yıllarda zamdan bağımsız olarak da değer kaybediyordu.",
      "t": "2026-12-22",
      "k": {
       "ad": "Sözcü",
@@ -2699,9 +2661,7 @@
      ],
      "b": "Doların TL karşısında artması bekleniyor",
      "z": [
-      "TL alım gücü kaybediyor",
-      "Dolar TL'de artıyor",
-      "Euro TL'de destekleniyor"
+      "TL değer kaybedince euro da TL olarak artar."
      ],
      "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
      "t": "2026-12-11",
