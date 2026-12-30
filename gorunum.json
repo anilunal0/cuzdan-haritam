@@ -1,8 +1,8 @@
 {
- "t": "2026-12-29 09:06",
- "bak": "2026-12-29 20:43",
+ "t": "2026-12-30 08:48",
+ "bak": "2026-12-30 08:48",
  "kur": {
-  "simdi": 51.66,
+  "simdi": 51.7,
   "on2": 61.89
  },
  "enf": 24.11,
@@ -224,6 +224,22 @@
     "ad": "The National",
     "u": "https://www.thenationalnews.com/business/markets/2026/12/28/dollar-gains-and-stocks-falter-as-us-strike-on-cuba-rattles-investor-sentiment/"
    }
+  },
+  {
+   "t": "2026-12-29",
+   "s": "2026-12-30 08:48",
+   "g": [
+    "altin",
+    "eur"
+   ],
+   "y": -1,
+   "o": 2,
+   "b": "Euro yılın en düşüğüne indi, altın %1,4 düştü",
+   "m": "ABD'de faizin artacağı beklentisi doları güçlendirdi, bu altını ve euroyu düşürdü. Euro 1,0621 dolara, ons altın 3.542 dolara indi.",
+   "k": {
+    "ad": "FXStreet",
+    "u": "https://www.fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040"
+   }
   }
  ],
  "grup": {
@@ -232,14 +248,14 @@
    "birim": "Gram altın",
    "kisa": {
     "a1": "ABD'de beklenen faiz artışı altını zorluyor, doların TL karşısında artması destekliyor.",
-    "a3": "Kurumlar bölünmüş: kimi dünya fiyatının artmasını, kimi ilk üç ayda düşmesini bekliyor.",
+    "a3": "Kurumlar ikiye bölünmüş: kimi dünya fiyatının artmasını, kimi düşmesini bekliyor.",
     "a6": "Kurumların çoğu 2027 ortası için artış bekliyor, yüksek ABD faizi ise risk.",
     "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama 2026 tahminleri tutmamıştı."
    },
    "gorus": {
-    "a1": "Ons altın 28 Aralık'ta %1,1 düştü, 29 Aralık sabahı 3.610 dolara toparlandı. ABD'nin 27 Ocak'ta faizi artırması bekleniyor. Artırırsa altın zorlanabilir, artırmazsa rahatlayabilir. 30 Aralık'ta yayımlanacak toplantı tutanakları bu konuda ipucu verebilir. Doların TL karşısında yavaş yavaş artması ise gram altını destekliyor.",
-    "a3": "Ons altın için kurumlar bölünmüş durumda. Citi ve Standard Chartered üç ay sonrası için 3.700 dolar, ING yılın ilk yarısı için ortalama 4.000 dolar bekliyor. Ventura, Capital Economics, XM ve Zafer Ergezen ise düşüş riski görüyor. Yüksek ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Doların TL karşısında artması ise gram altını destekliyor.",
-    "a6": "Bankaların çoğu ons altını 4.000 doların üstünde bekliyor. Capital Economics ve Zafer Ergezen ise önce sert bir düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Merkez bankalarının alımı ve TL'nin değer kaybı gram altını destekliyor. Yönü en çok, ABD'nin faiz artışlarını ne zaman bitireceği belirleyecek.",
+    "a1": "Ons altın 29 Aralık'ta %1,4 düştü, 30 Aralık sabahı 3.530 dolarla 5 haftanın en düşüğünü gördü. ABD'nin 27 Ocak'ta faizi artırması bekleniyor. Artırırsa altın zorlanabilir, artırmazsa rahatlayabilir. 30 Aralık akşamı yayımlanacak toplantı tutanakları ipucu verebilir. Doların TL karşısında yavaş yavaş artması ise gram altını destekliyor.",
+    "a3": "Ons altın için kurumlar ikiye bölünmüş durumda. Citi ve Standard Chartered üç ay sonrası için 3.700 dolar, ING yılın ilk yarısı için ortalama 4.000 dolar bekliyor. MKS PAMP, Capital Economics, XM ve Zafer Ergezen ise düşüş riski görüyor. Yüksek ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Doların TL karşısında artması ise gram altını destekliyor.",
+    "a6": "Bankaların çoğu ons altını 4.000 doların üstünde bekliyor. Capital Economics, MKS PAMP ve Zafer Ergezen ise önce düşüş öngörüyor. ABD faizi ve güçlü dolar dünya fiyatını baskılıyor. Merkez bankalarının alımı ve TL'nin değer kaybı gram altını destekliyor. Yönü en çok, ABD'nin faiz artışlarını ne zaman bitireceği belirleyecek.",
     "a12": "İncelenen bankaların 2027 hedefleri bugünkü fiyatın üstünde, ama birçoğu hedefini düşürdü. Bankalar, merkez bankalarının altın alımına ve ABD'de faiz artışlarının bitmesine güveniyor. Trading Economics'in modeli ise 3.298 dolara düşüş gösteriyor. TL'nin değer kaybı gram altını destekliyor. Aynı bankalar 2026 için de artış beklemişti, dünya fiyatı ise düştü."
    },
    "etken": [
@@ -255,11 +271,11 @@
      "z": [
       "Faiz artınca para faize yönelir, altına ilgi azalır."
      ],
-     "a": "ABD faizi şu an %4,00-4,25. Piyasa, ocakta artış olasılığını %80'in üstünde görüyor. Martta bir artış daha olma olasılığı ise yaklaşık %60.",
-     "t": "2026-12-29",
+     "a": "ABD faizi şu an %4,00-4,25. Piyasa ocakta artış olasılığını %85, martta bir artış daha olma olasılığını %64 görüyor. ABD'nin 10 yıllık tahvil faizi de %5'in üstünde.",
+     "t": "2026-12-30",
      "k": {
-      "ad": "Trading Economics",
-      "u": "https://tradingeconomics.com/commodity/gold"
+      "ad": "Mitrade",
+      "u": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-below-3600-fomc-minutes"
      },
      "i": "faiz",
      "o": "fed"
@@ -298,12 +314,11 @@
      "z": [
       "Altın dünyada dolarla satılır. Dolar güçlenince diğer ülkeler için pahalanır, talep azalır."
      ],
-     "a": "Doların başlıca paralara karşı değerini ölçen endeks 106,41 puanda, yaklaşık 21 ayın en yüksek düzeyine yakın.",
-     "t": "2026-12-29",
+     "a": "Doların başlıca paralara karşı değerini ölçen endeks 106,83 puan dolayında, yaklaşık 21 ayın en yüksek düzeyine yakın.",
+     "t": "2026-12-30",
      "k": {
-      "ad": "Haber.com",
-      "u": "https://www.haber.com/ekonomi/altin-ve-gumuste-sinirli-toparlanma-gram-altin-6000-tl-seviyesinde-38418",
-      "tr": 1
+      "ad": "FXStreet",
+      "u": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-sees-a-profit-taking-pullback-ahead-of-fomc-minutes-202612300245"
      },
      "i": "dunya",
      "o": "dolar"
@@ -340,7 +355,7 @@
      "z": [
       "Gram altın dolar kuruyla hesaplanır. Dolar artınca gram altın da TL olarak artar."
      ],
-     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,7 TL.",
      "t": "2026-12-11",
      "k": {
       "ad": "Forbes Türkiye",
@@ -383,40 +398,17 @@
      "z": [
       "Gerilim altına talebi artırır. Ama petrol pahalanırsa faizler de yükselir, bu altını düşürebilir."
      ],
-     "a": "Brent petrol 90 dolar dolayında. 28 Aralık'ta Hürmüz Boğazı'nda iki tanker daha vuruldu. İran, yaptırımlar ve abluka kalkmadan ABD ile görüşmeyeceğini söylüyor. ABD'nin Küba'ya saldırısı ise petrolü kısa süre etkiledi.",
+     "a": "Brent petrol 29 Aralık'ta 89 dolara yakın kapandı. ABD basını, Trump'ın İran'da büyük çaplı operasyona dönmeyi değerlendirdiğini yazdı. İran, ABD'nin doğrudan görüşme teklifine yanıt vermedi.",
      "t": "2026-12-29",
      "k": {
-      "ad": "Business Recorder",
-      "u": "https://www.brecorder.com/news/40455779/oil-edges-up-as-hormuz-attacks-stoke-supply-concern"
+      "ad": "investingLive",
+      "u": "https://investinglive.com/commodities/trump-weighs-return-to-major-iran-combat-but-oil-slips-below-90/"
      },
      "i": "petrol"
     }
    ],
    "uzman": {
     "a1": [
-     {
-      "ad": "Reuters teknik analisti Wang Tao",
-      "y": -1,
-      "b": "Fiyat 3.586 doları sınayabilir, altında 3.536-3.565 dolar gündeme gelir.",
-      "t": "2026-12-24",
-      "k": {
-       "ad": "Ekonomim",
-       "u": "https://www.ekonomim.com/finans/haberler/altin-yeniden-yukselise-gecti-2027nin-ilk-yarisi-icin-uyari-haberi-939491",
-       "tr": 1
-      },
-      "yer": "dis"
-     },
-     {
-      "ad": "LiteFinance",
-      "y": 0,
-      "b": "3.581 ile 3.643 dolar arasında kalmasını bekliyor.",
-      "t": "2026-12-24",
-      "k": {
-       "ad": "LiteFinance",
-       "u": "https://www.litefinance.org/blog/analysts-opinions/gold-price-prediction-forecast/daily-and-weekly/"
-      },
-      "yer": "dis"
-     },
      {
       "ad": "JP Morgan",
       "y": -1,
@@ -478,7 +470,7 @@
      {
       "ad": "FXStreet analisti Sagar Dua",
       "y": -1,
-      "b": "3.600 doların altında kalırsa önce 3.551, sonra 3.426 dolara gerileyebilir.",
+      "b": "3.600 doların altında kaldıkça 3.426 dolara kadar gerileyebilir.",
       "t": "2026-12-22",
       "k": {
        "ad": "FXStreet",
@@ -571,8 +563,8 @@
      },
      {
       "ad": "Ventura Securities",
-      "y": -1,
-      "b": "Ocak-mart için 3.400-3.700 dolar.",
+      "y": 0,
+      "b": "Ocak-mart için 3.400-3.700 dolar. Bugünkü fiyat bu aralığın ortasında.",
       "t": "2026-11-26",
       "k": {
        "ad": "Nation Press",
@@ -642,11 +634,11 @@
      {
       "ad": "Zafer Ergezen",
       "y": -1,
-      "b": "Yılın ilk yarısında 3.300-3.400 dolara gerileme olabilir.",
-      "t": "2026-12-12",
+      "b": "Ocak-mart döneminde 3.250-3.450 dolara gerileme olabilir.",
+      "t": "2026-12-29",
       "k": {
-       "ad": "Milli Gazete",
-       "u": "https://www.milligazete.com.tr/2027-altin-fiyatlari-kac-dolar-olacak-gram-altin-6000-tlyi-koruyacak-mi-yil-sonu-hedefi-ne",
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/2027de-altin-mi-gumus-mu-kazandiracak-zafer-ergezenden-yuzde-50-getiri-tahmini-4294482",
        "tr": 1
       },
       "yer": "tr"
@@ -670,6 +662,29 @@
       "k": {
        "ad": "FXEmpire",
        "u": "https://www.fxempire.com/forecasts/article/gold-price-forecast-2027-more-downside-risk-before-the-next-rally-1655279"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.300 dolara gerileme olabilir.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Pepperstone stratejisti Dilin Wu",
+      "y": 0,
+      "b": "Yılın ilk yarısında dalgalı seyir, asıl toparlanmayı ikinci yarıda bekliyor.",
+      "t": "2026-12-30",
+      "k": {
+       "ad": "Business Recorder",
+       "u": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
       },
       "yer": "dis"
      }
@@ -733,8 +748,8 @@
      },
      {
       "ad": "Ventura Securities",
-      "y": 0,
-      "b": "Nisan-haziran için 3.600-4.000 dolar.",
+      "y": 1,
+      "b": "Nisan-haziran için 3.600-4.000 dolar, bugünkü fiyatın biraz üstü.",
       "t": "2026-11-26",
       "k": {
        "ad": "Nation Press",
@@ -800,6 +815,29 @@
        "tr": 1
       },
       "yer": "tr"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": -1,
+      "b": "Yılın ilk yarısında 3.300 dolara gerileme olabilir.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Pepperstone stratejisti Dilin Wu",
+      "y": 0,
+      "b": "Yılın ilk yarısında dalgalı seyir, asıl toparlanmayı ikinci yarıda bekliyor.",
+      "t": "2026-12-30",
+      "k": {
+       "ad": "Business Recorder",
+       "u": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
+      },
+      "yer": "dis"
      }
     ],
     "a12": [
@@ -1088,11 +1126,11 @@
      {
       "ad": "Zafer Ergezen",
       "y": 1,
-      "b": "Petrole bağlı olarak yıl sonu için 4.000-4.400 dolar.",
-      "t": "2026-12-12",
+      "b": "2027 sonu için yaklaşık 4.400 dolar.",
+      "t": "2026-12-29",
       "k": {
-       "ad": "Milli Gazete",
-       "u": "https://www.milligazete.com.tr/2027-altin-fiyatlari-kac-dolar-olacak-gram-altin-6000-tlyi-koruyacak-mi-yil-sonu-hedefi-ne",
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/2027de-altin-mi-gumus-mu-kazandiracak-zafer-ergezenden-yuzde-50-getiri-tahmini-4294482",
        "tr": 1
       },
       "yer": "tr"
@@ -1125,10 +1163,33 @@
       "ad": "Trading Economics",
       "y": -1,
       "b": "Modeli 12 ay sonrası için 3.298 dolar gösteriyor.",
-      "t": "2026-12-29",
+      "t": "2026-12-30",
       "k": {
        "ad": "Trading Economics",
        "u": "https://tradingeconomics.com/commodity/gold"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": 1,
+      "b": "2027 ortalaması için 4.300 dolar. 3.000 dolara düşme olasılığını %30 görüyor.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Pepperstone stratejisti Dilin Wu",
+      "y": 1,
+      "b": "2027'nin ikinci yarısında daha belirgin bir toparlanma bekliyor.",
+      "t": "2026-12-30",
+      "k": {
+       "ad": "Business Recorder",
+       "u": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
       },
       "yer": "dis"
      }
@@ -1227,7 +1288,7 @@
    "beklenti": {
     "b": "Bankaların 2027 sonu ons altın hedefleri",
     "br": "dolar",
-    "simdi": 3608,
+    "simdi": 3567,
     "alt": 4100,
     "ust": 5000,
     "m": "En düşük Commerzbank, en yüksek UBS, Société Générale, Bank of America ve TD Securities.",
@@ -1249,8 +1310,8 @@
    },
    "gorus": {
     "a1": "ABD'de faizin artma olasılığı gümüşü de zorluyor. Gümüş sanayide de kullanıldığı için ekonomi haberlerinden altına göre daha çok etkileniyor.",
-    "a3": "ABD faizi yüksek kaldıkça gümüş zorlanıyor. Yine de kurumların mart beklentilerinin çoğu 45 ile 54 dolar arasında, bugünkü fiyat ise 42 dolar dolayında. Capital Economics fiyatın yerinde saymasını bekliyor, TD Securities ilk yarıda 40 dolara gerileme olabileceğini söylüyor. Gümüşün fiyatı altından yaklaşık iki kat sert oynar.",
-    "a6": "Kurumların çoğunun yıl ortası beklentisi bugünkü fiyatın üstünde. Capital Economics ise 35,30 dolara düşüş bekliyor, TD Securities ilk yarıda 40 dolara gerileme riski görüyor. Güneş paneli üreticileri daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
+    "a3": "ABD faizi yüksek kaldıkça gümüş zorlanıyor. Yine de kurumların mart beklentilerinin çoğu 45 ile 54 dolar arasında, bugünkü fiyat ise 41,5 dolar dolayında. Zafer Ergezen 36-38 dolara, MKS PAMP ilk yarıda 35 dolara, TD Securities 40 dolara gerileme olabileceğini söylüyor. Gümüşün fiyatı altından yaklaşık iki kat sert oynar.",
+    "a6": "Kurumların çoğunun yıl ortası beklentisi bugünkü fiyatın üstünde. Capital Economics ise 35,30 dolara düşüş bekliyor, MKS PAMP ilk yarıda 35 dolara gerileme riski görüyor. Güneş paneli üreticileri daha az gümüş kullanıyor ve 2027'de piyasada fazla oluşması bekleniyor. Bu yüzden yukarı yönlü beklenti kesin görülmemeli.",
     "a12": "Bankaların 2027 sonu hedefleri bugünkü fiyatın üstünde, ama aralarındaki fark çok büyük. Capital Economics ve Trading Economics'in modeli ise 34 dolar dolayına düşüş gösteriyor. Güneş panellerinde daha az gümüş kullanılması talebi azaltabilir. Gümüş en oynak seçenek, yanılma payı da en yüksek."
    },
    "etken": [
@@ -1266,8 +1327,8 @@
      "z": [
       "Faiz artınca para faize yönelir, gümüşe ilgi azalır."
      ],
-     "a": "ABD faizi şu an %4,00-4,25. Piyasa, ocakta artış olasılığını %80'in üstünde görüyor. Martta bir artış daha olma olasılığı ise yaklaşık %60.",
-     "t": "2026-12-29",
+     "a": "ABD faizi şu an %4,00-4,25. Piyasa ocakta artış olasılığını %85, martta bir artış daha olma olasılığını %64 görüyor.",
+     "t": "2026-12-30",
      "k": {
       "ad": "Trading Economics",
       "u": "https://tradingeconomics.com/commodity/silver"
@@ -1307,7 +1368,7 @@
      "z": [
       "Gram gümüş dolar kuruyla hesaplanır. Dolar artınca gram gümüş de TL olarak artar."
      ],
-     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,7 TL.",
      "t": "2026-12-11",
      "k": {
       "ad": "Forbes Türkiye",
@@ -1500,6 +1561,30 @@
       "k": {
        "ad": "Karar",
        "u": "https://www.karar.com/ekonomi-haberleri/2027de-gumus-kac-dolar-olacak-10-dev-bankanin-tahmini-belli-oldu-2091328",
+       "tr": 1
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "Zafer Ergezen",
+      "y": -1,
+      "b": "2027 başında 36-38 dolara gerileme olabilir.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/2027de-altin-mi-gumus-mu-kazandiracak-zafer-ergezenden-yuzde-50-getiri-tahmini-4294482",
+       "tr": 1
+      },
+      "yer": "tr"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": -1,
+      "b": "Yılın ilk yarısında 35 dolar sınanabilir.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
        "tr": 1
       },
       "yer": "dis"
@@ -1714,6 +1799,18 @@
        "tr": 1
       },
       "yer": "tr"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": -1,
+      "b": "Yılın ilk yarısında 35 dolar sınanabilir.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
+       "tr": 1
+      },
+      "yer": "dis"
      }
     ],
     "a12": [
@@ -1961,11 +2058,11 @@
      {
       "ad": "Zafer Ergezen",
       "y": 1,
-      "b": "Yılın ikinci yarısında kademeli toparlanma bekliyor.",
-      "t": "2026-12-24",
+      "b": "Yılın ikinci yarısında 60-70 dolara yükselebilir.",
+      "t": "2026-12-29",
       "k": {
-       "ad": "Sarıyer Söz",
-       "u": "https://www.sariyersoz.com.tr/altinda-2027-senaryosu-kotu-baslayip-iyi-bitebilir-8619825",
+       "ad": "GZT",
+       "u": "https://www.gzt.com/ekonomi/2027de-altin-mi-gumus-mu-kazandiracak-zafer-ergezenden-yuzde-50-getiri-tahmini-4294482",
        "tr": 1
       },
       "yer": "tr"
@@ -1974,10 +2071,22 @@
       "ad": "Trading Economics",
       "y": -1,
       "b": "Modeli 12 ay sonrası için 33,77 dolar gösteriyor.",
-      "t": "2026-12-29",
+      "t": "2026-12-30",
       "k": {
        "ad": "Trading Economics",
        "u": "https://tradingeconomics.com/commodity/silver"
+      },
+      "yer": "dis"
+     },
+     {
+      "ad": "MKS PAMP",
+      "y": 1,
+      "b": "2027 ortalaması için 53 dolar. Yıl içinde 35-80 dolar aralığı bekliyor.",
+      "t": "2026-12-29",
+      "k": {
+       "ad": "Hisse.net",
+       "u": "https://www.hisse.net/haber/altinda-2027-nin-ilk-6-ayina-dikkat-gumuste-35-dolar-uyarisi-114196",
+       "tr": 1
       },
       "yer": "dis"
      }
@@ -2036,7 +2145,7 @@
    "beklenti": {
     "b": "Kurumların 2027 sonu ons gümüş hedefleri",
     "br": "dolar",
-    "simdi": 42.41,
+    "simdi": 41.49,
     "alt": 33.8,
     "ust": 90,
     "m": "En düşük Capital Economics (Karar), en yüksek UBS yatırım bankası (aktiencheck).",
@@ -2140,11 +2249,11 @@
      "z": [
       "TL'de kalmak daha çok kazandırdığı için dolara talep azalıyor."
      ],
-     "a": "Merkez Bankası faizi %36. Deutsche Bank faizin yılın ilk aylarında yüksek kalmasını, indirimlerin baharda yeniden başlamasını ve yıl ortasında %33'e inmesini bekliyor.",
-     "t": "2026-12-23",
+     "a": "Merkez Bankası faizi %36, ancak 26 Kasım'dan beri bankalara %39'dan borç veriyor. Beş kurum ilk faiz indirimini mart 2027'de bekliyor. Kurumların 2027 sonu faiz tahminleri %27 ile %30,5 arasında.",
+     "t": "2026-12-13",
      "k": {
-      "ad": "Para Ajansı",
-      "u": "https://paraajansi.com.tr/sirket-haberleri/deutsche-banktan-2027-kur-tahmini-dolartl-60-63-bandinda-22232888h",
+      "ad": "Endeks24",
+      "u": "https://www.endeks24.com/tcmb-faizi-ne-zaman-indirecek-bes-kurum-ilk-adimi-mart-2027-de-bekliyor",
       "tr": 1
      },
      "i": "faiz"
@@ -2161,12 +2270,11 @@
      "z": [
       "ABD faizi yüksek olduğu için dünyada dolara talep artıyor."
      ],
-     "a": "Doların başlıca paralara karşı değerini ölçen endeks 106,41 puanda. Piyasa ocakta ABD faizinin artmasını bekliyor.",
+     "a": "Doların başlıca paralara karşı değerini ölçen endeks 29 Aralık'ta 106,80 puana çıktı. Piyasa 2027'de ABD faizinin iki kez daha artmasını bekliyor.",
      "t": "2026-12-29",
      "k": {
-      "ad": "Haber.com",
-      "u": "https://www.haber.com/ekonomi/altin-ve-gumuste-sinirli-toparlanma-gram-altin-6000-tl-seviyesinde-38418",
-      "tr": 1
+      "ad": "FXStreet",
+      "u": "https://www.fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040"
      },
      "i": "dunya"
     }
@@ -2482,7 +2590,7 @@
       "ad": "Trading Economics",
       "y": 0,
       "b": "Modeli 12 ay sonrası için 51,22 TL gösteriyor.",
-      "t": "2026-12-29",
+      "t": "2026-12-30",
       "k": {
        "ad": "Trading Economics",
        "u": "https://tradingeconomics.com/turkey/currency"
@@ -2536,7 +2644,7 @@
    "beklenti": {
     "b": "2027 sonu dolar/TL tahminleri",
     "br": "TL",
-    "simdi": 51.66,
+    "simdi": 51.7,
     "alt": 60,
     "ust": 65.1,
     "m": "Matriks Haber anketine katılan 18 analistin en düşük ve en yüksek tahmini. Anket sonucu 62,25 TL.",
@@ -2582,7 +2690,7 @@
     "a12": "24 yabancı kurumun 18'i euronun dolar karşısında güçlenmesini bekliyor."
    },
    "gorus": {
-    "a1": "ING, euronun ocakta dolar karşısında biraz daha gerileyebileceğini söylüyor. TL de değer kaybettiği için euronun TL karşılığı bu düşüşten daha az etkilenebilir.",
+    "a1": "Euro 29 Aralık'ta 1,0621 dolarla yılın en düşüğüne indi. ING ocak için 1,05 ile 1,07 dolar arasını bekliyor, bugünkü fiyat bu aralıkta. TL de değer kaybettiği için euronun TL karşılığı dolar karşısındaki düşüşten daha az etkilenebilir.",
     "a3": "Nordea ve Investec euronun yılın ilk yarısında 1,05 dolara inebileceğini söylüyor, çünkü ABD faizi daha yüksek. UBS mart için 1,10, MUFG ilk çeyrek için 1,08 dolar bekliyor. TL'nin değer kaybı ise euronun TL karşılığını yukarı itiyor.",
     "a6": "Bankaların çoğu haziran için 1,08 ile 1,15 dolar arasında bir toparlanma bekliyor. Nordea ve Investec ilk yarıda 1,05 dolara gerileme, JP Morgan haziranda 1,06 dolar öngörüyor. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlikler.",
     "a12": "İncelenen 24 yabancı kurumun 18'i euronun 2027'de dolar karşısında toparlanmasını bekliyor. Buna TL'nin beklenen değer kaybı da eklenince TL karşılığı artabilir. Nisandaki Fransa seçimi ve ABD faizi en büyük belirsizlik."
@@ -2600,11 +2708,11 @@
      "z": [
       "ABD faizi %4,00-4,25, euro faizi %2,75. Bu fark parayı euro yerine dolara çekiyor."
      ],
-     "a": "Fark, euroyu dolar karşısında zayıf tutuyor. ABD ocakta faizi yeniden artırırsa fark daha da açılır.",
-     "t": "2026-12-18",
+     "a": "Euro 29 Aralık'ta 1,0621 dolara inerek yılın en düşüğünü gördü. Piyasa 2027'de ABD faizinin iki kez daha artmasını bekliyor, bu olursa fark daha da açılabilir.",
+     "t": "2026-12-29",
      "k": {
-      "ad": "StoneX",
-      "u": "https://www.stonex.com/en-gb/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes/"
+      "ad": "FXStreet",
+      "u": "https://www.fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040"
      },
      "i": "faiz",
      "o": "eurfed"
@@ -2663,7 +2771,7 @@
      "z": [
       "TL değer kaybedince euro da TL olarak artar."
      ],
-     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,6 TL.",
+     "a": "Merkez Bankası anketine katılanlar 12 ay sonra doların 61,89 TL olmasını bekliyor. Şu an 51,7 TL.",
      "t": "2026-12-11",
      "k": {
       "ad": "Forbes Türkiye",
@@ -2678,8 +2786,8 @@
     "a1": [
      {
       "ad": "ING",
-      "y": -1,
-      "b": "Ocakta 1,05-1,07 dolara gerileme olabilir.",
+      "y": 0,
+      "b": "Ocak için 1,05-1,07 dolar. Bugünkü fiyat bu aralıkta.",
       "t": "2026-12-15",
       "k": {
        "ad": "ING",
@@ -2702,8 +2810,8 @@
      },
      {
       "ad": "ING",
-      "y": -1,
-      "b": "Ocakta 1,05-1,07 dolara gerileme olabilir.",
+      "y": 0,
+      "b": "Ocak için 1,05-1,07 dolar. Bugünkü fiyat bu aralıkta.",
       "t": "2026-12-15",
       "k": {
        "ad": "ING",
@@ -2894,8 +3002,8 @@
      },
      {
       "ad": "JP Morgan",
-      "y": -1,
-      "b": "Haziran için 1,06 dolar.",
+      "y": 0,
+      "b": "Haziran için 1,06 dolar, bugünkü fiyata yakın.",
       "t": "2026-12-23",
       "k": {
        "ad": "aktiencheck",
@@ -3271,7 +3379,7 @@
       "ad": "Trading Economics",
       "y": 1,
       "b": "12 ay sonrası için 1,09 dolar.",
-      "t": "2026-12-29",
+      "t": "2026-12-30",
       "k": {
        "ad": "Trading Economics",
        "u": "https://tradingeconomics.com/euro-area/currency"
@@ -3325,7 +3433,7 @@
    "beklenti": {
     "b": "Bankaların 12 aylık euro/dolar hedefleri",
     "br": "dolar",
-    "simdi": 1.067,
+    "simdi": 1.0626,
     "alt": 1.03,
     "ust": 1.25,
     "m": "18 bankanın hedefleri. En düşük Mizuho, en yüksek Nomura.",
